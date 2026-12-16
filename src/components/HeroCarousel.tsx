@@ -1,0 +1,179 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { HERO_IMAGES } from "@/data/assets";
+
+export function HeroCarousel() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  const total = HERO_IMAGES.length;
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % total);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [paused, total]);
+
+  const prevSlide = () => {
+    setPaused(true);
+    setActiveIdx((prev) => (prev - 1 + total) % total);
+  };
+
+  const nextSlide = () => {
+    setPaused(true);
+    setActiveIdx((prev) => (prev + 1) % total);
+  };
+
+  const leftIdx = (activeIdx - 1 + total) % total;
+  const rightIdx = (activeIdx + 1) % total;
+
+  const centerDish = HERO_IMAGES[activeIdx];
+  const leftDish = HERO_IMAGES[leftIdx];
+  const rightDish = HERO_IMAGES[rightIdx];
+
+  return (
+    <section
+      className="relative overflow-hidden bg-[#F2E7D5] pt-6 pb-12 sm:pt-10 sm:pb-16"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Giant Plately-style Wordmark */}
+      <div className="mx-auto max-w-[1360px] px-4 text-center sm:px-6 lg:px-8">
+        <div className="relative inline-block">
+          <h1 className="font-display text-[clamp(3.1rem,11vw,9.2rem)] leading-[0.88] font-extrabold tracking-[-0.04em] text-[#641B2B] select-none">
+            Mughal Xpress.
+          </h1>
+          <span className="absolute -top-1 -right-5 font-display text-[10px] font-extrabold tracking-widest text-[#641B2B] sm:top-1 sm:-right-7 sm:text-xs">
+            TM
+          </span>
+        </div>
+      </div>
+
+      {/* 3-Plate Circular Stage: Left half-cropped, Centre dominant, Right half-cropped */}
+      <div className="relative -mt-2 flex h-[280px] items-center justify-center sm:-mt-5 sm:h-[380px] lg:-mt-8 lg:h-[450px]">
+        {/* Left Plate (Half-cropped at left edge) */}
+        <motion.button
+          key={`left-${leftDish.id}`}
+          type="button"
+          onClick={prevSlide}
+          aria-label={`Previous dish: ${leftDish.dishName}`}
+          initial={{ x: -24, opacity: 0.6 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="absolute top-1/2 -left-24 z-10 hidden h-56 w-56 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] shadow-xl transition hover:scale-105 sm:block md:-left-20 md:h-72 md:w-72 lg:-left-24 lg:h-[340px] lg:w-[340px]"
+        >
+          <img
+            src={leftDish.src}
+            alt={leftDish.alt}
+            className="h-full w-full object-cover"
+          />
+        </motion.button>
+
+        {/* Centre Dominant Plate */}
+        <motion.div
+          key={`center-${centerDish.id}`}
+          initial={{ x: 50, scale: 0.92, opacity: 0.8 }}
+          animate={{ x: 0, scale: 1, opacity: 1 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="relative z-20 h-64 w-64 sm:h-80 sm:w-80 lg:h-[420px] lg:w-[420px]"
+        >
+          <Link href={centerDish.slug} className="group block h-full w-full">
+            <div className="h-full w-full overflow-hidden rounded-full bg-[#FFF9F0] shadow-2xl">
+              <img
+                src={centerDish.src}
+                alt={centerDish.alt}
+                fetchPriority="high"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+          </Link>
+        </motion.div>
+
+        {/* Right Plate (Half-cropped at right edge) */}
+        <motion.button
+          key={`right-${rightDish.id}`}
+          type="button"
+          onClick={nextSlide}
+          aria-label={`Next dish: ${rightDish.dishName}`}
+          initial={{ x: 24, opacity: 0.6 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.28, ease: "easeOut" }}
+          className="absolute top-1/2 -right-24 z-10 hidden h-56 w-56 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] shadow-xl transition hover:scale-105 sm:block md:-right-20 md:h-72 md:w-72 lg:-right-24 lg:h-[340px] lg:w-[340px]"
+        >
+          <img
+            src={rightDish.src}
+            alt={rightDish.alt}
+            className="h-full w-full object-cover"
+          />
+        </motion.button>
+      </div>
+
+      {/* Minimal Controls, 5 Indicator Dots & CTAs */}
+      <div className="mx-auto mt-6 max-w-2xl px-4 text-center">
+        <div className="flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Previous dish"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
+            {HERO_IMAGES.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIdx}
+                aria-label={`Show ${item.dishName}`}
+                onClick={() => {
+                  setPaused(true);
+                  setActiveIdx(idx);
+                }}
+                className={`h-2.5 rounded-full transition-all ${
+                  idx === activeIdx ? "w-8 bg-[#641B2B]" : "w-2.5 bg-[#DCC9B8]"
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Next dish"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+
+        <p className="mt-4 font-display text-sm font-bold text-[#641B2B]">
+          {centerDish.dishName}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/menu"
+            className="inline-flex items-center gap-2 rounded-full bg-[#641B2B] px-7 py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+          >
+            EXPLORE MENU <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/menu/biryani"
+            className="inline-flex items-center gap-2 rounded-full border border-[#641B2B] bg-[#FFF9F0] px-7 py-3 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#641B2B] hover:text-[#FFF9F0]"
+          >
+            ORDER NOW
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

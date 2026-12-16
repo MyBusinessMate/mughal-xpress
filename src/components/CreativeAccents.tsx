@@ -127,6 +127,44 @@ export function SegmentedStrip({
   );
 }
 
+export function StarburstBadge({
+  image,
+  label,
+  bgColor = "#641B2B",
+  className = "",
+}: {
+  image: string;
+  label: string;
+  bgColor?: string;
+  className?: string;
+}) {
+  return (
+    <div className={`group flex flex-col items-center text-center ${className}`}>
+      <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-[#FFF9F0] p-3 shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-48 sm:w-48">
+        <svg
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+          className="absolute inset-2 h-[calc(100%-16px)] w-[calc(100%-16px)] transition-transform duration-500 group-hover:rotate-12"
+        >
+          <polygon
+            points="50,2 58,15 73,8 73,23 89,23 82,37 96,45 84,56 94,69 78,73 82,88 66,85 62,98 50,88 38,98 34,85 18,88 22,73 6,69 16,56 4,45 18,37 11,23 27,23 27,8 42,15"
+            fill={bgColor}
+          />
+        </svg>
+        <img
+          src={image}
+          alt={label}
+          loading="lazy"
+          className="relative z-10 h-24 w-24 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg sm:h-28 sm:w-28"
+        />
+      </div>
+      <span className="mt-3 font-display text-xs font-extrabold tracking-[0.14em] text-[#32151D] uppercase">
+        | {label} |
+      </span>
+    </div>
+  );
+}
+
 export function HandDrawnArrow({ className = "" }: { className?: string }) {
   return (
     <svg

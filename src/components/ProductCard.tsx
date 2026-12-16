@@ -40,7 +40,7 @@ export function ProductCard({
 
   return (
     <article
-      className={`group relative flex flex-col overflow-hidden rounded-[16px] border border-[#DCC9B8] bg-[#FFF9F0] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[16px] border border-[#DCC9B8] bg-[#FFF9F0] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
         !dish.available ? "opacity-75" : ""
       }`}
     >
@@ -87,13 +87,15 @@ export function ProductCard({
           </div>
 
           <Link href={href} className="mt-2 block">
-            <h3 className="font-display text-base font-bold text-[#32151D] transition-colors group-hover:text-[#641B2B] sm:text-lg">
+            <h3 className="line-clamp-1 font-display text-base font-bold text-[#32151D] transition-colors group-hover:text-[#641B2B] sm:text-lg">
               {dish.name}
             </h3>
           </Link>
 
-          {!compact && dish.tagline && (
-            <p className="mt-1 line-clamp-2 text-xs text-[#765D5D]">{dish.tagline}</p>
+          {!compact && (
+            <p className="mt-1 line-clamp-2 min-h-[32px] text-xs text-[#765D5D]">
+              {dish.tagline || ""}
+            </p>
           )}
         </div>
 

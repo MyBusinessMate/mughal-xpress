@@ -16,7 +16,7 @@ export function HeroCarousel() {
     if (paused) return;
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % total);
-    }, 3000);
+    }, 2000);
     return () => clearInterval(timer);
   }, [paused, total]);
 
@@ -55,8 +55,8 @@ export function HeroCarousel() {
         </div>
       </div>
 
-      {/* 3-Plate Circular Stage: Left half-cropped, Centre dominant, Right half-cropped */}
-      <div className="relative -mt-2 flex h-[280px] items-center justify-center sm:-mt-5 sm:h-[380px] lg:-mt-8 lg:h-[450px]">
+      {/* 3-Plate Circular Stage: Left half-cropped, Centre dominant, Right half-cropped (Visible on Mobile & Desktop) */}
+      <div className="relative -mt-2 flex h-[250px] items-center justify-center sm:-mt-5 sm:h-[380px] lg:-mt-8 lg:h-[450px]">
         {/* Left Plate (Half-cropped at left edge) */}
         <motion.button
           key={`left-${leftDish.id}`}
@@ -66,7 +66,7 @@ export function HeroCarousel() {
           initial={{ x: -24, opacity: 0.6 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
-          className="absolute top-1/2 -left-24 z-10 hidden h-56 w-56 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] shadow-xl transition hover:scale-105 sm:block md:-left-20 md:h-72 md:w-72 lg:-left-24 lg:h-[340px] lg:w-[340px]"
+          className="absolute top-1/2 -left-16 z-10 h-36 w-36 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] shadow-xl transition hover:scale-105 sm:-left-24 sm:h-56 sm:w-56 md:-left-20 md:h-72 md:w-72 lg:-left-24 lg:h-[340px] lg:w-[340px]"
         >
           <img
             src={leftDish.src}
@@ -81,7 +81,7 @@ export function HeroCarousel() {
           initial={{ x: 50, scale: 0.92, opacity: 0.8 }}
           animate={{ x: 0, scale: 1, opacity: 1 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
-          className="relative z-20 h-64 w-64 sm:h-80 sm:w-80 lg:h-[420px] lg:w-[420px]"
+          className="relative z-20 h-56 w-56 sm:h-80 sm:w-80 lg:h-[420px] lg:w-[420px]"
         >
           <Link href={centerDish.slug} className="group block h-full w-full">
             <div className="h-full w-full overflow-hidden rounded-full bg-[#FFF9F0] shadow-2xl">
@@ -104,7 +104,7 @@ export function HeroCarousel() {
           initial={{ x: 24, opacity: 0.6 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
-          className="absolute top-1/2 -right-24 z-10 hidden h-56 w-56 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] shadow-xl transition hover:scale-105 sm:block md:-right-20 md:h-72 md:w-72 lg:-right-24 lg:h-[340px] lg:w-[340px]"
+          className="absolute top-1/2 -right-16 z-10 h-36 w-36 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] shadow-xl transition hover:scale-105 sm:-right-24 sm:h-56 sm:w-56 md:-right-20 md:h-72 md:w-72 lg:-right-24 lg:h-[340px] lg:w-[340px]"
         >
           <img
             src={rightDish.src}

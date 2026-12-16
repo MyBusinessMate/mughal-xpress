@@ -94,9 +94,6 @@ export function ArrangeTheGrid() {
   return (
     <div className="grid items-center gap-8 rounded-[28px] bg-[#641B2B] p-6 text-[#FFF9F0] shadow-lg sm:p-10 lg:grid-cols-12">
       <div className="space-y-4 lg:col-span-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3D101C] px-3.5 py-1 text-[11px] font-bold tracking-[0.18em] text-[#F2E7D5] uppercase">
-          <Sparkles className="h-3.5 w-3.5" /> Interactive Challenge
-        </span>
         <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Got 10 Seconds? Earn Your Discount.
         </h2>

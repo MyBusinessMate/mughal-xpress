@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
 import { Menu, Search, User, X, Flame } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
+import { DISH_IMAGES } from "@/data/assets";
 
 const LEFT_LINKS = [
   { label: "Home", href: "/" },
@@ -22,6 +24,46 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuOverlayRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mobileOpen || !menuOverlayRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".mx-menu-revealer",
+        { clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)" },
+        {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.inOut",
+        }
+      );
+      gsap.fromTo(
+        ".mx-menu-item-media",
+        { clipPath: "polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)" },
+        {
+          clipPath: "polygon(100% 100%, 100% 0%, 0% 0%, 0% 100%)",
+          duration: 0.85,
+          stagger: 0.08,
+          delay: 0.25,
+          ease: "power3.inOut",
+        }
+      );
+      gsap.fromTo(
+        ".mx-menu-item-copy",
+        { clipPath: "polygon(0% 0%, 0% 100%, 0% 100%, 0% 0%)" },
+        {
+          clipPath: "polygon(0% 0%, 0% 100%, 100% 100%, 100% 0%)",
+          duration: 0.45,
+          stagger: 0.08,
+          delay: 0.35,
+          ease: "power3.inOut",
+        }
+      );
+    }, menuOverlayRef);
+    return () => ctx.revert();
+  }, [mobileOpen]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -162,16 +204,18 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
         </div>
       </header>
 
-      {/* Mobile Burgundy Drawer */}
+      {/* GSAP Clip-Path Staggered Menu Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            ref={menuOverlayRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#3D101C] text-[#FFF9F0] lg:hidden"
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#3D101C] text-[#FFF9F0] lg:hidden"
           >
-            <div className="flex h-full flex-col justify-between p-6">
+            <div className="mx-menu-revealer flex min-h-full flex-col justify-between bg-[#3D101C] p-6">
               <div className="flex items-center justify-between">
                 <span className="font-display text-xl font-extrabold tracking-tight">
                   MUGHAL XPRESS
@@ -186,35 +230,42 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                 </button>
               </div>
 
-              <nav className="flex flex-col gap-5" aria-label="Mobile navigation">
-                {[...LEFT_LINKS, ...RIGHT_LINKS].map((link) => (
+              <nav className="my-8 flex flex-col gap-4" aria-label="Mobile navigation">
+                {[
+                  { label: "Home", href: "/", img: DISH_IMAGES.chicken65Biryani },
+                  { label: "Menu", href: "/menu", img: DISH_IMAGES.chickenDumBiryani },
+                  { label: "Combos", href: "/menu/combos", img: DISH_IMAGES.chickenManchurian },
+                  { label: "Devil's Den", href: "/devils-den", img: DISH_IMAGES.chickenTikka, isDen: true },
+                  { label: "Our Story", href: "/about", img: DISH_IMAGES.muttonGheeRoastBiryani },
+                  { label: "Offers", href: "/offers", img: DISH_IMAGES.apolloFish },
+                  { label: "Contact", href: "/contact", img: DISH_IMAGES.butterGarlicNaan },
+                ].map((link, idx) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`font-display text-2xl font-extrabold tracking-tight transition ${
-                      "isDen" in link && link.isDen
-                        ? "text-[#FF4545]"
-                        : "text-[#FFF9F0] hover:text-[#F2E7D5]"
-                    }`}
+                    className="group flex items-center gap-4 border-b border-[#641B2B]/60 pb-3"
                   >
-                    {link.label}
+                    <span className="font-mono text-xs font-bold text-[#DCC9B8]">
+                      0{idx + 1}
+                    </span>
+                    <img
+                      src={link.img}
+                      alt=""
+                      aria-hidden="true"
+                      className="mx-menu-item-media h-12 w-12 shrink-0 rounded-[10px] object-cover"
+                    />
+                    <span
+                      className={`mx-menu-item-copy font-display text-2xl font-extrabold tracking-tight transition ${
+                        link.isDen
+                          ? "text-[#FF4545]"
+                          : "text-[#FFF9F0] group-hover:text-[#F2E7D5]"
+                      }`}
+                    >
+                      {link.label}
+                    </span>
                   </Link>
                 ))}
-                <Link
-                  href="/offers"
-                  onClick={() => setMobileOpen(false)}
-                  className="font-display text-2xl font-extrabold tracking-tight text-[#FFF9F0]"
-                >
-                  Offers
-                </Link>
-                <Link
-                  href="/saved"
-                  onClick={() => setMobileOpen(false)}
-                  className="font-display text-2xl font-extrabold tracking-tight text-[#FFF9F0]"
-                >
-                  Saved Dishes
-                </Link>
               </nav>
 
               <div className="border-t border-[#8E3347]/40 pt-4">

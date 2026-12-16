@@ -13,11 +13,15 @@ import { CATEGORIES, MENU_ITEMS, DishItem } from "@/data/menu";
 export default function MenuPage() {
   const [query, setQuery] = useState("");
   const [dietFilter, setDietFilter] = useState<"all" | "veg" | "nonveg">("all");
+  const [priceFilter, setPriceFilter] = useState<"all" | "under250" | "250to450" | "above450">("all");
   const [quickViewDish, setQuickViewDish] = useState<DishItem | null>(null);
 
   const filtered = MENU_ITEMS.filter((dish) => {
     if (dietFilter === "veg" && !dish.isVeg) return false;
     if (dietFilter === "nonveg" && dish.isVeg) return false;
+    if (priceFilter === "under250" && dish.price >= 250) return false;
+    if (priceFilter === "250to450" && (dish.price < 250 || dish.price > 450)) return false;
+    if (priceFilter === "above450" && dish.price <= 450) return false;
     if (query.trim()) {
       const q = query.trim().toLowerCase();
       return (
@@ -32,17 +36,53 @@ export default function MenuPage() {
     <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
       <Navbar />
 
-      <main className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#641B2B] uppercase">
-            Mughal Xpress Menu
-          </span>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Whatever You&apos;re Craving.
-          </h1>
-          <p className="mt-2 text-sm text-[#765D5D] sm:text-base">
-            Explore our complete menu across biryanis, starters, seafood, curries, and breads.
-          </p>
+      <main className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 lg:px-8">
+        {/* Harvest-style Layered Menu Header Card */}
+        <div className="overflow-hidden rounded-[24px] bg-[#3D101C] p-4 sm:p-6">
+          <div className="rounded-[18px] bg-[#FFF9F0] p-5 text-[#32151D] shadow-lg sm:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-4xl">
+                  Mughal Xpress Menu
+                </h1>
+                <p className="mt-1 text-xs text-[#765D5D] sm:text-sm">
+                  {MENU_ITEMS.length} dishes across {CATEGORIES.length} categories
+                </p>
+              </div>
+              <Link
+                href="/offers"
+                className="inline-flex items-center gap-2 rounded-[12px] border border-[#DCC9B8] bg-[#F2E7D5]/60 px-3.5 py-2 text-xs font-bold text-[#641B2B]"
+              >
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#641B2B] text-[10px] font-black text-[#FFF9F0]">
+                  %
+                </span>
+                <span>Use XPRESSGRID</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Visual Quick-Pick Spotlight Cards */}
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {CATEGORIES.slice(0, 4).map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/menu/${cat.slug}`}
+              className="group relative overflow-hidden rounded-[18px] border border-[#DCC9B8] bg-[#FFF9F0] p-3 transition hover:-translate-y-0.5 hover:border-[#641B2B]"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-[12px] bg-[#F2E7D5]">
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <p className="mt-2.5 font-display text-xs font-extrabold text-[#32151D] sm:text-sm">
+                {cat.name}
+              </p>
+              <span className="text-[11px] font-bold text-[#641B2B]">Explore →</span>
+            </Link>
+          ))}
         </div>
 
         {/* Sticky Category & Filter Bar */}
@@ -77,20 +117,43 @@ export default function MenuPage() {
                   className="w-full rounded-full border border-[#DCC9B8] bg-[#FFF9F0] py-1.5 pr-3 pl-8 text-xs text-[#32151D] focus:border-[#641B2B] focus:outline-none"
                 />
               </div>
-              {(["all", "veg", "nonveg"] as const).map((mode) => (
-                <button
-                  key={mode}
-                  type="button"
-                  onClick={() => setDietFilter(mode)}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-bold uppercase transition ${
-                    dietFilter === mode
-                      ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                      : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
-                  }`}
-                >
-                  {mode === "all" ? "All" : mode === "veg" ? "Veg" : "Non-Veg"}
-                </button>
-              ))}
+              <div className="flex flex-wrap items-center gap-2">
+                {(["all", "veg", "nonveg"] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => setDietFilter(mode)}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold uppercase transition ${
+                      dietFilter === mode
+                        ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
+                        : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
+                    }`}
+                  >
+                    {mode === "all" ? "All" : mode === "veg" ? "Veg" : "Non-Veg"}
+                  </button>
+                ))}
+                {(
+                  [
+                    { id: "all", label: "Any Price" },
+                    { id: "under250", label: "Under ₹250" },
+                    { id: "250to450", label: "₹250–₹450" },
+                    { id: "above450", label: "₹450+" },
+                  ] as const
+                ).map((pf) => (
+                  <button
+                    key={pf.id}
+                    type="button"
+                    onClick={() => setPriceFilter(pf.id)}
+                    className={`rounded-full border px-3 py-1.5 text-xs font-bold uppercase transition ${
+                      priceFilter === pf.id
+                        ? "border-[#3D101C] bg-[#3D101C] text-[#FFF9F0]"
+                        : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
+                    }`}
+                  >
+                    {pf.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>

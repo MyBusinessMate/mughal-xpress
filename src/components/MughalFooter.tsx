@@ -1,141 +1,250 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { Flame } from "lucide-react";
+import { Flame, ChevronDown } from "lucide-react";
 import { CATEGORIES } from "@/data/menu";
 import { DISH_IMAGES } from "@/data/assets";
 import { SITE_CONFIG } from "@/data/site-config";
 
 export function MughalFooter() {
+  const [openSection, setOpenSection] = useState<string | null>(null);
+
+  const toggle = (key: string) =>
+    setOpenSection((prev) => (prev === key ? null : key));
+
   return (
     <footer className="relative mt-16 overflow-hidden border-t border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]">
-      <div className="mx-auto max-w-[1360px] px-4 pt-14 pb-24 sm:px-6 lg:px-8 lg:pb-10">
-        {/* Top Row: Brand Intro + 4 Columns */}
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
-          {/* Brand Intro */}
-          <div className="space-y-3 lg:col-span-1">
-            <p className="font-display text-base font-extrabold text-[#32151D]">
+      <div className="mx-auto max-w-[1360px] px-4 pt-12 pb-24 sm:px-6 lg:px-8 lg:pt-14 lg:pb-10">
+        {/* MOBILE FOOTER (Centered Brand + 3 Plates + Accordions) */}
+        <div className="md:hidden">
+          <div className="text-center">
+            <p className="font-display text-3xl font-extrabold tracking-tight text-[#641B2B]">
               Mughal Xpress
             </p>
-            <p className="text-xs leading-relaxed text-[#765D5D]">
-              Good Food. Great Mood. Legendary biryanis, char-grilled starters, and bold
-              flavours crafted to be craved.
+            <p className="mt-1 text-[10px] font-bold tracking-[0.24em] text-[#765D5D] uppercase">
+              GOOD FOOD. GREAT MOOD.
+            </p>
+            <p className="mx-auto mt-3 max-w-xs text-xs leading-relaxed text-[#765D5D]">
+              Legendary biryanis, char-grilled starters, and bold flavours crafted to be craved.
             </p>
             <Link
               href="/devils-den"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0D0B0D] px-3.5 py-1.5 text-[11px] font-bold tracking-wider text-[#FF4545] uppercase transition hover:bg-[#300B15]"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#641B2B] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase"
             >
               <Flame className="h-3.5 w-3.5" />
               Devil&apos;s Den
             </Link>
           </div>
 
-          {/* Column 1: About */}
-          <div>
-            <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
-              About
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
-              <li>
-                <Link href="/about" className="hover:text-[#641B2B]">
-                  Our Story
-                </Link>
-              </li>
-              <li>
-                <Link href="/offers" className="hover:text-[#641B2B]">
-                  Offers &amp; Coupons
-                </Link>
-              </li>
-              <li>
-                <Link href="/saved" className="hover:text-[#641B2B]">
-                  Saved Dishes
-                </Link>
-              </li>
-              <li>
-                <Link href="/account" className="hover:text-[#641B2B]">
-                  Account
-                </Link>
-              </li>
-            </ul>
+          {/* 3 Circular Plates */}
+          <div className="my-8 flex items-center justify-center gap-4">
+            <img
+              src={DISH_IMAGES.chickenTikka}
+              alt="Chicken Tikka"
+              className="h-16 w-16 rounded-full border-2 border-[#DCC9B8] object-cover shadow"
+            />
+            <img
+              src={DISH_IMAGES.chicken65Biryani}
+              alt="Chicken 65 Biryani"
+              className="h-24 w-24 rounded-full border-2 border-[#DCC9B8] object-cover shadow-lg"
+            />
+            <img
+              src={DISH_IMAGES.butterGarlicNaan}
+              alt="Butter Garlic Naan"
+              className="h-16 w-16 rounded-full border-2 border-[#DCC9B8] object-cover shadow"
+            />
           </div>
 
-          {/* Column 2: Menu */}
-          <div>
-            <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
-              Menu
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
-              {CATEGORIES.slice(0, 5).map((cat) => (
-                <li key={cat.slug}>
-                  <Link href={`/menu/${cat.slug}`} className="hover:text-[#641B2B]">
-                    {cat.shortName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: More */}
-          <div>
-            <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
-              More
-            </h3>
-            <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
-              {CATEGORIES.slice(5).map((cat) => (
-                <li key={cat.slug}>
-                  <Link href={`/menu/${cat.slug}`} className="hover:text-[#641B2B]">
-                    {cat.shortName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Visit & Connect */}
-          <div>
-            <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
-              Connect
-            </h3>
-            <div className="mt-3 space-y-2 text-xs text-[#765D5D]">
-              <p>
-                {SITE_CONFIG.location.address ||
-                  "Address will appear once configured."}
-              </p>
-              {SITE_CONFIG.location.hours && <p>{SITE_CONFIG.location.hours}</p>}
-              {SITE_CONFIG.location.phone && <p>{SITE_CONFIG.location.phone}</p>}
-              <Link href="/contact" className="inline-block font-bold text-[#641B2B] hover:underline">
-                Contact Us →
-              </Link>
-            </div>
+          {/* Accordion Rows */}
+          <div className="divide-y divide-[#DCC9B8] border-y border-[#DCC9B8]">
+            {[
+              {
+                key: "about",
+                title: "ABOUT",
+                links: [
+                  { label: "Our Story", href: "/about" },
+                  { label: "Offers & Coupons", href: "/offers" },
+                  { label: "Saved Dishes", href: "/saved" },
+                  { label: "Account", href: "/account" },
+                ],
+              },
+              {
+                key: "menu",
+                title: "MENU",
+                links: CATEGORIES.slice(0, 5).map((c) => ({
+                  label: c.shortName,
+                  href: `/menu/${c.slug}`,
+                })),
+              },
+              {
+                key: "more",
+                title: "MORE",
+                links: CATEGORIES.slice(5).map((c) => ({
+                  label: c.shortName,
+                  href: `/menu/${c.slug}`,
+                })),
+              },
+              {
+                key: "connect",
+                title: "CONNECT",
+                links: [{ label: "Contact Us", href: "/contact" }],
+              },
+            ].map((sec) => {
+              const isOpen = openSection === sec.key;
+              return (
+                <div key={sec.key}>
+                  <button
+                    type="button"
+                    onClick={() => toggle(sec.key)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between py-3.5 text-left font-display text-xs font-extrabold tracking-widest text-[#641B2B] uppercase"
+                  >
+                    <span>{sec.title}</span>
+                    <ChevronDown
+                      className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <ul className="space-y-2 pb-3 text-xs text-[#765D5D]">
+                      {sec.links.map((l) => (
+                        <li key={l.href}>
+                          <Link href={l.href} className="hover:text-[#641B2B]">
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Giant Edge-to-Edge Wordmark with Floating Food Cutouts */}
-        <div className="relative mt-14 py-4 text-center">
-          {/* Floating Dish Cutouts */}
-          <img
-            src={DISH_IMAGES.chicken65Biryani}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-6 left-4 z-10 hidden h-16 w-16 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg sm:block md:left-12 md:h-20 md:w-20"
-          />
-          <img
-            src={DISH_IMAGES.chickenTikka}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-4 -left-4 z-10 hidden h-16 w-16 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg sm:block md:h-20 md:w-20"
-          />
-          <img
-            src={DISH_IMAGES.butterGarlicNaan}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-8 right-6 z-10 hidden h-16 w-16 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg sm:block md:right-14 md:h-20 md:w-20"
-          />
+        {/* DESKTOP FOOTER (5 Columns + Giant Wordmark) */}
+        <div className="hidden md:block">
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+            <div className="space-y-3 lg:col-span-1">
+              <p className="font-display text-base font-extrabold text-[#32151D]">
+                Mughal Xpress
+              </p>
+              <p className="text-xs leading-relaxed text-[#765D5D]">
+                Good Food. Great Mood. Legendary biryanis, char-grilled starters, and bold
+                flavours crafted to be craved.
+              </p>
+              <Link
+                href="/devils-den"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0D0B0D] px-3.5 py-1.5 text-[11px] font-bold tracking-wider text-[#FF4545] uppercase transition hover:bg-[#300B15]"
+              >
+                <Flame className="h-3.5 w-3.5" />
+                Devil&apos;s Den
+              </Link>
+            </div>
 
-          <p className="font-display text-[clamp(2.8rem,10.5vw,8.8rem)] leading-[0.88] font-black tracking-[-0.04em] text-[#641B2B] select-none">
-            Mughal Xpress
-          </p>
-          <p className="font-hand mt-2 text-xl font-bold text-[#765D5D] sm:text-2xl">
-            until your next craving.
-          </p>
+            <div>
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+                About
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
+                <li>
+                  <Link href="/about" className="hover:text-[#641B2B]">
+                    Our Story
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/offers" className="hover:text-[#641B2B]">
+                    Offers &amp; Coupons
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/saved" className="hover:text-[#641B2B]">
+                    Saved Dishes
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/account" className="hover:text-[#641B2B]">
+                    Account
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+                Menu
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
+                {CATEGORIES.slice(0, 5).map((cat) => (
+                  <li key={cat.slug}>
+                    <Link href={`/menu/${cat.slug}`} className="hover:text-[#641B2B]">
+                      {cat.shortName}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+                More
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
+                {CATEGORIES.slice(5).map((cat) => (
+                  <li key={cat.slug}>
+                    <Link href={`/menu/${cat.slug}`} className="hover:text-[#641B2B]">
+                      {cat.shortName}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+                Connect
+              </h3>
+              <div className="mt-3 space-y-2 text-xs text-[#765D5D]">
+                <p>
+                  {SITE_CONFIG.location.address ||
+                    "Address will appear once configured."}
+                </p>
+                {SITE_CONFIG.location.hours && <p>{SITE_CONFIG.location.hours}</p>}
+                {SITE_CONFIG.location.phone && <p>{SITE_CONFIG.location.phone}</p>}
+                <Link href="/contact" className="inline-block font-bold text-[#641B2B] hover:underline">
+                  Contact Us →
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative mt-14 py-4 text-center">
+            <img
+              src={DISH_IMAGES.chicken65Biryani}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-6 left-12 z-10 h-20 w-20 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg"
+            />
+            <img
+              src={DISH_IMAGES.chickenTikka}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-4 -left-4 z-10 h-20 w-20 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg"
+            />
+            <img
+              src={DISH_IMAGES.butterGarlicNaan}
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-8 right-14 z-10 h-20 w-20 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg"
+            />
+
+            <p className="font-display text-[clamp(2.8rem,10.5vw,8.8rem)] leading-[0.88] font-black tracking-[-0.04em] text-[#641B2B] select-none">
+              Mughal Xpress
+            </p>
+            <p className="font-hand mt-2 text-2xl font-bold text-[#765D5D]">
+              until your next craving.
+            </p>
+          </div>
         </div>
 
         {/* Bottom Bar */}

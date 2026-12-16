@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Flame, MapPin, Phone, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Flame, MapPin, Phone, Clock, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { MughalFooter } from "@/components/MughalFooter";
@@ -21,8 +21,11 @@ import {
   ScallopedDivider,
   ScallopedBadge,
   SegmentedStrip,
+  StarburstBadge,
 } from "@/components/CreativeAccents";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { WelcomePromoPopup } from "@/components/WelcomePromoPopup";
+import MenuBookSection from "@/components/sections/MenuBookSection";
 import { CATEGORIES, MENU_ITEMS, DishItem, getDishesByCategory } from "@/data/menu";
 import { DISH_IMAGES, SECTION_IMAGES } from "@/data/assets";
 import { SITE_CONFIG } from "@/data/site-config";
@@ -37,6 +40,8 @@ const HALL_OF_CRAVINGS_IDS = [
 
 export default function HomePage() {
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const categoryRailRef = useRef<HTMLDivElement>(null);
+  const mobileCategoryRailRef = useRef<HTMLDivElement>(null);
   const [quickViewDish, setQuickViewDish] = useState<DishItem | null>(null);
   const [activeCategoryPill, setActiveCategoryPill] = useState<string>("all");
 
@@ -70,45 +75,216 @@ export default function HomePage() {
           ]}
         />
 
-        {/* SECTION 05 — PROMOTIONAL CAMPAIGN AREA (ARRANGE THE GRID) */}
-        <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
-          <ArrangeTheGrid />
-        </section>
-
         {/* SECTION 06 — CATEGORY DISCOVERY NAVIGATION */}
-        <section className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8">
-          <div className="no-scrollbar flex items-center gap-3 overflow-x-auto pb-2">
+        <section className="mx-auto max-w-[1320px] px-4 pt-8 pb-4 sm:px-6 lg:px-8">
+          {/* Desktop Header with Scroll Controls */}
+          <div className="mb-5 hidden items-center justify-between lg:flex">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#32151D]">
+              What&apos;s on your mind?
+            </h2>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Scroll categories left"
+                onClick={() => categoryRailRef.current?.scrollBy({ left: -320, behavior: "smooth" })}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll categories right"
+                onClick={() => categoryRailRef.current?.scrollBy({ left: 320, behavior: "smooth" })}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Desktop: Clean Circular Plate Rail */}
+          <div
+            ref={categoryRailRef}
+            className="no-scrollbar hidden items-start gap-8 overflow-x-auto pb-4 lg:flex"
+          >
+            {CATEGORIES.map((cat) => (
+              <Link
+                key={cat.slug}
+                href={`/menu/${cat.slug}`}
+                className="group flex shrink-0 flex-col items-center text-center"
+              >
+                <div className="h-28 w-28 overflow-hidden rounded-full border border-[#DCC9B8] bg-[#FFF9F0] shadow-xs transition-transform duration-200 group-hover:scale-105">
+                  <img
+                    src={cat.image}
+                    alt={cat.shortName}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <span className="mt-2.5 font-display text-sm font-bold text-[#32151D] group-hover:text-[#641B2B]">
+                  {cat.shortName}
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Mobile: Header + Small Back/Forth Buttons + Starburst-Backed Tiles */}
+          <div className="mb-3 flex items-center justify-between lg:hidden">
+            <span className="font-display text-sm font-extrabold text-[#32151D]">
+              Browse Categories
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Scroll categories left"
+                onClick={() => mobileCategoryRailRef.current?.scrollBy({ left: -240, behavior: "smooth" })}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Scroll categories right"
+                onClick={() => mobileCategoryRailRef.current?.scrollBy({ left: 240, behavior: "smooth" })}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={mobileCategoryRailRef}
+            className="no-scrollbar flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto pb-3 lg:hidden"
+          >
             <Link
               href="/menu"
               onClick={() => setActiveCategoryPill("all")}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-display text-xs font-bold tracking-wider uppercase transition ${
+              className={`flex w-32 shrink-0 snap-start flex-col items-center justify-between rounded-[22px] border p-3 text-center shadow-xs transition ${
                 activeCategoryPill === "all"
                   ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
                   : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] hover:border-[#641B2B]"
               }`}
             >
-              All
-            </Link>
-            {CATEGORIES.map((cat) => (
-              <Link
-                key={cat.slug}
-                href={`/menu/${cat.slug}`}
-                onClick={() => setActiveCategoryPill(cat.slug)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-full border py-1.5 pr-4 pl-1.5 font-display text-xs font-bold tracking-wider uppercase transition ${
-                  activeCategoryPill === cat.slug
-                    ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                    : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] hover:border-[#641B2B]"
+              <span className="font-display text-xs font-extrabold">All</span>
+              <div className="relative my-2 flex h-16 w-16 items-center justify-center">
+                <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full">
+                  <polygon
+                    points="50,2 58,15 73,8 73,23 89,23 82,37 96,45 84,56 94,69 78,73 82,88 66,85 62,98 50,88 38,98 34,85 18,88 22,73 6,69 16,56 4,45 18,37 11,23 27,23 27,8 42,15"
+                    fill={activeCategoryPill === "all" ? "#FFF9F0" : "#641B2B"}
+                  />
+                </svg>
+                <img
+                  src={DISH_IMAGES.chicken65Biryani}
+                  alt="All dishes"
+                  className="relative z-10 h-11 w-11 rounded-full border border-[#FFF9F0] object-cover"
+                />
+              </div>
+              <span
+                className={`whitespace-nowrap rounded-full px-2.5 py-1 font-sans text-[10px] leading-none font-extrabold tracking-wide uppercase ${
+                  activeCategoryPill === "all"
+                    ? "bg-[#FFF9F0] text-[#641B2B]"
+                    : "bg-[#641B2B] text-[#FFF9F0]"
                 }`}
               >
-                <img
-                  src={cat.image}
-                  alt={cat.shortName}
-                  className="h-7 w-7 rounded-full object-cover"
-                />
-                <span>{cat.shortName}</span>
-              </Link>
-            ))}
+                FULL MENU ›
+              </span>
+            </Link>
+
+            {CATEGORIES.map((cat) => {
+              const catDishes = getDishesByCategory(cat.slug);
+              const minPrice = catDishes.length
+                ? Math.min(...catDishes.map((d) => d.price))
+                : 0;
+              const active = activeCategoryPill === cat.slug;
+              return (
+                <Link
+                  key={cat.slug}
+                  href={`/menu/${cat.slug}`}
+                  onClick={() => setActiveCategoryPill(cat.slug)}
+                  className={`flex w-32 shrink-0 snap-start flex-col items-center justify-between rounded-[22px] border p-3 text-center shadow-xs transition ${
+                    active
+                      ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
+                      : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] hover:border-[#641B2B]"
+                  }`}
+                >
+                  <span className="font-display text-[11px] leading-tight font-extrabold">
+                    {cat.shortName}
+                  </span>
+                  <div className="relative my-2 flex h-16 w-16 items-center justify-center">
+                    <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 h-full w-full">
+                      <polygon
+                        points="50,2 58,15 73,8 73,23 89,23 82,37 96,45 84,56 94,69 78,73 82,88 66,85 62,98 50,88 38,98 34,85 18,88 22,73 6,69 16,56 4,45 18,37 11,23 27,23 27,8 42,15"
+                        fill={active ? "#FFF9F0" : "#641B2B"}
+                      />
+                    </svg>
+                    <img
+                      src={cat.image}
+                      alt={cat.shortName}
+                      className="relative z-10 h-11 w-11 rounded-full border border-[#FFF9F0] object-cover"
+                    />
+                  </div>
+                  {minPrice > 0 && (
+                    <span
+                      className={`whitespace-nowrap rounded-full px-2.5 py-1 font-sans text-[10px] leading-none font-extrabold tracking-wide uppercase ${
+                        active
+                          ? "bg-[#FFF9F0] text-[#641B2B]"
+                          : "bg-[#641B2B] text-[#FFF9F0]"
+                      }`}
+                    >
+                      FROM ₹{minPrice}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
           </div>
+        </section>
+
+        {/* SECTION 05 — PROMOTIONAL CAMPAIGN AREA (Diagonal-Slice Banner + ARRANGE THE GRID) */}
+        <section className="mx-auto max-w-[1320px] space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+          <div className="grid items-center overflow-hidden rounded-[24px] border border-[#DCC9B8] bg-[#FFF9F0] shadow-sm lg:grid-cols-12">
+            <div className="space-y-3 p-6 sm:p-8 lg:col-span-6">
+              <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#641B2B] sm:text-3xl">
+                Unlock Your Kitchen Reward
+              </h2>
+              <p className="max-w-md text-sm text-[#765D5D]">
+                Complete the 3×3 dish puzzle below to reveal your active{" "}
+                <span className="font-bold text-[#32151D]">XPRESSGRID</span> coupon code.
+              </p>
+              <div className="pt-1">
+                <Link
+                  href="/offers"
+                  className="inline-flex rounded-full bg-[#641B2B] px-6 py-2.5 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+                >
+                  VIEW OFFERS
+                </Link>
+              </div>
+              <p className="text-[10px] text-[#765D5D]">*T&amp;C apply</p>
+            </div>
+
+            {/* 3 Diagonal-Sliced Dish Strips */}
+            <div className="flex h-44 gap-2 overflow-hidden pr-2 sm:h-52 lg:col-span-6">
+              {[
+                DISH_IMAGES.chicken65Biryani,
+                DISH_IMAGES.chickenTikka,
+                DISH_IMAGES.apolloFish,
+              ].map((src, i) => (
+                <div
+                  key={i}
+                  className="h-full flex-1 -skew-x-12 overflow-hidden border-l-4 border-[#FFF9F0] bg-[#F2E7D5]"
+                >
+                  <img
+                    src={src}
+                    alt="Mughal Xpress signature dish"
+                    loading="lazy"
+                    className="h-full w-full skew-x-12 scale-125 object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <ArrangeTheGrid />
         </section>
 
         {/* SECTION 07 — HALL OF CRAVINGS */}
@@ -130,9 +306,9 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="no-scrollbar flex gap-5 overflow-x-auto pt-4 pb-4 lg:grid lg:grid-cols-3">
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pt-4 pb-4 lg:grid lg:grid-cols-3 lg:gap-5">
             {hallDishes.slice(0, 3).map((dish, idx) => (
-              <div key={dish.id} className="relative w-[280px] shrink-0 lg:w-auto">
+              <div key={dish.id} className="relative w-[82vw] max-w-[300px] shrink-0 snap-center lg:w-auto lg:max-w-none">
                 <PeelSticker
                   label={idx === 0 ? "TOP" : idx === 1 ? "HOT" : "ICON"}
                   className=" -top-3 right-3 z-20 !absolute"
@@ -143,38 +319,55 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 08 — EXPLORE THE MENU */}
-        <section className="bg-[#FFF9F0]/60 py-16">
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#32151D] sm:text-4xl">
-              Whatever You&apos;re Craving, It&apos;s Here.
-            </h2>
+        {/* MASTER MENU BOOK (DesktopMenuBook + MobileMenuBook, No ScrollTrigger) */}
+        <MenuBookSection
+          categories={CATEGORIES.map((c, idx) => ({
+            id: c.slug,
+            name: c.name,
+            slug: c.slug,
+            description: c.description,
+            display_order: idx,
+            is_visible: 1,
+          }))}
+          dishes={MENU_ITEMS.map((d, idx) => ({
+            id: d.id,
+            name: d.name,
+            slug: d.slug,
+            category: d.categoryLabel,
+            category_id: d.category,
+            price: d.portions ? `₹${d.portions[0].price} / ₹${d.portions[1].price}` : `₹${d.price}`,
+            description: d.tagline || "",
+            image: d.image,
+            is_veg: d.isVeg ? 1 : 0,
+            is_featured: d.featured ? 1 : 0,
+            is_visible: d.available ? 1 : 0,
+            display_order: idx,
+          }))}
+        />
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* SECTION 08 — EXPLORE THE MENU (Starburst Category Badges) */}
+        <ScallopedDivider topColor="#2A0B12" bottomColor="#FFF9F0" />
+        <section className="bg-[#FFF9F0] py-16">
+          <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <span className="font-hand text-2xl font-bold text-[#641B2B]">
+                pick your craving
+              </span>
+              <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#32151D] sm:text-4xl">
+                Whatever You&apos;re Craving, It&apos;s Here.
+              </h2>
+            </div>
+
+            <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
               {CATEGORIES.slice(0, 8).map((cat, idx) => {
-                const isBurgundy = idx % 3 === 0;
+                const colors = ["#641B2B", "#8E3347", "#3D101C", "#641B2B"];
                 return (
-                  <Link
-                    key={cat.slug}
-                    href={`/menu/${cat.slug}`}
-                    className={`group flex flex-col justify-between overflow-hidden rounded-[22px] border p-5 transition hover:-translate-y-0.5 ${
-                      isBurgundy
-                        ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                        : "border-[#DCC9B8] bg-[#F2E7D5] text-[#32151D]"
-                    }`}
-                  >
-                    <div className="aspect-[5/4] overflow-hidden rounded-[14px]">
-                      <img
-                        src={cat.image}
-                        alt={cat.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="mt-4 flex items-center justify-between">
-                      <h3 className="font-display text-lg font-extrabold">{cat.name}</h3>
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </div>
+                  <Link key={cat.slug} href={`/menu/${cat.slug}`} className="flex justify-center">
+                    <StarburstBadge
+                      image={cat.image}
+                      label={cat.shortName}
+                      bgColor={colors[idx % colors.length]}
+                    />
                   </Link>
                 );
               })}
@@ -182,30 +375,64 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SECTION 09 — THE FOOD DISCOVERY FEED */}
-        <section className="mx-auto max-w-[1320px] space-y-14 px-4 py-16 sm:px-6 lg:px-8">
+        {/* SECTION 09 — THE FOOD DISCOVERY FEED (Food-Delivery Collection Cards) */}
+        <section className="mx-auto max-w-[1320px] space-y-8 px-4 py-14 sm:px-6 lg:px-8">
           {CATEGORIES.slice(0, 4).map((cat) => {
-            const items = getDishesByCategory(cat.slug).slice(0, 3);
+            const items = getDishesByCategory(cat.slug).slice(0, 4);
             return (
-              <div key={cat.slug}>
-                <div className="mb-6 flex items-end justify-between gap-4">
-                  <div>
-                    <h3 className="font-display text-2xl font-extrabold text-[#32151D] sm:text-3xl">
+              <div
+                key={cat.slug}
+                className="rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] p-4 shadow-xs sm:p-6"
+              >
+                <div className="mb-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="font-display text-xl font-extrabold text-[#32151D] sm:text-2xl">
                       {cat.name}
                     </h3>
-                    <p className="mt-1 text-sm text-[#765D5D]">{cat.description}</p>
+                    <Link
+                      href={`/menu/${cat.slug}`}
+                      className="shrink-0 rounded-full border border-[#DCC9B8] bg-[#F2E7D5]/70 px-3 py-1 font-display text-[11px] font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:border-[#641B2B] hover:bg-[#641B2B] hover:text-[#FFF9F0]"
+                    >
+                      View All →
+                    </Link>
                   </div>
-                  <Link
-                    href={`/menu/${cat.slug}`}
-                    className="shrink-0 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase hover:underline"
-                  >
-                    View All →
-                  </Link>
+                  <p className="mt-1 text-xs text-[#765D5D] sm:text-sm">{cat.description}</p>
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-4">
                   {items.map((dish) => (
-                    <ProductCard key={dish.id} dish={dish} onQuickView={setQuickViewDish} />
+                    <div
+                      key={dish.id}
+                      className="w-[155px] shrink-0 snap-start sm:w-[190px] lg:w-auto"
+                    >
+                      <div className="relative aspect-square overflow-hidden rounded-[14px] bg-[#F2E7D5]">
+                        <Link href={`/menu/${dish.category}/${dish.slug}`} className="block h-full w-full">
+                          <img
+                            src={dish.image}
+                            alt={dish.name}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                          />
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => setQuickViewDish(dish)}
+                          aria-label={`View options for ${dish.name}`}
+                          className="absolute right-2 bottom-2 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] font-display text-sm font-extrabold text-[#641B2B] shadow-md transition hover:bg-[#641B2B] hover:text-[#FFF9F0]"
+                        >
+                          →
+                        </button>
+                      </div>
+                      <p className="mt-2 font-display text-sm font-extrabold text-[#32151D]">
+                        ₹{dish.price}
+                      </p>
+                      <Link
+                        href={`/menu/${dish.category}/${dish.slug}`}
+                        className="mt-0.5 line-clamp-2 block text-xs font-semibold text-[#765D5D] hover:text-[#641B2B]"
+                      >
+                        {dish.name}
+                      </Link>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -286,6 +513,7 @@ export default function HomePage() {
         <BuildYourFeast />
 
         {/* SECTION 12 — DEVIL'S DEN TEASER (Dark Editorial + Script Overlay) */}
+        <ScallopedDivider topColor="#F2E7D5" bottomColor="#0D0B0D" />
         <section className="overflow-hidden bg-[#0D0B0D] py-16 text-white sm:py-24">
           <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
             {/* Pill Flow Strip */}
@@ -494,8 +722,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <ScallopedDivider topColor="#641B2B" bottomColor="#F2E7D5" />
-
         {/* SECTION 16 — FOLLOW THE CRAVINGS */}
         <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -631,6 +857,7 @@ export default function HomePage() {
       <MobileBottomNav />
 
       <ProductBottomSheet dish={quickViewDish} onClose={() => setQuickViewDish(null)} />
+      <WelcomePromoPopup />
     </div>
   );
 }

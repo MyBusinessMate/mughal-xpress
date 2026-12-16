@@ -50,17 +50,17 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
     <section className="border-b border-[#DCC9B8] bg-[#FFF9F0]/70 py-3">
       <div
         ref={containerRef}
-        className="relative mx-auto flex max-w-[1320px] flex-col gap-3 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8"
+        className="relative mx-auto flex max-w-[1320px] items-center gap-2.5 px-4 sm:gap-3 sm:px-6 lg:px-8"
       >
-        {/* Location */}
-        <div className="flex shrink-0 items-center gap-2 rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-4 py-2 text-xs font-semibold text-[#32151D]">
+        {/* Location (Desktop/Tablet) */}
+        <div className="hidden shrink-0 items-center gap-2 rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-4 py-2.5 text-xs font-semibold text-[#32151D] sm:flex">
           <MapPin className="h-4 w-4 text-[#641B2B]" />
           <span>{SITE_CONFIG.location.address || "Mughal Xpress Kitchen"}</span>
         </div>
 
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#765D5D]" />
+          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#641B2B]" />
           <input
             ref={inputRef}
             type="search"
@@ -72,7 +72,7 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
             }}
             placeholder={PROMPTS[promptIdx]}
             aria-label="Search dishes"
-            className="w-full rounded-full border border-[#DCC9B8] bg-[#FFF9F0] py-2.5 pr-10 pl-10 text-sm text-[#32151D] placeholder:text-[#765D5D] focus:border-[#641B2B] focus:outline-none"
+            className="w-full rounded-full border border-[#DCC9B8] bg-[#FFF9F0] py-2.5 pr-9 pl-10 text-sm text-[#32151D] shadow-xs placeholder:text-[#765D5D] focus:border-[#641B2B] focus:outline-none"
           />
           {query && (
             <button
@@ -86,23 +86,23 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
           )}
         </div>
 
-        {/* Veg Only On/Off Switch */}
+        {/* Veg Only On/Off Switch (Compact stacked on mobile, inline on desktop) */}
         <button
           type="button"
           role="switch"
           aria-checked={vegOnly}
           onClick={() => setVegOnly((v) => !v)}
-          className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-3.5 py-2 text-xs font-bold text-[#32151D] transition hover:border-[#641B2B]"
+          className="inline-flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl border border-[#DCC9B8] bg-[#FFF9F0] px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-[#32151D] uppercase shadow-xs transition hover:border-[#641B2B] sm:flex-row sm:gap-2.5 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs sm:tracking-normal sm:normal-case"
         >
-          <span>Veg Only</span>
+          <span>Veg</span>
           <span
-            className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors duration-200 ${
+            className={`relative inline-flex h-4 w-8 shrink-0 items-center rounded-full transition-colors duration-200 sm:h-5 sm:w-9 ${
               vegOnly ? "bg-emerald-700" : "bg-[#DCC9B8]"
             }`}
           >
             <span
-              className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform duration-200 ${
-                vegOnly ? "translate-x-4.5" : "translate-x-1"
+              className={`inline-block h-3 w-3 transform rounded-full bg-white shadow transition-transform duration-200 sm:h-3.5 sm:w-3.5 ${
+                vegOnly ? "translate-x-4 sm:translate-x-4.5" : "translate-x-0.5 sm:translate-x-1"
               }`}
             />
           </span>

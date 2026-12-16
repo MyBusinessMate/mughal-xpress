@@ -31,7 +31,7 @@ export function MobileBottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center gap-1 rounded-xl px-3 py-1 text-[11px] font-semibold transition ${
+              className={`flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition active:scale-95 ${
                 active ? "text-[#641B2B]" : "text-[#765D5D] hover:text-[#32151D]"
               }`}
             >

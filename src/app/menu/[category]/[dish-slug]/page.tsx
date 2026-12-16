@@ -55,12 +55,12 @@ export default function DishDetailPage({
 
         {/* Two-Column Product Layout */}
         <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left: 4:5 Hero Image */}
-          <div className="overflow-hidden rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] lg:col-span-6">
+          {/* Left: Hero Image (No cropping) */}
+          <div className="overflow-hidden rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] p-4 lg:col-span-6">
             <img
               src={dish.image}
               alt={dish.name}
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-square w-full rounded-[20px] object-contain"
             />
           </div>
 

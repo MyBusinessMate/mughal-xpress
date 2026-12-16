@@ -62,6 +62,8 @@ body {
   color: var(--mx-text);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  touch-action: manipulation;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -97,6 +99,14 @@ h1, h2, h3, h4, .font-display {
   clip-path: polygon(
     0% 8px, 8px 0%, calc(100% - 8px) 0%, 100% 8px,
     100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px)
+  );
+}
+
+.shape-mughal-arch {
+  clip-path: polygon(
+    50% 0%, 66% 7%, 85% 15%, 100% 28%,
+    100% 100%, 0% 100%,
+    0% 28%, 15% 15%, 34% 7%
   );
 }
 

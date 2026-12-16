@@ -140,7 +140,15 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
           </Link>
 
           {/* Right: Desktop Links + Actions */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Link
+              href="/devils-den"
+              aria-label="Enter Devil's Den"
+              className="inline-flex items-center gap-1 rounded-full bg-[#0D0B0D] px-2.5 py-1.5 font-display text-[10px] font-extrabold tracking-wider text-[#FF4545] uppercase transition hover:bg-[#300B15] lg:hidden"
+            >
+              <Flame className="h-3 w-3" />
+              <span>Devil&apos;s Den</span>
+            </Link>
             <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary right">
               {RIGHT_LINKS.map((link) => (
                 <Link

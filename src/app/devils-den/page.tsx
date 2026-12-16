@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Flame, Music, Sparkles } from "lucide-react";
 import { DevilsDenNavbar, DevilsDenFooter } from "@/components/DevilsDenChrome";
+import { ScallopedDivider, StarburstBadge } from "@/components/CreativeAccents";
 import { SECTION_IMAGES } from "@/data/assets";
 import {
   CONFESSION_MOODS,
@@ -13,6 +15,30 @@ import {
 
 export default function DevilsDenPage() {
   const [selectedMood, setSelectedMood] = useState<string>(CONFESSION_MOODS[0].id);
+  const [dialIdx, setDialIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setDialIdx((i) => (i + 1) % 3), 3000);
+    return () => clearInterval(t);
+  }, []);
+
+  const DIAL_DRINKS = [
+    {
+      name: "Iced Devil's Brew",
+      tag: "ICED & BOLD",
+      img: SECTION_IMAGES.devilsDenIcedCoffee,
+    },
+    {
+      name: "Sinful Chocolate Shake",
+      tag: "THICK & SWEET",
+      img: SECTION_IMAGES.devilsDenChocolateShake,
+    },
+    {
+      name: "Midnight Speciality",
+      tag: "PURE CAFFEINE",
+      img: SECTION_IMAGES.devilsDenSpecialityCoffee,
+    },
+  ];
 
   const matchingDrinks = DEVILS_DEN_DRINKS.filter((d) =>
     d.moodTags.includes(selectedMood)
@@ -165,6 +191,106 @@ export default function DevilsDenPage() {
           </div>
         </section>
 
+        {/* SCALLOPED CREAM BAND — EXPLORE OUR SINS (Starburst Badges) */}
+        <ScallopedDivider topColor="#0D0B0D" bottomColor="#FFF9F0" />
+        <section className="bg-[#FFF9F0] py-14 text-[#32151D]">
+          <div className="mx-auto max-w-[1320px] px-4 text-center sm:px-6 lg:px-8">
+            <h2 className="font-display text-3xl font-black tracking-tight uppercase sm:text-4xl">
+              EXPLORE OUR SINS
+            </h2>
+            <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+              {DEVILS_DEN_CATEGORIES.slice(0, 4).map((cat, idx) => {
+                const colors = ["#E52B38", "#300B15", "#FF4545", "#0D0B0D"];
+                return (
+                  <Link
+                    key={cat.slug}
+                    href={`/devils-den/menu/${cat.slug}`}
+                    className="flex justify-center"
+                  >
+                    <StarburstBadge
+                      image={cat.image}
+                      label={cat.sinLabel}
+                      bgColor={colors[idx % colors.length]}
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        <ScallopedDivider topColor="#FFF9F0" bottomColor="#0D0B0D" />
+
+        {/* ANIMATED CURVED ARC DRINK DIAL (Starbucks-inspired "Special For You") */}
+        <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-[32px] border border-[#39262B] bg-gradient-to-br from-[#300B15] via-[#191316] to-[#0D0B0D] p-6 sm:p-12">
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              <div className="space-y-4 lg:col-span-6">
+                <span className="font-hand text-2xl font-bold text-[#FF4545]">
+                  special for you
+                </span>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={dialIdx}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -12 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#E52B38] uppercase">
+                      {DIAL_DRINKS[dialIdx].tag}
+                    </span>
+                    <h2 className="mt-1 font-display text-3xl font-black text-white sm:text-5xl">
+                      {DIAL_DRINKS[dialIdx].name}
+                    </h2>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Arc Selector Thumbnails */}
+                <div className="flex items-center gap-3 pt-4">
+                  {DIAL_DRINKS.map((drink, i) => (
+                    <button
+                      key={drink.name}
+                      type="button"
+                      onClick={() => setDialIdx(i)}
+                      aria-label={`Select ${drink.name}`}
+                      className={`h-16 w-16 overflow-hidden rounded-full border-2 transition-transform ${
+                        dialIdx === i
+                          ? "scale-110 border-[#E52B38] shadow-[0_0_20px_rgba(229,43,56,0.5)]"
+                          : "border-[#39262B] opacity-65 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={drink.img}
+                        alt={drink.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex justify-center lg:col-span-6">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={dialIdx}
+                    initial={{ scale: 0.88, rotate: -6, opacity: 0 }}
+                    animate={{ scale: 1, rotate: 4, opacity: 1 }}
+                    exit={{ scale: 0.88, rotate: 10, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className="h-72 w-60 overflow-hidden rounded-[28px] border-2 border-[#E52B38] bg-[#0D0B0D] shadow-[0_25px_60px_rgba(229,43,56,0.3)] sm:h-80 sm:w-64"
+                  >
+                    <img
+                      src={DIAL_DRINKS[dialIdx].img}
+                      alt={DIAL_DRINKS[dialIdx].name}
+                      className="h-full w-full object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* THE RED ROOM (3-Card Dark Wine Showcase) */}
         <section className="bg-[#300B15]/60 py-16">
           <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
@@ -219,6 +345,123 @@ export default function DevilsDenPage() {
                     {card.tag}
                   </span>
                   <h3 className="mt-1 font-display text-lg font-extrabold">{card.title}</h3>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* WHY PEOPLE LOVE DEVIL'S DEN (Radial Orbit Callout Section) */}
+        <section className="mx-auto max-w-[1320px] px-4 py-16 text-center sm:px-6 lg:px-8">
+          <h2 className="font-display text-3xl font-black tracking-tight uppercase sm:text-4xl">
+            WHY PEOPLE LOVE DEVIL&apos;S DEN
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-sm text-[#D7CDD0] sm:text-base">
+            Whether you&apos;re chasing a late-night focus boost or just here for a sweet treat,
+            there&apos;s a pour for that.
+          </p>
+
+          <div className="relative mx-auto mt-12 flex max-w-xl items-center justify-center py-8">
+            {/* Dashed Orbit Ring */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute h-72 w-72 rounded-full border border-dashed border-[#E52B38]/60 sm:h-96 sm:w-96"
+            />
+
+            {/* Tilted Center Drink */}
+            <div className="relative z-10 h-52 w-40 rotate-6 overflow-hidden rounded-[22px] border-2 border-[#E52B38] bg-[#191316] shadow-[0_0_40px_rgba(229,43,56,0.3)] sm:h-64 sm:w-48">
+              <img
+                src={SECTION_IMAGES.devilsDenIcedCoffee}
+                alt="Devil's Den Iced Coffee"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            {/* 4 Orbit Checkmark Nodes */}
+            {[
+              { label: "Bold Espresso", pos: "top-4 left-2 sm:top-8 sm:left-6" },
+              { label: "Ice-Cold Shakes", pos: "top-4 right-2 sm:top-8 sm:right-6" },
+              { label: "Zero Apologies", pos: "bottom-4 left-2 sm:bottom-8 sm:left-6" },
+              { label: "Crafted Fresh", pos: "bottom-4 right-2 sm:bottom-8 sm:right-6" },
+            ].map((node) => (
+              <div
+                key={node.label}
+                className={`absolute z-20 flex items-center gap-1.5 rounded-full border border-[#39262B] bg-[#191316] px-3 py-1.5 text-xs font-bold text-white shadow-lg ${node.pos}`}
+              >
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#E52B38] text-[10px] font-black text-white">
+                  ✓
+                </span>
+                <span>{node.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-col items-center gap-3">
+            <Link
+              href="/devils-den/menu"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E52B38] px-8 py-3.5 font-display text-xs font-extrabold tracking-wider text-white uppercase transition hover:bg-[#FF4545]"
+            >
+              EXPLORE DRINKS <ArrowRight className="h-4 w-4" />
+            </Link>
+            <span className="font-display text-sm font-extrabold tracking-wider text-[#D7CDD0]">
+              #StayDangerous
+            </span>
+          </div>
+        </section>
+
+        {/* WHAT WE LEFT OUT (HOPR-inspired Bold Contrast Section) */}
+        <section className="border-y border-[#39262B] bg-[#0D0B0D] py-16">
+          <div className="mx-auto max-w-[1320px] px-4 text-center sm:px-6 lg:px-8">
+            <h2 className="font-display text-3xl font-black tracking-tight uppercase sm:text-5xl">
+              WHAT WE LEFT OUT
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#D7CDD0]">
+              Matters just as much as what we pour in.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              {["0 Boring Sips", "0 Weak Roasts", "0 Apologies"].map((pill) => (
+                <span
+                  key={pill}
+                  className="rounded-full border border-[#E52B38]/60 bg-[#191316] px-4 py-1.5 font-display text-xs font-extrabold tracking-wider text-[#FF4545] uppercase"
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* KEEP THE LATE-NIGHT RITUAL (4-Step Ritual Card) */}
+        <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="rounded-[28px] border border-[#39262B] bg-[#191316] p-6 sm:p-10">
+            <div className="text-center">
+              <h2 className="font-display text-3xl font-black tracking-tight uppercase sm:text-4xl">
+                KEEP THE LATE-NIGHT RITUAL
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#D7CDD0]">
+                Four steps from thirsty to dangerous.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { num: "01", title: "PICK YOUR SIN", desc: "Sweet, strong, cold, or unhinged." },
+                { num: "02", title: "DOUBLE SHOT ENERGY", desc: "Bold espresso pulled fresh." },
+                { num: "03", title: "ICE-COLD POUR", desc: "Shaken hard over crystal ice." },
+                { num: "04", title: "STAY DANGEROUS", desc: "Caffeine is our love language." },
+              ].map((step) => (
+                <div
+                  key={step.num}
+                  className="rounded-[18px] border border-[#39262B] bg-[#0D0B0D] p-5"
+                >
+                  <span className="font-display text-xs font-black tracking-widest text-[#E52B38]">
+                    STEP {step.num}
+                  </span>
+                  <h3 className="mt-2 font-display text-base font-extrabold text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-[#D7CDD0]">{step.desc}</p>
                 </div>
               ))}
             </div>

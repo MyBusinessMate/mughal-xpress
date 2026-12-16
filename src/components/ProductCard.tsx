@@ -44,13 +44,19 @@ export function ProductCard({
         !dish.available ? "opacity-75" : ""
       }`}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F2E7D5]">
-        <Link href={href} className="block h-full w-full">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FFF9F0] p-3">
+        {/* Signature Burgundy Top-Left Corner Accent */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-6 -left-6 z-10 h-20 w-20 rounded-full bg-[#641B2B]"
+        />
+
+        <Link href={href} className="relative z-0 block h-full w-full">
           <img
             src={dish.image}
             alt={dish.name}
             loading="lazy"
-            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+            className={`h-full w-full object-contain transition-transform duration-300 group-hover:scale-105 ${
               !dish.available ? "grayscale" : ""
             }`}
           />

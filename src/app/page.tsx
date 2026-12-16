@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Flame, MapPin, Phone, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Flame, MapPin, Phone, Clock, Sparkles, Heart, MessageCircle, Send, Bookmark } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { MughalFooter } from "@/components/MughalFooter";
@@ -44,6 +44,14 @@ export default function HomePage() {
   const mobileCategoryRailRef = useRef<HTMLDivElement>(null);
   const [quickViewDish, setQuickViewDish] = useState<DishItem | null>(null);
   const [activeCategoryPill, setActiveCategoryPill] = useState<string>("all");
+  const [igIdx, setIgIdx] = useState(0);
+
+  const IG_POSTS = [
+    { label: "Feast Nights", img: SECTION_IMAGES.foodPlatter, caption: "One dish? That's not how we roll." },
+    { label: "Handi Drops", img: SECTION_IMAGES.finalServe, caption: "Steaming dum biryani straight from the handi." },
+    { label: "Tandoor Fire", img: SECTION_IMAGES.restaurantAtmosphere, caption: "Good food deserves good company." },
+    { label: "Spice Craft", img: SECTION_IMAGES.behindTheHandi, caption: "There's more to it than just a recipe." },
+  ];
 
   const hallDishes = MENU_ITEMS.filter((d) => HALL_OF_CRAVINGS_IDS.includes(d.id));
 
@@ -722,40 +730,102 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        {/* SECTION 16 — FOLLOW THE CRAVINGS */}
-        <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-display text-2xl font-extrabold text-[#32151D] sm:text-3xl">
-                Good Food Deserves Good Company.
-              </h2>
-            </div>
-            {SITE_CONFIG.location.instagramUrl && (
-              <a
-                href={SITE_CONFIG.location.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase underline"
-              >
-                Follow on Instagram →
-              </a>
-            )}
+        {/* SECTION 16 — FOLLOW THE CRAVINGS (#GoodFoodGreatMood Instagram Showcase) */}
+        <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="font-display text-3xl font-black tracking-tight text-[#32151D] sm:text-4xl">
+              #GoodFoodGreatMood
+            </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#765D5D]">
+              Good food deserves good company. Tag your Mughal Xpress moments.
+            </p>
           </div>
-          <div className="no-scrollbar mt-6 flex gap-4 overflow-x-auto pb-2">
-            {[
-              SECTION_IMAGES.foodPlatter,
-              SECTION_IMAGES.finalServe,
-              SECTION_IMAGES.restaurantAtmosphere,
-              SECTION_IMAGES.behindTheHandi,
-            ].map((src, i) => (
-              <img
-                key={i}
-                src={src}
-                alt="Mughal Xpress food moment"
-                loading="lazy"
-                className="aspect-[3/2] h-48 shrink-0 rounded-[16px] object-cover sm:h-56"
-              />
-            ))}
+
+          <div className="mx-auto mt-10 max-w-3xl space-y-10">
+            {/* 4-Moment Grid */}
+            <div className="grid grid-cols-2 gap-4">
+              {IG_POSTS.map((post, i) => (
+                <button
+                  key={post.label}
+                  type="button"
+                  onClick={() => setIgIdx(i)}
+                  className={`group relative overflow-hidden rounded-[18px] border-2 text-left transition ${
+                    igIdx === i ? "border-[#641B2B] shadow-md" : "border-[#DCC9B8]"
+                  }`}
+                >
+                  <img
+                    src={post.img}
+                    alt={post.label}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <div className="bg-[#FFF9F0] px-3 py-2">
+                    <span className="font-display text-xs font-extrabold text-[#32151D]">
+                      {post.label}
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            {/* Interactive Stacked Instagram Card */}
+            <div className="flex flex-col items-center">
+              <div className="w-full max-w-sm -rotate-1 rounded-[20px] border border-[#DCC9B8] bg-white p-3.5 shadow-2xl transition hover:rotate-0">
+                <div className="mb-2.5 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#641B2B] font-display text-[10px] font-black text-[#FFF9F0]">
+                      MX
+                    </span>
+                    <span className="font-display text-xs font-extrabold text-[#32151D]">
+                      @mughalxpress
+                    </span>
+                  </div>
+                  <span className="text-xs font-bold text-[#765D5D]">•••</span>
+                </div>
+
+                <img
+                  src={IG_POSTS[igIdx].img}
+                  alt={IG_POSTS[igIdx].label}
+                  className="aspect-square w-full rounded-[12px] object-cover"
+                />
+
+                <div className="mt-3 flex items-center justify-between text-[#32151D]">
+                  <div className="flex items-center gap-3">
+                    <Heart className="h-5 w-5 fill-[#E52B38] text-[#E52B38]" />
+                    <MessageCircle className="h-5 w-5" />
+                    <Send className="h-5 w-5" />
+                  </div>
+                  <Bookmark className="h-5 w-5" />
+                </div>
+
+                <p className="mt-2 text-xs text-[#32151D]">
+                  <span className="font-bold">mughalxpress</span> {IG_POSTS[igIdx].caption}
+                </p>
+              </div>
+
+              {/* Back & Forth Buttons */}
+              <div className="mt-5 flex items-center gap-3">
+                <button
+                  type="button"
+                  aria-label="Previous Instagram post"
+                  onClick={() => setIgIdx((i) => (i - 1 + IG_POSTS.length) % IG_POSTS.length)}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] hover:border-[#641B2B]"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <span className="font-display text-xs font-bold text-[#765D5D]">
+                  {igIdx + 1} / {IG_POSTS.length}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next Instagram post"
+                  onClick={() => setIgIdx((i) => (i + 1) % IG_POSTS.length)}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#641B2B] text-[#FFF9F0] hover:bg-[#8E3347]"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 

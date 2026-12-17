@@ -399,7 +399,7 @@ export default function HomePage() {
               >
                 <div className="mb-4">
                   <div className="flex items-center justify-between gap-3">
-                    <h3 className="font-display text-xl font-extrabold text-[#32151D] sm:text-2xl">
+                    <h3 className="truncate font-display text-lg font-extrabold text-[#32151D] sm:text-2xl">
                       {cat.name}
                     </h3>
                     <Link

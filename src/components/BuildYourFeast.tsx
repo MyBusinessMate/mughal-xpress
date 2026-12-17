@@ -112,7 +112,7 @@ export function BuildYourFeast() {
 
           {/* Dish Picker Grid */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {FEAST_POOL.map((dish) => {
+            {FEAST_POOL.slice(0, 6).map((dish) => {
               const qty = cart[dish.id] || 0;
               return (
                 <div

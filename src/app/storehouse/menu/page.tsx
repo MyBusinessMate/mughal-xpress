@@ -15,7 +15,9 @@ export default function StorehouseMenuPage() {
   const [visibilityFilter, setVisibilityFilter] = useState<"all" | "published" | "hidden">("all");
   const [menuBookFilter, setMenuBookFilter] = useState<"all" | "included" | "excluded">("all");
   const [sortBy, setSortBy] = useState<"name" | "price" | "rating">("name");
+  const [page, setPage] = useState(1);
   const [dishToRemove, setDishToRemove] = useState<StorehouseDish | null>(null);
+  const PAGE_SIZE = 15;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -32,7 +34,14 @@ export default function StorehouseMenuPage() {
       .sort((a, b) => {
         if (sortBy === "price") return a.sellingPrice - b.sellingPrice;
         if (sortBy === "rating") {
-          return (
+          const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = useMemo(
+    () => filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filtered, safePage]
+  );
+
+  return (
             getRatingMetrics(b.ratingDistribution).averageRating -
             getRatingMetrics(a.ratingDistribution).averageRating
           );
@@ -40,6 +49,13 @@ export default function StorehouseMenuPage() {
         return a.name.localeCompare(b.name);
       });
   }, [dishes, query, categoryFilter, visibilityFilter, menuBookFilter, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = useMemo(
+    () => filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filtered, safePage]
+  );
 
   return (
     <div className="space-y-6">
@@ -143,7 +159,7 @@ export default function StorehouseMenuPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EAEAEA]">
-                {filtered.map((dish) => {
+                {paginated.map((dish) => {
                   const primaryImg =
                     dish.media.find((m) => m.isPrimary)?.url ?? dish.media[0]?.url;
                   const { discountPercentage } = getDiscountMetrics(
@@ -154,7 +170,14 @@ export default function StorehouseMenuPage() {
                     dish.ratingDistribution
                   );
 
-                  return (
+                  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginated = useMemo(
+    () => filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE),
+    [filtered, safePage]
+  );
+
+  return (
                     <tr key={dish.id} className="hover:bg-[#F7F6F3]/60">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
@@ -302,6 +325,32 @@ export default function StorehouseMenuPage() {
             ))}
           </div>
         </>
+      )}
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between rounded-lg border border-[#EAEAEA] bg-white px-4 py-3 text-xs">
+          <span className="text-[#787774]">
+            Page {safePage} of {totalPages} ({filtered.length} dishes)
+          </span>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="rounded border border-[#EAEAEA] px-3 py-1 disabled:opacity-40"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="rounded border border-[#EAEAEA] px-3 py-1 disabled:opacity-40"
+            >
+              Next
+            </button>
+          </div>
+        </div>
       )}
 
       <ConfirmModal

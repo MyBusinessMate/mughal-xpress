@@ -252,17 +252,23 @@ export function MughalFooter() {
             ].map((soc) => (
               <span
                 key={soc.alt}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] p-2 transition hover:border-[#641B2B]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] p-2 text-[#32151D] transition hover:border-[#641B2B]"
               >
-                <img src={soc.src} alt={soc.alt} className="h-4 w-4 object-contain" />
+                {soc.alt === "X" ? (
+                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-label="X">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                ) : (
+                  <img src={soc.src} alt={soc.alt} className="h-4 w-4 object-contain" />
+                )}
               </span>
             ))}
           </div>
           <div className="flex items-center gap-5">
-            <Link href="/about" className="hover:text-[#641B2B]">
+            <Link href="/terms-and-conditions" className="hover:text-[#641B2B]">
               Terms &amp; Conditions
             </Link>
-            <Link href="/contact" className="hover:text-[#641B2B]">
+            <Link href="/privacy-policy" className="hover:text-[#641B2B]">
               Privacy Policy
             </Link>
           </div>

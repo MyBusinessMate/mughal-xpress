@@ -87,9 +87,16 @@ export function ProductCard({
                 {dish.categoryLabel}
               </span>
             </div>
-            <span className="font-display text-sm font-extrabold text-[#641B2B]">
-              {priceDisplay}
-            </span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display text-sm font-extrabold text-[#641B2B]">
+                {priceDisplay}
+              </span>
+              {dish.originalPrice && dish.originalPrice > dish.price && (
+                <span className="text-xs text-[#765D5D] line-through">
+                  ₹{dish.originalPrice}
+                </span>
+              )}
+            </div>
           </div>
 
           <Link href={href} className="mt-2 block">

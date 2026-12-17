@@ -8,6 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { MughalFooter } from "@/components/MughalFooter";
 import { ProductCard, VegIndicator } from "@/components/ProductCard";
+import { FaqSection } from "@/components/FaqSection";
 import { getDishBySlug, getRelatedDishes } from "@/data/menu";
 import { SITE_CONFIG } from "@/data/site-config";
 import { useSaved } from "@/context/SavedContext";
@@ -140,6 +141,16 @@ export default function DishDetailPage({
               </div>
             )}
 
+            {/* Spice Level & Dietary Indicator */}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-3 py-1 text-xs font-bold text-[#641B2B]">
+                Spice: Medium
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-3 py-1 text-xs font-bold text-[#32151D]">
+                {dish.isVeg ? "Vegetarian" : "Non-Vegetarian"}
+              </span>
+            </div>
+
             {/* Mode A: External Ordering Actions */}
             <div className="space-y-3 rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] p-5">
               <p className="font-display text-xs font-extrabold tracking-wider text-[#765D5D] uppercase">
@@ -210,6 +221,22 @@ export default function DishDetailPage({
         </section>
         <RecentlyExplored excludeId={dish.id} />
       </main>
+
+      <FaqSection
+        faqs={[
+          {
+            question: `What is ${dish.name}?`,
+            answer:
+              dish.tagline ||
+              `${dish.name} is a signature ${dish.categoryLabel} dish prepared fresh at Mughal Xpress.`,
+          },
+          {
+            question: `How can I order ${dish.name}?`,
+            answer:
+              "Use the Order Now options on this page to open our configured delivery partner platforms (Swiggy or Zomato).",
+          },
+        ]}
+      />
 
       <MughalFooter />
       <MobileBottomNav />

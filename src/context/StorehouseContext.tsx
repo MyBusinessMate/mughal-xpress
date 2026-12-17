@@ -65,11 +65,13 @@ function applyThemeVars(colors: TemporaryThemeColors | null) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
   if (!colors) {
+    root.removeAttribute("data-temp-theme");
     root.style.removeProperty("--theme-text");
     root.style.removeProperty("--theme-background");
     root.style.removeProperty("--theme-accent");
     return;
   }
+  root.setAttribute("data-temp-theme", "true");
   root.style.setProperty("--theme-text", colors.text);
   root.style.setProperty("--theme-background", colors.background);
   root.style.setProperty("--theme-accent", colors.accent);

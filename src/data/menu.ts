@@ -24,6 +24,7 @@ export interface DishItem {
   categoryLabel: string;
   isVeg: boolean;
   price: number; // Base / single price or Half price for biryanis
+  originalPrice?: number;
   portions?: DishPortion[];
   image: string;
   tagline?: string;

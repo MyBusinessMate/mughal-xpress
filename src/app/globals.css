@@ -143,3 +143,29 @@ button:not(:disabled):active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Temporary /color theme overrides */
+html[data-temp-theme="true"] body {
+  background-color: var(--theme-background) !important;
+  color: var(--theme-text) !important;
+}
+
+html[data-temp-theme="true"] .bg-\[\#F2E7D5\] {
+  background-color: var(--theme-background) !important;
+}
+
+html[data-temp-theme="true"] .text-\[\#32151D\] {
+  color: var(--theme-text) !important;
+}
+
+html[data-temp-theme="true"] .bg-\[\#641B2B\] {
+  background-color: var(--theme-accent) !important;
+}
+
+html[data-temp-theme="true"] .text-\[\#641B2B\] {
+  color: var(--theme-accent) !important;
+}
+
+html[data-temp-theme="true"] .border-\[\#641B2B\] {
+  border-color: var(--theme-accent) !important;
+}

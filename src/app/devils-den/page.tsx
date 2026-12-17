@@ -250,64 +250,71 @@ export default function DevilsDenPage() {
         </section>
         <ScallopedDivider topColor="#FFF9F0" bottomColor="#0D0B0D" />
 
-        {/* ANIMATED CURVED ARC DRINK DIAL (Starbucks-inspired "Special For You") */}
+        {/* INTERACTIVE TASTING SPOTLIGHT */}
         <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[32px] border border-[#39262B] bg-gradient-to-br from-[#300B15] via-[#191316] to-[#0D0B0D] p-6 sm:p-12">
+          <div className="relative overflow-hidden rounded-[28px] border border-[#39262B] bg-[#191316] p-6 sm:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-12">
-              <div className="space-y-4 lg:col-span-6">
+              {/* Left: Numbered Drink Selector */}
+              <div className="space-y-3 lg:col-span-6">
                 <span className="font-hand text-2xl font-bold text-[#FF4545]">
-                  special for you
+                  house pours
                 </span>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={dialIdx}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#E52B38] uppercase">
-                      {DIAL_DRINKS[dialIdx].tag}
-                    </span>
-                    <h2 className="mt-1 font-display text-3xl font-black text-white sm:text-5xl">
-                      {DIAL_DRINKS[dialIdx].name}
-                    </h2>
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Arc Selector Thumbnails */}
-                <div className="flex items-center gap-3 pt-4">
-                  {DIAL_DRINKS.map((drink, i) => (
-                    <button
-                      key={drink.name}
-                      type="button"
-                      onClick={() => setDialIdx(i)}
-                      aria-label={`Select ${drink.name}`}
-                      className={`h-16 w-16 overflow-hidden rounded-full border-2 transition-transform ${
-                        dialIdx === i
-                          ? "scale-110 border-[#E52B38] shadow-[0_0_20px_rgba(229,43,56,0.5)]"
-                          : "border-[#39262B] opacity-65 hover:opacity-100"
-                      }`}
-                    >
-                      <img
-                        src={drink.img}
-                        alt={drink.name}
-                        className="h-full w-full object-cover"
-                      />
-                    </button>
-                  ))}
+                <div className="space-y-2.5 pt-2">
+                  {DIAL_DRINKS.map((drink, i) => {
+                    const active = dialIdx === i;
+                    return (
+                      <button
+                        key={drink.name}
+                        type="button"
+                        onClick={() => setDialIdx(i)}
+                        className={`flex w-full items-center justify-between rounded-2xl border px-5 py-4 text-left transition ${
+                          active
+                            ? "border-[#E52B38] bg-[#300B15]/70 text-white"
+                            : "border-[#39262B] bg-[#0D0B0D]/60 text-[#D7CDD0] hover:border-[#E52B38]/50"
+                        }`}
+                      >
+                        <div className="flex items-center gap-4">
+                          <span
+                            className={`font-display text-sm font-black ${
+                              active ? "text-[#E52B38]" : "text-[#D7CDD0]/40"
+                            }`}
+                          >
+                            0{i + 1}
+                          </span>
+                          <div>
+                            <div className="font-display text-lg font-extrabold">
+                              {drink.name}
+                            </div>
+                            <div className="text-[11px] font-bold tracking-widest text-[#FF4545] uppercase">
+                              {drink.tag}
+                            </div>
+                          </div>
+                        </div>
+                        <ArrowRight
+                          className={`h-4 w-4 transition-transform ${
+                            active ? "translate-x-1 text-[#E52B38]" : "opacity-30"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="flex justify-center lg:col-span-6">
+              {/* Right: Spotlight Glass */}
+              <div className="relative flex items-center justify-center py-4 lg:col-span-6">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#E52B38]/20 blur-3xl"
+                />
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={dialIdx}
-                    initial={{ scale: 0.88, rotate: -6, opacity: 0 }}
-                    animate={{ scale: 1, rotate: 4, opacity: 1 }}
-                    exit={{ scale: 0.88, rotate: 10, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="h-72 w-56 sm:h-80 sm:w-64"
+                    initial={{ scale: 0.9, opacity: 0, y: 12 }}
+                    animate={{ scale: 1, opacity: 1, y: 0 }}
+                    exit={{ scale: 0.9, opacity: 0, y: -12 }}
+                    transition={{ duration: 0.28, ease: "easeOut" }}
+                    className="relative z-10 h-72 w-56 sm:h-80 sm:w-64"
                   >
                     <img
                       src={DIAL_DRINKS[dialIdx].img}
@@ -400,7 +407,7 @@ export default function DevilsDenPage() {
             />
 
             {/* Floating Center PNG Drink (No Card Border) */}
-            <div className="relative z-10 h-60 w-44 rotate-3 sm:h-72 sm:w-52">
+            <div className="relative z-10 h-60 w-44 rotate-12 sm:h-72 sm:w-52">
               <img
                 src="/images/dd-hero-section/devils-iced-coffee.png"
                 alt="Devil's Den Iced Coffee"
@@ -438,37 +445,6 @@ export default function DevilsDenPage() {
             <span className="font-display text-sm font-extrabold tracking-wider text-[#D7CDD0]">
               #StayDangerous
             </span>
-          </div>
-        </section>
-
-        {/* WHAT WE LEFT OUT (Bold Contrast Section) */}
-        <section className="relative overflow-hidden border-y border-[#39262B] bg-[#0D0B0D] py-16 sm:py-20">
-          <div className="mx-auto max-w-[1320px] px-4 text-center sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl font-black tracking-tight uppercase sm:text-5xl">
-              WHAT WE <span className="text-[#E52B38]">LEFT OUT</span>
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-[#D7CDD0]">
-              Matters just as much as what we pour in.
-            </p>
-            <div className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
-              {[
-                { num: "0", label: "Boring Sips" },
-                { num: "0", label: "Weak Roasts" },
-                { num: "0", label: "Apologies" },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-[#39262B] bg-[#191316] px-5 py-4 text-center"
-                >
-                  <div className="font-display text-3xl font-black text-[#E52B38]">
-                    {item.num}
-                  </div>
-                  <div className="mt-1 font-display text-xs font-extrabold tracking-wider text-white uppercase">
-                    {item.label}
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
@@ -583,24 +559,40 @@ export default function DevilsDenPage() {
                 Dark roasts, cold-foam pours, and late-night energy.
               </p>
             </div>
-            {/* 5 Transparent PNGs in a Compact Curved Arc */}
-            <div className="relative flex h-44 items-end justify-center gap-1 sm:h-52 sm:gap-2 lg:col-span-5">
-              {[
-                { src: "/images/dd-hero-section/devils-cold-brew.png", alt: "Devil's Cold Brew", cls: "-rotate-12 translate-y-4 scale-75 opacity-80" },
-                { src: "/images/dd-hero-section/devils-iced-coffee.png", alt: "Devil's Iced Coffee", cls: "-rotate-6 translate-y-1 scale-90 opacity-95" },
-                { src: "/images/dd-hero-section/hellfire-chocolate-shake.png", alt: "Hellfire Chocolate Shake", cls: "z-10 -translate-y-1 scale-105" },
-                { src: "/images/dd-hero-section/sinful-strawberry-frappe.png", alt: "Sinful Strawberry Frappe", cls: "rotate-6 translate-y-1 scale-90 opacity-95" },
-                { src: "/images/dd-hero-section/devils-mocha.png", alt: "Devil's Mocha", cls: "rotate-12 translate-y-4 scale-75 opacity-80" },
-              ].map((item) => (
-                <div key={item.alt} className={`h-32 w-14 sm:h-40 sm:w-16 ${item.cls}`}>
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="h-full w-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.65)]"
-                  />
-                </div>
-              ))}
+            {/* 5 Transparent PNGs in a Larger Auto-Rotating Curved Arc (3s) */}
+            <div className="relative flex h-56 items-end justify-center gap-2 sm:h-64 sm:gap-3 lg:col-span-5">
+              {(() => {
+                const BREW_DRINKS = [
+                  { src: "/images/dd-hero-section/devils-cold-brew.png", alt: "Devil's Cold Brew" },
+                  { src: "/images/dd-hero-section/devils-iced-coffee.png", alt: "Devil's Iced Coffee" },
+                  { src: "/images/dd-hero-section/hellfire-chocolate-shake.png", alt: "Hellfire Chocolate Shake" },
+                  { src: "/images/dd-hero-section/sinful-strawberry-frappe.png", alt: "Sinful Strawberry Frappe" },
+                  { src: "/images/dd-hero-section/devils-mocha.png", alt: "Devil's Mocha" },
+                ];
+                const slotClasses = [
+                  "h-24 w-12 sm:h-32 sm:w-14 opacity-80",
+                  "h-32 w-14 sm:h-40 sm:w-18 opacity-95",
+                  "z-10 h-48 w-22 sm:h-60 sm:w-28 opacity-100",
+                  "h-32 w-14 sm:h-40 sm:w-18 opacity-95",
+                  "h-24 w-12 sm:h-32 sm:w-14 opacity-80",
+                ];
+                return BREW_DRINKS.map((_, slotIdx) => {
+                  const item = BREW_DRINKS[(slotIdx + dialIdx) % BREW_DRINKS.length];
+                  return (
+                    <div
+                      key={slotIdx}
+                      className={`transition-all duration-500 ${slotClasses[slotIdx]}`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="h-full w-full object-contain drop-shadow-[0_18px_26px_rgba(0,0,0,0.75)]"
+                      />
+                    </div>
+                  );
+                });
+              })()}
             </div>
           </div>
         </section>

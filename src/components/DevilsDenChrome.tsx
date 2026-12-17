@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, Flame, Menu, X } from "lucide-react";
 import { DEVILS_DEN_CATEGORIES } from "@/data/devils-den";
 import { SECTION_IMAGES } from "@/data/assets";
@@ -82,36 +82,49 @@ export function DevilsDenNavbar() {
 }
 
 export function DevilsDenFooter() {
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % 5);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
+
   const footerDrinks = [
-    { src: "/images/dd-hero-section/devils-cold-brew.png", alt: "Devil's Cold Brew", center: false },
-    { src: "/images/dd-hero-section/devils-iced-coffee.png", alt: "Devil's Iced Coffee", center: false },
-    { src: "/images/dd-hero-section/hellfire-chocolate-shake.png", alt: "Hellfire Chocolate Shake", center: true },
-    { src: "/images/dd-hero-section/sinful-strawberry-frappe.png", alt: "Sinful Strawberry Frappe", center: false },
-    { src: "/images/dd-hero-section/devils-mocha.png", alt: "Devil's Mocha", center: false },
+    { src: "/images/dd-hero-section/devils-cold-brew.png", alt: "Devil's Cold Brew" },
+    { src: "/images/dd-hero-section/devils-iced-coffee.png", alt: "Devil's Iced Coffee" },
+    { src: "/images/dd-hero-section/hellfire-chocolate-shake.png", alt: "Hellfire Chocolate Shake" },
+    { src: "/images/dd-hero-section/sinful-strawberry-frappe.png", alt: "Sinful Strawberry Frappe" },
+    { src: "/images/dd-hero-section/devils-mocha.png", alt: "Devil's Mocha" },
   ];
 
   return (
     <footer className="relative mt-16 border-t border-[#39262B] bg-[#0D0B0D] text-white">
-      {/* 5 Drinks Straddling the Top Edge (Lumere-inspired) */}
+      {/* 5 Drinks Straddling the Top Edge — Auto-Cycling Center Spotlight (Lumere-style) */}
       <div className="mx-auto -mt-14 flex max-w-[1100px] items-end justify-center gap-3 px-4 sm:-mt-20 sm:gap-8">
-        {footerDrinks.map((drink) => (
-          <Link
-            key={drink.alt}
-            href="/devils-den/menu"
-            className={`group relative block transition-transform duration-300 hover:-translate-y-2 ${
-              drink.center
-                ? "h-28 w-20 sm:h-40 sm:w-28"
-                : "h-20 w-14 opacity-90 sm:h-28 sm:w-20"
-            }`}
-          >
-            <img
-              src={drink.src}
-              alt={drink.alt}
-              loading="lazy"
-              className="h-full w-full object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.8)]"
-            />
-          </Link>
-        ))}
+        {[0, 1, 2, 3, 4].map((slotIdx) => {
+          const drink = footerDrinks[(slotIdx + activeIdx) % footerDrinks.length];
+          const isCenter = slotIdx === 2;
+          return (
+            <Link
+              key={slotIdx}
+              href="/devils-den/menu"
+              className={`group relative block transition-all duration-500 hover:-translate-y-2 ${
+                isCenter
+                  ? "z-10 h-28 w-20 scale-105 sm:h-40 sm:w-28"
+                  : "h-20 w-14 opacity-85 sm:h-28 sm:w-20"
+              }`}
+            >
+              <img
+                src={drink.src}
+                alt={drink.alt}
+                loading="lazy"
+                className="h-full w-full object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.8)]"
+              />
+            </Link>
+          );
+        })}
       </div>
 
       {/* Massive Low-Opacity Background Wordmark */}
@@ -139,6 +152,12 @@ export function DevilsDenFooter() {
           </Link>
           <Link href="/" className="transition hover:text-[#E52B38]">
             Mughal Xpress
+          </Link>
+          <Link href="/privacy-policy" className="transition hover:text-[#E52B38]">
+            Privacy Policy
+          </Link>
+          <Link href="/terms-and-conditions" className="transition hover:text-[#E52B38]">
+            Terms &amp; Conditions
           </Link>
         </nav>
 

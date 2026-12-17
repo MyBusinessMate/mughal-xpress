@@ -485,35 +485,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="grid lg:grid-cols-2">
-          <div className="order-2 aspect-[4/3] lg:order-1 lg:aspect-auto">
-            <img
-              src={DISH_IMAGES.apolloFish}
-              alt="Apollo Fish"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div className="order-1 flex flex-col justify-between bg-[#3D101C] p-8 text-[#FFF9F0] sm:p-14 lg:order-2">
-            <div className="space-y-4">
-              <StampBadge text="COASTAL CLASSIC" />
-              <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
-                SEAFOOD LOVERS, THIS ONE&apos;S YOURS.
-              </h2>
-              <p className="max-w-md text-sm text-[#F2E7D5]/90 sm:text-base">
-                Tender Apollo Fish tossed with crisp curry leaves, green chillies, and bold Hyderabadi masala.
-              </p>
-            </div>
-            <div className="mt-8">
-              <Link
-                href="/menu/seafood/apollo-fish"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FFF9F0] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#3D101C] uppercase transition hover:bg-[#F2E7D5]"
-              >
-                View Apollo Fish <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
         <CheckeredDivider />
 
         {/* SECTION 11 — BUILD YOUR FEAST & INTERACTIVE DISCOVERY ECOSYSTEM */}
@@ -627,44 +598,6 @@ export default function HomePage() {
 
         {/* SECTION 13 — THE CRAVING WALL */}
         <CravingWallLightbox />
-
-        {/* SECTION 14 — CUSTOMER REVIEWS */}
-        <section className="bg-[#FFF9F0]/60 py-16">
-          <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#32151D] sm:text-4xl">
-              Don&apos;t Take Our Word For It.
-            </h2>
-            <p className="mt-2 text-base text-[#765D5D]">
-              See what the people with good taste are saying.
-            </p>
-
-            {SITE_CONFIG.reviews.length > 0 ? (
-              <div className="no-scrollbar mt-8 flex gap-5 overflow-x-auto pb-2">
-                {SITE_CONFIG.reviews.map((rev) => (
-                  <div
-                    key={rev.id}
-                    className="w-80 shrink-0 rounded-[16px] border border-[#DCC9B8] bg-[#FFF9F0] p-5"
-                  >
-                    <p className="text-sm text-[#32151D]">&ldquo;{rev.text}&rdquo;</p>
-                    <p className="mt-3 font-display text-xs font-bold text-[#641B2B]">
-                      {rev.author} • {rev.date}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="mt-8 rounded-[22px] border border-dashed border-[#DCC9B8] bg-[#FFF9F0] p-8 text-center">
-                <Sparkles className="mx-auto h-7 w-7 text-[#641B2B]" />
-                <p className="mt-3 font-display text-lg font-bold text-[#32151D]">
-                  Verified customer reviews will appear here.
-                </p>
-                <p className="mt-1 text-sm text-[#765D5D]">
-                  Tried our biryani or starters? Share your experience with us.
-                </p>
-              </div>
-            )}
-          </div>
-        </section>
 
         {/* SECTION 15 — BEHIND THE HANDI (Scalloped + Numbered Note Cards) */}
         <ScallopedDivider topColor="#F2E7D5" bottomColor="#641B2B" />
@@ -899,11 +832,11 @@ export default function HomePage() {
           <section className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8">
             <div className="shape-ticket grid items-center gap-8 overflow-hidden bg-[#641B2B] p-8 text-[#FFF9F0] sm:p-12 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
-              <div className="relative inline-block pb-3">
+              <div className="relative inline-block pb-6">
                 <span className="font-display text-6xl leading-none font-black tracking-tighter text-[#FFF9F0] sm:text-7xl">
                   70+
                 </span>
-                <span className="font-hand absolute -bottom-1 left-2 -rotate-6 text-3xl font-bold text-[#F2E7D5] sm:text-4xl">
+                <span className="font-hand absolute bottom-0 left-1 -rotate-3 whitespace-nowrap text-2xl font-bold text-[#F2E7D5] sm:text-3xl">
                   signature dishes
                 </span>
               </div>
@@ -911,16 +844,16 @@ export default function HomePage() {
                 Still Here? Your Food Is Getting Cold.
               </h2>
               <p className="text-base text-[#F2E7D5]">Pick your dish, tap through, and let the kitchen handle the rest.</p>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
                 <Link
                   href="/menu"
-                  className="rounded-full bg-[#FFF9F0] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#F2E7D5]"
+                  className="inline-flex items-center justify-center rounded-full bg-[#FFF9F0] px-6 py-3 text-center font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#F2E7D5]"
                 >
                   EXPLORE THE MENU
                 </Link>
                 <Link
                   href="/saved"
-                  className="rounded-full border border-[#FFF9F0] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#3D101C]"
+                  className="inline-flex items-center justify-center rounded-full border border-[#FFF9F0] px-6 py-3 text-center font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#3D101C]"
                 >
                   ORDER YOUR FAVOURITES
                 </Link>

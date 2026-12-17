@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { X, Sparkles, ArrowRight } from "lucide-react";
-import { DISH_IMAGES } from "@/data/assets";
+import { X, Check } from "lucide-react";
 
-const SESSION_KEY = "mughal_xpress_welcome_popup_dismissed";
+const SESSION_KEY = "mughal_xpress_signboard_dismissed";
 
 export function WelcomePromoPopup() {
   const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [country, setCountry] = useState("India");
+  const [consentUpdates, setConsentUpdates] = useState(true);
+  const [consentPrivacy, setConsentPrivacy] = useState(true);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     try {
@@ -18,9 +22,10 @@ export function WelcomePromoPopup() {
       // Ignore storage errors
     }
 
+    // Appears 18 seconds (15-20s) after user enters the website
     const timer = setTimeout(() => {
       setOpen(true);
-    }, 5000);
+    }, 18000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -34,74 +39,152 @@ export function WelcomePromoPopup() {
     }
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !consentPrivacy) return;
+    setSubmitted(true);
+    setTimeout(dismiss, 2200);
+  };
+
   return (
     <AnimatePresence>
       {open && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Mughal Xpress Welcome"
-          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
+          aria-label="Personalised Recommendations"
+          className="fixed inset-x-0 top-0 z-50 flex flex-col items-center px-4"
         >
-          {/* Backdrop */}
+          {/* Subtle Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={dismiss}
-            className="fixed inset-0 bg-[#32151D]/65 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#32151D]/55 backdrop-blur-xs"
           />
 
-          {/* Responsive Card (Slides up from bottom on mobile, centered modal on desktop) */}
+          {/* Hanging Signboard Container */}
           <motion.div
-            initial={{ y: "100%", opacity: 0.9 }}
+            initial={{ y: -420, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0.9 }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 w-full overflow-hidden rounded-t-[28px] bg-[#641B2B] p-6 text-center text-[#FFF9F0] shadow-2xl pb-safe sm:max-w-md sm:rounded-[28px] sm:p-8"
+            exit={{ y: -420, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 130, damping: 16 }}
+            className="relative z-10 flex w-full max-w-md flex-col items-center"
           >
-            <button
-              type="button"
-              onClick={dismiss}
-              aria-label="Close popup"
-              className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#3D101C] text-[#FFF9F0] transition hover:bg-[#8E3347]"
+            {/* Two Hanging Cords */}
+            <div className="flex w-44 justify-between px-4">
+              <div className="h-8 w-1 bg-[#3D101C] shadow" />
+              <div className="h-8 w-1 bg-[#3D101C] shadow" />
+            </div>
+
+            {/* Swaying Wooden/Burgundy Signboard */}
+            <motion.div
+              animate={{ rotate: [-1.1, 1.1, -1.1] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              style={{ transformOrigin: "top center" }}
+              className="relative w-full rounded-[24px] border-4 border-[#3D101C] bg-[#FFF9F0] p-6 text-[#32151D] shadow-2xl sm:p-7"
             >
-              <X className="h-4 w-4" />
-            </button>
-
-            <h3 className="mt-2 font-display text-3xl font-black tracking-tight uppercase sm:text-4xl">
-              GOOD FOOD. GREAT MOOD.
-            </h3>
-
-            <p className="mx-auto mt-2 max-w-xs text-xs text-[#F2E7D5]/90 sm:text-sm">
-              From legendary Hyderabadi biryanis to char-grilled starters, your next favourite
-              meal is waiting.
-            </p>
-
-            <div className="mx-auto my-5 h-44 w-44 overflow-hidden rounded-full border-4 border-[#FFF9F0] shadow-xl sm:h-48 sm:w-48">
-              <img
-                src={DISH_IMAGES.chicken65Biryani}
-                alt="Chicken 65 Biryani"
-                className="h-full w-full object-cover"
+              {/* Brass Nail Pins */}
+              <span
+                aria-hidden="true"
+                className="absolute top-3 left-14 h-2.5 w-2.5 rounded-full bg-[#641B2B]"
               />
-            </div>
+              <span
+                aria-hidden="true"
+                className="absolute top-3 right-14 h-2.5 w-2.5 rounded-full bg-[#641B2B]"
+              />
 
-            <div className="flex flex-col gap-2.5">
-              <Link
-                href="/menu"
+              <button
+                type="button"
                 onClick={dismiss}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFF9F0] px-6 py-3.5 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#F2E7D5]"
+                aria-label="Close signboard"
+                className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#3D101C] text-[#FFF9F0] transition hover:bg-[#641B2B]"
               >
-                EXPLORE THE MENU <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/offers"
-                onClick={dismiss}
-                className="text-xs font-bold text-[#DCC9B8] underline hover:text-[#FFF9F0]"
-              >
-                Play Arrange The Grid for Rewards
-              </Link>
-            </div>
+                <X className="h-4 w-4" />
+              </button>
+
+              {submitted ? (
+                <div className="py-6 text-center">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#641B2B] text-[#FFF9F0]">
+                    <Check className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-3 font-display text-xl font-extrabold text-[#641B2B]">
+                    You&apos;re on the list!
+                  </h3>
+                  <p className="mt-1 text-xs text-[#765D5D]">
+                    We&apos;ll tailor Mughal Xpress recommendations for you.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-3 pt-2">
+                  <div className="text-center">
+                    <h3 className="font-display text-xl font-extrabold tracking-tight text-[#641B2B] sm:text-2xl">
+                      Want more personalised recommendations?
+                    </h3>
+                    <p className="mt-1 text-xs text-[#765D5D]">
+                      Tell us where you&apos;re craving from.
+                    </p>
+                  </div>
+
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your Name"
+                    className="w-full rounded-[12px] border border-[#DCC9B8] bg-[#F2E7D5]/60 px-3.5 py-2.5 text-sm text-[#32151D] placeholder:text-[#765D5D] focus:border-[#641B2B] focus:outline-none"
+                  />
+
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Email Address"
+                    className="w-full rounded-[12px] border border-[#DCC9B8] bg-[#F2E7D5]/60 px-3.5 py-2.5 text-sm text-[#32151D] placeholder:text-[#765D5D] focus:border-[#641B2B] focus:outline-none"
+                  />
+
+                  <input
+                    type="text"
+                    required
+                    value={country}
+                    onChange={(e) => setCountry(e.target.value)}
+                    placeholder="Country"
+                    className="w-full rounded-[12px] border border-[#DCC9B8] bg-[#F2E7D5]/60 px-3.5 py-2.5 text-sm text-[#32151D] placeholder:text-[#765D5D] focus:border-[#641B2B] focus:outline-none"
+                  />
+
+                  <div className="space-y-2 pt-1 text-left text-xs text-[#765D5D]">
+                    <label className="flex items-start gap-2">
+                      <input
+                        type="checkbox"
+                        checked={consentUpdates}
+                        onChange={(e) => setConsentUpdates(e.target.checked)}
+                        className="mt-0.5 accent-[#641B2B]"
+                      />
+                      <span>Send me personalised dish &amp; Devil&apos;s Den recommendations.</span>
+                    </label>
+                    <label className="flex items-start gap-2">
+                      <input
+                        type="checkbox"
+                        required
+                        checked={consentPrivacy}
+                        onChange={(e) => setConsentPrivacy(e.target.checked)}
+                        className="mt-0.5 accent-[#641B2B]"
+                      />
+                      <span>I agree to the privacy terms for collecting this info.</span>
+                    </label>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full rounded-full bg-[#641B2B] py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+                  >
+                    Get Recommendations
+                  </button>
+                </form>
+              )}
+            </motion.div>
           </motion.div>
         </div>
       )}

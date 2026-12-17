@@ -1,13 +1,38 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { MughalFooter } from "@/components/MughalFooter";
 import { SECTION_IMAGES } from "@/data/assets";
+import { buildPageMetadata, getBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "About Mughal Xpress | Our Story & Food Experience",
+  description:
+    "Get to know Mughal Xpress, explore our story and discover more about the food and experience behind our brand.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          "@id": `${SITE_URL}/about#webpage`,
+          name: "About Mughal Xpress | Our Story & Food Experience",
+          url: `${SITE_URL}/about`,
+        }}
+      />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <Navbar />
 
       <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
@@ -16,7 +41,7 @@ export default function AboutPage() {
             Our Story
           </span>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Good Food. Great Mood.
+            The Story Behind Mughal Xpress
           </h1>
           <p className="mt-4 text-base text-[#765D5D] sm:text-lg">
             Mughal Xpress brings together bold Hyderabadi biryanis, char-grilled starters, and

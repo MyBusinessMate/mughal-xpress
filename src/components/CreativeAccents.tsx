@@ -1,3 +1,109 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+export function AnimatedStar4({
+  color = "#641B2B",
+  size = 36,
+  className = "",
+}: {
+  color?: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      animate={{ rotate: 360 }}
+      transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <path
+        d="M50 0 C55 38 62 45 100 50 C62 55 55 62 50 100 C45 62 38 55 0 50 C38 45 45 38 50 0 Z"
+        fill={color}
+      />
+    </motion.svg>
+  );
+}
+
+export function AnimatedBurst({
+  color = "#8E3347",
+  size = 44,
+  className = "",
+}: {
+  color?: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      animate={{ rotate: -360, scale: [1, 1.08, 1] }}
+      transition={{
+        rotate: { duration: 18, repeat: Infinity, ease: "linear" },
+        scale: { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
+      }}
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <polygon
+        points="50,2 58,20 76,10 72,28 92,28 80,44 98,54 80,62 90,80 70,76 72,96 56,84 50,98 44,84 28,96 30,76 10,80 20,62 2,54 20,44 8,28 28,28 24,10 42,20"
+        fill={color}
+      />
+    </motion.svg>
+  );
+}
+
+export function AnimatedAtom({
+  color = "#E52B38",
+  size = 48,
+  className = "",
+}: {
+  color?: string;
+  size?: number;
+  className?: string;
+}) {
+  return (
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      animate={{ rotateY: [0, 180, 360] }}
+      transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <ellipse cx="50" cy="50" rx="42" ry="16" stroke={color} strokeWidth="2.5" />
+      <ellipse
+        cx="50"
+        cy="50"
+        rx="42"
+        ry="16"
+        stroke={color}
+        strokeWidth="2.5"
+        transform="rotate(60 50 50)"
+      />
+      <ellipse
+        cx="50"
+        cy="50"
+        rx="42"
+        ry="16"
+        stroke={color}
+        strokeWidth="2.5"
+        transform="rotate(120 50 50)"
+      />
+    </motion.svg>
+  );
+}
+
 export function PeelSticker({
   label = "TOP",
   className = "",

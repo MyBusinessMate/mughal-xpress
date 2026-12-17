@@ -186,8 +186,8 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
             )}
 
             <Link
-              href="/account"
-              aria-label="Account"
+              href="/saved"
+              aria-label="Saved dishes"
               className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#F2E7D5]/60 text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
             >
               <User className="h-4 w-4" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Flame, Music, Sparkles } from "lucide-react";
 import { DevilsDenNavbar, DevilsDenFooter } from "@/components/DevilsDenChrome";
+import { DevilsDenHeroCarousel } from "@/components/DevilsDenHeroCarousel";
 import { ScallopedDivider, StarburstBadge } from "@/components/CreativeAccents";
 import { SECTION_IMAGES } from "@/data/assets";
 import {
@@ -49,43 +50,8 @@ export default function DevilsDenPage() {
       <DevilsDenNavbar />
 
       <main>
-        {/* 8.2 DEVIL'S DEN HERO */}
-        <section className="relative overflow-hidden border-b border-[#39262B] py-14 sm:py-20">
-          <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="space-y-5 lg:col-span-6">
-              <h1 className="font-display text-4xl font-extrabold tracking-tight sm:text-6xl">
-                GOOD PEOPLE.{" "}
-                <span className="text-[#E52B38]">BAD COFFEE</span> DECISIONS.
-              </h1>
-              <p className="max-w-lg text-base text-[#D7CDD0]">
-                Bold brews, ice-cold shakes, and late-night caffeine rituals.
-              </p>
-              <div className="pt-2">
-                <Link
-                  href="/devils-den/menu"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E52B38] px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-white uppercase transition hover:bg-[#FF4545]"
-                >
-                  EXPLORE THE MENU <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="relative lg:col-span-6">
-              <div className="shape-blob aspect-[4/5] max-h-[500px] w-full overflow-hidden border-2 border-[#E52B38]/60 bg-[#191316] shadow-[0_0_50px_rgba(229,43,56,0.2)]">
-                <img
-                  src={SECTION_IMAGES.devilsDenIcedCoffee}
-                  alt="Devil's Den Iced Coffee"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <img
-                src={SECTION_IMAGES.devilsDenMascot}
-                alt="Devil's Den Mascot"
-                className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full border-2 border-[#E52B38] bg-[#0D0B0D] object-cover shadow-xl sm:h-28 sm:w-28"
-              />
-            </div>
-          </div>
-        </section>
+        {/* 8.2 DEVIL'S DEN 3D FLOATING PRODUCT HERO */}
+        <DevilsDenHeroCarousel />
 
         {/* TILTED RED-ON-BLACK SEGMENTED STRIP */}
         <div className="w-full -rotate-1 scale-[1.01] overflow-hidden border-y border-[#E52B38] bg-[#191316]">
@@ -472,9 +438,14 @@ export default function DevilsDenPage() {
         <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 rounded-[28px] bg-[#E52B38] p-8 text-white sm:p-12 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 font-display text-xs font-extrabold tracking-[0.2em] uppercase">
-                <Sparkles className="h-4 w-4" /> After-Hours Craving
-              </span>
+              <div className="relative inline-block pb-3">
+                <span className="font-display text-6xl leading-none font-black tracking-tighter text-white sm:text-7xl">
+                  100%
+                </span>
+                <span className="font-hand absolute -bottom-1 left-2 -rotate-6 text-3xl font-bold text-[#0D0B0D] sm:text-4xl">
+                  dangerous
+                </span>
+              </div>
               <h2 className="font-display text-3xl font-black tracking-tight sm:text-5xl">
                 STAY HYDRATED. STAY DANGEROUS.
               </h2>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { HERO_IMAGES } from "@/data/assets";
+import { AnimatedStar4, AnimatedBurst } from "./CreativeAccents";
 
 export function HeroCarousel() {
   const [activeIdx, setActiveIdx] = useState(0);

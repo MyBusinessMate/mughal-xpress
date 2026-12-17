@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, use } from "react";
+import { useState, useEffect, use } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Heart, ExternalLink, ChevronRight } from "lucide-react";
@@ -11,6 +11,7 @@ import { ProductCard, VegIndicator } from "@/components/ProductCard";
 import { getDishBySlug, getRelatedDishes } from "@/data/menu";
 import { SITE_CONFIG } from "@/data/site-config";
 import { useSaved } from "@/context/SavedContext";
+import { RecentlyExplored, recordDishVisit } from "@/components/experiences/RecentlyExplored";
 
 export default function DishDetailPage({
   params,
@@ -19,6 +20,9 @@ export default function DishDetailPage({
 }) {
   const { category, "dish-slug": dishSlug } = use(params);
   const dish = getDishBySlug(category, dishSlug);
+  useEffect(() => {
+    if (dish) recordDishVisit(dish.id);
+  }, [dish]);
   if (!dish) notFound();
 
   const [portionIdx, setPortionIdx] = useState(0);
@@ -204,6 +208,7 @@ export default function DishDetailPage({
             ))}
           </div>
         </section>
+        <RecentlyExplored excludeId={dish.id} />
       </main>
 
       <MughalFooter />

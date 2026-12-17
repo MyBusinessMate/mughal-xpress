@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, UtensilsCrossed, Tag, Flame, User } from "lucide-react";
+import { Home, UtensilsCrossed, Tag, Flame, Heart } from "lucide-react";
 
 const ITEMS = [
   { label: "Home", href: "/", icon: Home },
   { label: "Menu", href: "/menu", icon: UtensilsCrossed },
   { label: "Offers", href: "/offers", icon: Tag },
-  { label: "Devil's Den", href: "/devils-den", icon: Flame },
-  { label: "Account", href: "/account", icon: User },
+  { label: "Devil's Den", href: "/devils-den", isDen: true, icon: Flame },
+  { label: "Saved", href: "/saved", icon: Heart },
 ];
 
 export function MobileBottomNav() {

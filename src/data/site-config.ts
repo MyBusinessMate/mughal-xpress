@@ -38,6 +38,15 @@ export const SITE_CONFIG = {
     hours: "",
     mapsUrl: "",
     instagramUrl: "",
+    googleReviewUrl: "",
+  },
+  dealOfTheDay: {
+    active: false,
+    title: "",
+    desktopBanner: "",
+    mobileBanner: "",
+    destinationUrl: "",
+    altText: "",
   },
   offers: [
     {

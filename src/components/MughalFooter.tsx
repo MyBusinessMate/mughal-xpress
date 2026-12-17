@@ -66,7 +66,6 @@ export function MughalFooter() {
                   { label: "Our Story", href: "/about" },
                   { label: "Offers & Coupons", href: "/offers" },
                   { label: "Saved Dishes", href: "/saved" },
-                  { label: "Account", href: "/account" },
                 ],
               },
               {
@@ -162,11 +161,6 @@ export function MughalFooter() {
                     Saved Dishes
                   </Link>
                 </li>
-                <li>
-                  <Link href="/account" className="hover:text-[#641B2B]">
-                    Account
-                  </Link>
-                </li>
               </ul>
             </div>
 
@@ -247,9 +241,23 @@ export function MughalFooter() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#DCC9B8] pt-6 text-xs text-[#765D5D] sm:flex-row">
+        {/* Bottom Bar with Social SVGs */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#DCC9B8] pt-6 text-xs text-[#765D5D] sm:flex-row">
           <span>© {new Date().getFullYear()} Mughal Xpress. All rights reserved.</span>
+          <div className="flex items-center gap-3">
+            {[
+              { src: "/instagram.svg", alt: "Instagram" },
+              { src: "/facebook.svg", alt: "Facebook" },
+              { src: "/x-formerly-twitter.svg", alt: "X" },
+            ].map((soc) => (
+              <span
+                key={soc.alt}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] p-2 transition hover:border-[#641B2B]"
+              >
+                <img src={soc.src} alt={soc.alt} className="h-4 w-4 object-contain" />
+              </span>
+            ))}
+          </div>
           <div className="flex items-center gap-5">
             <Link href="/about" className="hover:text-[#641B2B]">
               Terms &amp; Conditions

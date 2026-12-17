@@ -8,6 +8,7 @@ import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { MughalFooter } from "@/components/MughalFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductBottomSheet } from "@/components/ProductBottomSheet";
+import { FaqSection } from "@/components/FaqSection";
 import { CATEGORIES, MENU_ITEMS, DishItem } from "@/data/menu";
 
 export default function MenuPage() {
@@ -181,6 +182,26 @@ export default function MenuPage() {
           </div>
         )}
       </main>
+
+      <FaqSection
+        faqs={[
+          {
+            question: "Where can I explore the complete Mughal Xpress menu?",
+            answer:
+              "You can browse the complete Mughal Xpress menu right here on the Menu page, or jump directly into any category such as Biryani, Chicken Starters, Mutton Specials, Seafood, Vegetarian, Curries, Chinese, Combos, and Breads.",
+          },
+          {
+            question: "What food categories are available at Mughal Xpress?",
+            answer:
+              "Mughal Xpress offers Biryani, Chicken Starters, Mutton Specials, Seafood Favourites, Vegetarian Favourites, Curries, Chinese Course, Combos & Meals, and Breads & Extras.",
+          },
+          {
+            question: "How can I order from Mughal Xpress?",
+            answer:
+              "Use the Order Now options on Mughal Xpress to open our configured delivery partner platforms (Swiggy or Zomato) and place your order.",
+          },
+        ]}
+      />
 
       <MughalFooter />
       <MobileBottomNav />

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mughal Xpress — Popup System Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Autour+One&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mx-burgundy: #641B2B;
+      --mx-burgundy-dark: #3D101C;
+      --mx-beige: #F2E7D5;
+      --mx-cream: #FFF9F0;
+      --mx-text: #32151D;
+      --mx-muted: #765D5D;
+      --mx-border: #DCC9B8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--mx-beige);
+      color: var(--mx-text);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      padding: 32px 16px 80px;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Autour One", system-ui, sans-serif;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .page-header { text-align: center; margin-bottom: 48px; }
+    .page-header h1 { font-size: 2.2rem; color: var(--mx-burgundy); }
+    .page-header p { margin-top: 8px; color: var(--mx-muted); font-size: 0.95rem; }
+    .preview-block {
+      margin-bottom: 48px;
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid var(--mx-border);
+      background: rgba(255, 249, 240, 0.5);
+    }
+    .preview-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mx-burgundy);
+      margin-bottom: 18px;
+      display: block;
+    }
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--mx-cream);
+      border: 1px solid var(--mx-border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(50, 21, 29, 0.14);
+      position: relative;
+    }
+    .close-btn {
+      position: absolute; top: 12px; right: 12px;
+      width: 34px; height: 34px; border-radius: 999px;
+      background: var(--mx-burgundy-dark); color: var(--mx-cream);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 14px; border: none;
+    }
+    .btn-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; padding: 12px 20px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Mughal Xpress — Popup System Showcase</h1>
+      <p>All 6 production popup designs rendered immediately without triggers or delays.</p>
+    </header>
+
+    <!-- 1. ANNOUNCEMENT BAR PREVIEW -->
+    <section class="preview-block">
+      <span class="preview-label">01. Announcement Bar Preview</span>
+      <div style="background:#641B2B;color:#FFF9F0;padding:10px 16px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center;">
+        <span class="font-display" style="font-size:12px;letter-spacing:0.18em;">GOOD FOOD. BETTER MOOD. Discover your next favourite.</span>
+        <a href="/menu" style="background:#FFF9F0;color:#641B2B;padding:4px 12px;border-radius:999px;font-size:10px;font-weight:800;text-decoration:none;">EXPLORE MENU</a>
+      </div>
+    </section>
+
+    <!-- 2. WELCOME POPUP PREVIEW -->
+    <section class="preview-block">
+      <span class="preview-label">02. Welcome Popup Preview</span>
+      <div class="card">
+        <button class="close-btn" aria-label="Close">✕</button>
+        <img src="public/images/dishes/Chicken-65-biryani.webp" alt="Chicken 65 Biryani" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;" />
+        <div style="padding:24px;text-align:center;">
+          <h2 style="font-size:1.5rem;color:#641B2B;">WELCOME TO THE HOUSE OF CRAVINGS.</h2>
+          <p style="margin-top:8px;font-size:0.88rem;color:#765D5D;">Your next favourite meal is waiting.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px;">
+            <span class="btn-pill" style="background:#FC8019;color:#fff;">ORDER ON SWIGGY</span>
+            <span class="btn-pill" style="background:#E23744;color:#fff;">ORDER ON ZOMATO</span>
+          </div>
+          <p style="margin-top:14px;font-size:11px;font-weight:800;color:#641B2B;letter-spacing:0.12em;">EXPLORE THE MENU →</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED DISH SLIDE-IN PREVIEW -->
+    <section class="preview-block">
+      <span class="preview-label">03. Featured Dish Slide-In Preview</span>
+      <div class="card" style="max-width:380px;padding:16px;display:flex;align-items:center;gap:14px;">
+        <button class="close-btn" style="width:28px;height:28px;font-size:12px;background:#F2E7D5;color:#32151D;">✕</button>
+        <img src="public/images/dishes/Chicken-65-biryani.webp" alt="Chicken 65 Biryani" style="width:82px;height:82px;border-radius:14px;object-fit:cover;flex-shrink:0;" />
+        <div style="padding-right:20px;">
+          <span style="font-size:10px;font-weight:800;letter-spacing:0.16em;color:#641B2B;">HOUSE FAVOURITE</span>
+          <h3 style="font-size:1rem;margin-top:2px;">CHICKEN 65 BIRYANI</h3>
+          <p style="font-size:12px;color:#765D5D;margin-top:2px;">Spicy, aromatic and made to be remembered.</p>
+          <span style="display:inline-block;margin-top:8px;font-size:11px;font-weight:800;color:#641B2B;">EXPLORE DISH →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DELIVERY PARTNER SELECTION PREVIEW -->
+    <section class="preview-block">
+      <span class="preview-label">04. Delivery Partner Selection Preview</span>
+      <div class="card" style="padding:28px;text-align:center;">
+        <button class="close-btn">✕</button>
+        <h2 style="font-size:1.4rem;color:#641B2B;">HOW WOULD YOU LIKE TO ORDER?</h2>
+        <p style="margin-top:6px;font-size:0.88rem;color:#765D5D;">Choose your preferred delivery partner.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px;">
+          <div style="background:#FC8019;color:#fff;padding:14px 18px;border-radius:14px;font-weight:800;font-size:13px;display:flex;justify-content:space-between;">
+            <span>ORDER THROUGH SWIGGY</span><span>↗</span>
+          </div>
+          <div style="background:#E23744;color:#fff;padding:14px 18px;border-radius:14px;font-weight:800;font-size:13px;display:flex;justify-content:space-between;">
+            <span>ORDER THROUGH ZOMATO</span><span>↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHATSAPP FLOATING WIDGET PREVIEW -->
+    <section class="preview-block">
+      <span class="preview-label">05. WhatsApp Floating Widget Preview</span>
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
+        <span style="background:#FFF9F0;border:1px solid #DCC9B8;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:700;">Need help? Let's talk.</span>
+        <span style="width:48px;height:48px;border-radius:999px;background:#25D366;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 8px 20px rgba(37,211,102,0.35);">💬</span>
+      </div>
+    </section>
+
+    <!-- 6. ARRANGE THE GRID PROMOTION PREVIEW -->
+    <section class="preview-block">
+      <span class="preview-label">06. Arrange The Grid Promotion Preview</span>
+      <div class="card" style="background:#641B2B;color:#FFF9F0;padding:32px 24px;text-align:center;border:none;">
+        <button class="close-btn">✕</button>
+        <h2 style="font-size:1.5rem;">THINK YOU CAN HANDLE THE CRAVING?</h2>
+        <p style="margin-top:8px;font-size:0.88rem;color:#F2E7D5;">Solve the food puzzle and unlock a little surprise.</p>
+        <span class="btn-pill" style="background:#FFF9F0;color:#641B2B;margin-top:20px;width:100%;">LET'S PLAY</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

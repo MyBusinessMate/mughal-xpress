@@ -1,15 +1,31 @@
+import type { Metadata } from "next";
 import { Tag } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { MughalFooter } from "@/components/MughalFooter";
 import { ArrangeTheGrid } from "@/components/ArrangeTheGrid";
 import { SITE_CONFIG } from "@/data/site-config";
+import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Offers & Campaigns | Mughal Xpress",
+  description:
+    "Explore current offers and interactive campaigns at Mughal Xpress.",
+  path: "/offers",
+});
 
 export default function OffersPage() {
   const activeOffers = SITE_CONFIG.offers.filter((o) => o.active);
 
   return (
     <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Offers", path: "/offers" },
+        ])}
+      />
       <Navbar />
 
       <main className="mx-auto max-w-[1320px] space-y-12 px-4 py-12 sm:px-6 lg:px-8">

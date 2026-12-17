@@ -24,8 +24,13 @@ import {
   StarburstBadge,
 } from "@/components/CreativeAccents";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { WelcomePromoPopup } from "@/components/WelcomePromoPopup";
 import MenuBookSection from "@/components/sections/MenuBookSection";
+import { WhatsInsideYourDish } from "@/components/experiences/WhatsInsideYourDish";
+import { CravingDecoder } from "@/components/experiences/CravingDecoder";
+import { LetFateDecide } from "@/components/experiences/LetFateDecide";
+import { FoodMemoryChallenge } from "@/components/experiences/FoodMemoryChallenge";
+import { DealOfTheDay } from "@/components/experiences/DealOfTheDay";
+import { RecentlyExplored } from "@/components/experiences/RecentlyExplored";
 import { CATEGORIES, MENU_ITEMS, DishItem, getDishesByCategory } from "@/data/menu";
 import { DISH_IMAGES, SECTION_IMAGES } from "@/data/assets";
 import { SITE_CONFIG } from "@/data/site-config";
@@ -513,7 +518,13 @@ export default function HomePage() {
         </section>
         <CheckeredDivider />
 
-        {/* SECTION 11 — BUILD YOUR FEAST */}
+        {/* SECTION 11 — BUILD YOUR FEAST & INTERACTIVE DISCOVERY ECOSYSTEM */}
+        <DealOfTheDay />
+        <WhatsInsideYourDish />
+        <CravingDecoder />
+        <LetFateDecide />
+        <FoodMemoryChallenge />
+        <RecentlyExplored />
         <SegmentedStrip
           items={["BIRYANI", "STARTERS", "SEAFOOD", "CURRIES", "CHINESE", "BREADS"]}
           className="my-6"
@@ -890,6 +901,14 @@ export default function HomePage() {
           <section className="mx-auto max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8">
             <div className="shape-ticket grid items-center gap-8 overflow-hidden bg-[#641B2B] p-8 text-[#FFF9F0] sm:p-12 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-7">
+              <div className="relative inline-block pb-3">
+                <span className="font-display text-6xl leading-none font-black tracking-tighter text-[#FFF9F0] sm:text-7xl">
+                  70+
+                </span>
+                <span className="font-hand absolute -bottom-1 left-2 -rotate-6 text-3xl font-bold text-[#F2E7D5] sm:text-4xl">
+                  signature dishes
+                </span>
+              </div>
               <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
                 Still Here? Your Food Is Getting Cold.
               </h2>
@@ -927,7 +946,6 @@ export default function HomePage() {
       <MobileBottomNav />
 
       <ProductBottomSheet dish={quickViewDish} onClose={() => setQuickViewDish(null)} />
-      <WelcomePromoPopup />
     </div>
   );
 }

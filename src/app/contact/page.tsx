@@ -1,13 +1,38 @@
+import type { Metadata } from "next";
 import { MapPin, Phone, Clock } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { MughalFooter } from "@/components/MughalFooter";
 import { SITE_CONFIG } from "@/data/site-config";
 import { SECTION_IMAGES } from "@/data/assets";
+import { buildPageMetadata, getBreadcrumbSchema, SITE_URL } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact Mughal Xpress | Location & Directions",
+  description:
+    "Find Mughal Xpress, explore our location and access available contact and direction information.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "@id": `${SITE_URL}/contact#webpage`,
+          name: "Contact Mughal Xpress | Location & Directions",
+          url: `${SITE_URL}/contact`,
+        }}
+      />
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <Navbar />
 
       <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
@@ -15,7 +40,7 @@ export default function ContactPage() {
           Contact
         </span>
         <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-          Come Hungry. Leave Happy.
+          Find Mughal Xpress
         </h1>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-2">

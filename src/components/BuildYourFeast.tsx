@@ -21,11 +21,7 @@ const FEAST_POOL: DishItem[] = MENU_ITEMS.filter((d) =>
 );
 
 export function BuildYourFeast() {
-  const [cart, setCart] = useState<Record<string, number>>({
-    "chicken-dum-biryani": 1,
-    "chicken-65": 1,
-    "butter-garlic-naan": 2,
-  });
+  const [cart, setCart] = useState<Record<string, number>>({});
 
   const addDish = (id: string) => {
     setCart((prev) => ({ ...prev, [id]: (prev[id] || 0) + 1 }));

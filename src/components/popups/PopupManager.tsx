@@ -33,9 +33,14 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [activePopup, setActivePopup] = useState<ActivePopupType>(null);
 
-  const isDevilsDen = pathname?.startsWith("/devils-den");
+  const isSuppressedRoute =
+    pathname?.startsWith("/devils-den") ||
+    pathname?.startsWith("/storehouse") ||
+    pathname?.startsWith("/color");
+  const lastClosedRef = React.useRef<number>(0);
 
   const closePopup = useCallback(() => {
+    lastClosedRef.current = Date.now();
     setActivePopup((current) => {
       try {
         if (current === "welcome") sessionStorage.setItem(WELCOME_KEY, "1");
@@ -82,9 +87,9 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [activePopup, closePopup]);
 
-  // 1. Welcome Popup (Homepage, 9s delay, once per session, skipped if delivery interacted)
+  // 1. Welcome Popup (Homepage, 18s delay, once per session, skipped if delivery interacted)
   useEffect(() => {
-    if (pathname !== "/" || isDevilsDen) return;
+    if (pathname !== "/" || isSuppressedRoute) return;
     try {
       if (sessionStorage.getItem(WELCOME_KEY) || sessionStorage.getItem(DELIVERY_INTERACTED_KEY)) {
         return;
@@ -95,25 +100,28 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
 
     const timer = setTimeout(() => {
       setActivePopup((curr) => (curr === null ? "welcome" : curr));
-    }, 9000);
+    }, 18000);
 
     return () => clearTimeout(timer);
-  }, [pathname, isDevilsDen]);
+  }, [pathname, isSuppressedRoute]);
 
-  // 2. Featured Dish Slide-in (45% scroll on Mughal Xpress pages, never interrupts modals)
+  // 2. Featured Dish Slide-in (55%+ scroll AND 25s+ on page, 20s cooldown)
   useEffect(() => {
-    if (isDevilsDen) return;
+    if (isSuppressedRoute) return;
     try {
       if (sessionStorage.getItem(FEATURED_KEY)) return;
     } catch {
       return;
     }
 
+    const pageEnteredAt = Date.now();
     const onScroll = () => {
+      if (Date.now() - pageEnteredAt < 25000) return;
+      if (Date.now() - lastClosedRef.current < 20000) return;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0) return;
       const pct = window.scrollY / docHeight;
-      if (pct >= 0.45) {
+      if (pct >= 0.55) {
         setActivePopup((curr) => {
           if (curr !== null) return curr;
           try {
@@ -128,11 +136,11 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isDevilsDen]);
+  }, [isSuppressedRoute]);
 
-  // 3. Arrange the Grid Promotion (Homepage only, 25s engagement)
+  // 3. Arrange the Grid Promotion (Homepage only, 45s engagement, 20s cooldown)
   useEffect(() => {
-    if (pathname !== "/" || isDevilsDen) return;
+    if (pathname !== "/" || isSuppressedRoute) return;
     try {
       if (sessionStorage.getItem(GRID_KEY)) return;
     } catch {
@@ -140,11 +148,12 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
     }
 
     const timer = setTimeout(() => {
+      if (Date.now() - lastClosedRef.current < 20000) return;
       setActivePopup((curr) => (curr === null ? "arrange_grid" : curr));
-    }, 25000);
+    }, 45000);
 
     return () => clearTimeout(timer);
-  }, [pathname, isDevilsDen]);
+  }, [pathname, isSuppressedRoute]);
 
   return (
     <PopupContext.Provider

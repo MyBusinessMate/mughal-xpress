@@ -1,65 +1,122 @@
 "use client";
 
-import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { X, Sparkles } from "lucide-react";
+import React, { useEffect, useRef } from "react";
+import { X, ArrowRight } from "lucide-react";
 import { usePopups } from "./PopupManager";
+import { DISH_IMAGES } from "@/data/assets";
 
 export function ArrangeGridPopup() {
   const { activePopup, closePopup } = usePopups();
-  const open = activePopup === "arrange_grid";
+  const isOpen = activePopup === "arrange_grid";
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      closeBtnRef.current?.focus();
+    }
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  const handlePlay = () => {
+    closePopup();
+    const el = document.getElementById("arrange-grid");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Arrange the Grid Game"
-          className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4"
+    <div
+      className="fixed inset-0 z-[9995] flex items-center justify-center bg-[#32151D]/55 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="arrange-grid-popup-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) closePopup();
+      }}
+    >
+      <div className="relative w-full max-w-2xl overflow-hidden rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] shadow-[0_28px_70px_rgba(50,21,29,0.28)]">
+        {/* Close Button */}
+        <button
+          ref={closeBtnRef}
+          type="button"
+          onClick={() => closePopup()}
+          aria-label="Close puzzle promotion"
+          className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0]/90 text-[#641B2B] transition hover:bg-[#F2E7D5]"
         >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closePopup}
-            className="fixed inset-0 bg-[#32151D]/65 backdrop-blur-xs"
-          />
+          <X className="h-4 w-4" />
+        </button>
 
-          <motion.div
-            initial={{ y: 40, opacity: 0, scale: 0.96 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 40, opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-md rounded-t-[24px] bg-[#641B2B] p-6 text-center text-[#FFF9F0] shadow-2xl pb-safe sm:rounded-[24px] sm:p-8"
-          >
-            <button
-              type="button"
-              onClick={closePopup}
-              aria-label="Close game promotion"
-              className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#3D101C] text-[#FFF9F0]"
+        {/* Bottom-right subtle beige wave */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 220 90"
+          className="pointer-events-none absolute right-0 bottom-0 h-20 w-48 text-[#F2E7D5]"
+          fill="currentColor"
+        >
+          <path d="M220,90 L0,90 C60,70 130,20 220,0 Z" />
+        </svg>
+
+        <div className="grid sm:grid-cols-12">
+          {/* Left Curved Burgundy Visual Panel */}
+          <div className="relative flex items-center justify-center overflow-hidden bg-[#641B2B] px-6 py-8 sm:col-span-5 sm:py-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-10 -top-10 -bottom-10 hidden w-20 rounded-l-[100%] bg-[#FFF9F0] sm:block"
+            />
+            <div className="relative z-10 h-44 w-44 overflow-hidden rounded-full border-4 border-[#FFF9F0]/20 shadow-xl sm:h-52 sm:w-52">
+              <img
+                src={DISH_IMAGES.chicken65Biryani}
+                alt="Chicken 65 Biryani"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right Editorial Content */}
+          <div className="relative z-10 flex flex-col items-center justify-center px-6 py-8 text-center sm:col-span-7 sm:px-10 sm:py-12">
+            {/* Puzzle Icon with flanking rules */}
+            <div className="flex items-center gap-3 text-[#641B2B]">
+              <span className="h-[1px] w-8 bg-[#641B2B]/40" />
+              <svg
+                className="h-7 w-7"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+              >
+                <path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4V7z" />
+                <path
+                  d="M12 7h4v4a2 2 0 1 1 0 4v4h-4"
+                  fill="currentColor"
+                  fillOpacity="0.18"
+                />
+              </svg>
+              <span className="h-[1px] w-8 bg-[#641B2B]/40" />
+            </div>
+
+            <h2
+              id="arrange-grid-popup-title"
+              className="mt-4 font-display text-2xl font-extrabold leading-tight tracking-tight text-[#641B2B] sm:text-3xl"
             >
-              <X className="h-4 w-4" />
-            </button>
-
-            <Sparkles className="mx-auto h-7 w-7 text-[#F2E7D5]" />
-            <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-              THINK YOU CAN HANDLE THE CRAVING?
+              Think You Can Handle the Craving?
             </h2>
-            <p className="mt-2 text-sm text-[#F2E7D5]/90">
+
+            <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-[#765D5D]">
               Solve the food puzzle and unlock a little surprise.
             </p>
 
-            <Link
-              href="/offers"
-              onClick={closePopup}
-              className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#FFF9F0] px-6 py-3.5 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#F2E7D5]"
+            <button
+              type="button"
+              onClick={handlePlay}
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#641B2B] px-7 py-3.5 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
             >
-              LET&apos;S PLAY
-            </Link>
-          </motion.div>
+              LET&apos;S PLAY <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }

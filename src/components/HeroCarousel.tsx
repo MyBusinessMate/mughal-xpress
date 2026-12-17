@@ -105,7 +105,7 @@ export function HeroCarousel() {
           initial={{ x: 24, opacity: 0.6 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.28, ease: "easeOut" }}
-          className="absolute top-1/2 -right-16 z-10 h-36 w-36 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] shadow-xl transition hover:scale-105 sm:-right-24 sm:h-56 sm:w-56 md:-right-20 md:h-72 md:w-72 lg:-right-24 lg:h-[340px] lg:w-[340px]"
+          className="absolute top-1/2 -right-14 z-10 h-28 w-28 -translate-y-1/2 overflow-hidden rounded-full bg-[#FFF9F0] opacity-85 shadow-xl transition hover:scale-105 sm:-right-24 sm:h-52 sm:w-52 md:-right-20 md:h-68 md:w-68 lg:-right-24 lg:h-[320px] lg:w-[320px]"
         >
           <img
             src={rightDish.src}
@@ -160,16 +160,16 @@ export function HeroCarousel() {
           {centerDish.dishName}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <Link
             href="/menu"
-            className="inline-flex items-center gap-2 rounded-full bg-[#641B2B] px-7 py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#641B2B] px-5 py-2.5 font-display text-[11px] font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347] sm:px-7 sm:py-3 sm:text-xs"
           >
-            EXPLORE MENU <ArrowRight className="h-4 w-4" />
+            EXPLORE MENU <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </Link>
           <Link
             href="/menu/biryani"
-            className="inline-flex items-center gap-2 rounded-full border border-[#641B2B] bg-[#FFF9F0] px-7 py-3 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#641B2B] hover:text-[#FFF9F0]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#641B2B] bg-[#FFF9F0] px-5 py-2.5 font-display text-[11px] font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#641B2B] hover:text-[#FFF9F0] sm:px-7 sm:py-3 sm:text-xs"
           >
             ORDER NOW
           </Link>

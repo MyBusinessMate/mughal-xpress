@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DevilsDenNavbar, DevilsDenFooter } from "@/components/DevilsDenChrome";
+import { DevilsDenHowItHits } from "@/components/DevilsDenHowItHits";
 import { DEVILS_DEN_DRINKS } from "@/data/devils-den";
 
 export default async function DevilsDenDrinkDetailPage({
@@ -44,6 +45,7 @@ export default async function DevilsDenDrinkDetailPage({
           </div>
         </div>
       </main>
+      <DevilsDenHowItHits />
       <DevilsDenFooter />
     </div>
   );

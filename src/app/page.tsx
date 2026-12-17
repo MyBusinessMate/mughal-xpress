@@ -463,8 +463,7 @@ export default function HomePage() {
                 THE BIRYANI THAT MEANS BUSINESS.
               </h2>
               <p className="max-w-md text-sm text-[#F2E7D5]/90 sm:text-base">
-                Chicken 65 Biryani — crispy, spicy Chicken 65 layered over aromatic Hyderabadi dum
-                basmati.
+                Crispy, spicy Chicken 65 tucked into fragrant Hyderabadi dum basmati. One spoonful and you get it.
               </p>
             </div>
             <div className="mt-8">
@@ -502,8 +501,7 @@ export default function HomePage() {
                 SEAFOOD LOVERS, THIS ONE&apos;S YOURS.
               </h2>
               <p className="max-w-md text-sm text-[#F2E7D5]/90 sm:text-base">
-                Apollo Fish — tossed with curry leaves, green chillies, and bold Hyderabadi
-                masala.
+                Tender Apollo Fish tossed with crisp curry leaves, green chillies, and bold Hyderabadi masala.
               </p>
             </div>
             <div className="mt-8">
@@ -680,7 +678,7 @@ export default function HomePage() {
                 There&apos;s More To It Than Just A Recipe.
               </h2>
               <p className="mt-3 text-sm text-[#F2E7D5]/90 sm:text-base">
-                Good food takes preparation, passion and a little madness.
+                Slow fire, whole spices, and a kitchen that refuses to cut corners.
               </p>
             </div>
 
@@ -912,7 +910,7 @@ export default function HomePage() {
               <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
                 Still Here? Your Food Is Getting Cold.
               </h2>
-              <p className="text-base text-[#F2E7D5]">Stop scrolling. Start eating.</p>
+              <p className="text-base text-[#F2E7D5]">Pick your dish, tap through, and let the kitchen handle the rest.</p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/menu"

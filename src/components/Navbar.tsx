@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
-import { Menu, Search, User, X, Flame } from "lucide-react";
+import { Menu, Search, X, Flame } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site-config";
 import { DISH_IMAGES } from "@/data/assets";
 
@@ -144,9 +144,9 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
             <Link
               href="/devils-den"
               aria-label="Enter Devil's Den"
-              className="inline-flex items-center gap-1 rounded-full bg-[#0D0B0D] px-2.5 py-1.5 font-display text-[10px] font-extrabold tracking-wider text-[#FF4545] uppercase transition hover:bg-[#300B15] lg:hidden"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#641B2B] px-3 py-1.5 font-display text-[11px] font-bold tracking-wide text-[#FFF9F0] transition hover:bg-[#8E3347] lg:hidden"
             >
-              <Flame className="h-3 w-3" />
+              <Flame className="h-3.5 w-3.5 text-[#FF4545]" />
               <span>Devil&apos;s Den</span>
             </Link>
             <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary right">
@@ -184,14 +184,6 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                 <Search className="h-4 w-4" />
               </Link>
             )}
-
-            <Link
-              href="/saved"
-              aria-label="Saved dishes"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#F2E7D5]/60 text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
-            >
-              <User className="h-4 w-4" />
-            </Link>
 
             <Link
               href="/menu"

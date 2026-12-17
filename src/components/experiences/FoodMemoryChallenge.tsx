@@ -1,229 +1,204 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { RotateCcw, Trophy } from "lucide-react";
-import { DISH_IMAGES } from "@/data/assets";
+import React, { useEffect, useState, useCallback } from "react";
+import { MENU_ITEMS } from "@/data/menu";
 
-type Difficulty = "EASY" | "MEDIUM" | "HARD";
-
-const DIFF_CONFIG: Record<Difficulty, { pairs: number; cols: string }> = {
-  EASY: { pairs: 6, cols: "grid-cols-3 sm:grid-cols-4" },
-  MEDIUM: { pairs: 8, cols: "grid-cols-4" },
-  HARD: { pairs: 12, cols: "grid-cols-4 sm:grid-cols-6" },
-};
-
-const ALL_DISH_POOL = Object.entries(DISH_IMAGES).map(([key, src]) => ({
-  key,
-  src,
-}));
-
-interface CardState {
-  uid: number;
-  key: string;
-  src: string;
-  flipped: boolean;
-  matched: boolean;
+interface MemoryCard {
+  id: string;
+  dishId: string;
+  name: string;
+  image: string;
+  isTarget: boolean;
 }
 
-function buildDeck(pairs: number): CardState[] {
-  const picked = ALL_DISH_POOL.slice(0, pairs);
-  const doubled = [...picked, ...picked];
-  for (let i = doubled.length - 1; i > 0; i--) {
+type GamePhase = "idle" | "preview" | "playing" | "won";
+
+function shuffleArray<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [doubled[i], doubled[j]] = [doubled[j], doubled[i]];
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return doubled.map((item, idx) => ({
-    uid: idx,
-    key: item.key,
-    src: item.src,
-    flipped: false,
-    matched: false,
-  }));
+  return copy;
 }
 
 export function FoodMemoryChallenge() {
-  const [difficulty, setDifficulty] = useState<Difficulty>("EASY");
-  const [cards, setCards] = useState<CardState[]>([]);
-  const [selected, setSelected] = useState<number[]>([]);
+  const [phase, setPhase] = useState<GamePhase>("idle");
+  const [cards, setCards] = useState<MemoryCard[]>([]);
+  const [previewSeconds, setPreviewSeconds] = useState(5);
+  const [foundIds, setFoundIds] = useState<string[]>([]);
+  const [wrongCardId, setWrongCardId] = useState<string | null>(null);
   const [moves, setMoves] = useState(0);
-  const [seconds, setSeconds] = useState(0);
-  const [running, setRunning] = useState(false);
-  const [locked, setLocked] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
 
-  const resetGame = useCallback(
-    (diff: Difficulty = difficulty) => {
-      setCards(buildDeck(DIFF_CONFIG[diff].pairs));
-      setSelected([]);
-      setMoves(0);
-      setSeconds(0);
-      setRunning(false);
-      setLocked(false);
-    },
-    [difficulty]
-  );
+  const startGame = useCallback(() => {
+    const pool = shuffleArray(MENU_ITEMS.filter((d) => d.available !== false)).slice(0, 9);
+    const initialCards: MemoryCard[] = pool.map((d, idx) => ({
+      id: `mc-${idx}-${d.id}`,
+      dishId: d.id,
+      name: d.name,
+      image: d.image,
+      isTarget: idx < 3, // First 3 cards are shown for 5 seconds
+    }));
+    setCards(initialCards);
+    setFoundIds([]);
+    setWrongCardId(null);
+    setMoves(0);
+    setElapsed(0);
+    setPreviewSeconds(5);
+    setPhase("preview");
+  }, []);
 
+  // 5-second preview countdown -> flip & shuffle
   useEffect(() => {
-    resetGame(difficulty);
-  }, [difficulty, resetGame]);
+    if (phase !== "preview") return;
+    if (previewSeconds <= 0) {
+      setCards((prev) => shuffleArray(prev));
+      setPhase("playing");
+      return;
+    }
+    const t = setTimeout(() => setPreviewSeconds((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [phase, previewSeconds]);
 
-  const matchedPairs = cards.filter((c) => c.matched).length / 2;
-  const totalPairs = DIFF_CONFIG[difficulty].pairs;
-  const isComplete = cards.length > 0 && matchedPairs === totalPairs;
-
+  // Play timer
   useEffect(() => {
-    if (!running || isComplete) return;
-    const t = setInterval(() => setSeconds((s) => s + 1), 1000);
+    if (phase !== "playing") return;
+    const t = setInterval(() => setElapsed((e) => e + 1), 1000);
     return () => clearInterval(t);
-  }, [running, isComplete]);
+  }, [phase]);
 
-  const handleCardClick = (uid: number) => {
-    if (locked || isComplete) return;
-    const target = cards.find((c) => c.uid === uid);
-    if (!target || target.flipped || target.matched) return;
+  const handleCardClick = (card: MemoryCard) => {
+    if (phase !== "playing") return;
+    if (foundIds.includes(card.id) || wrongCardId) return;
 
-    if (!running) setRunning(true);
-
-    const nextCards = cards.map((c) => (c.uid === uid ? { ...c, flipped: true } : c));
-    setCards(nextCards);
-
-    const nextSelected = [...selected, uid];
-    setSelected(nextSelected);
-
-    if (nextSelected.length === 2) {
-      setMoves((m) => m + 1);
-      setLocked(true);
-      const [aId, bId] = nextSelected;
-      const a = nextCards.find((c) => c.uid === aId)!;
-      const b = nextCards.find((c) => c.uid === bId)!;
-
-      if (a.key === b.key) {
-        setTimeout(() => {
-          setCards((prev) =>
-            prev.map((c) =>
-              c.uid === aId || c.uid === bId ? { ...c, matched: true } : c
-            )
-          );
-          setSelected([]);
-          setLocked(false);
-        }, 300);
-      } else {
-        setTimeout(() => {
-          setCards((prev) =>
-            prev.map((c) =>
-              c.uid === aId || c.uid === bId ? { ...c, flipped: false } : c
-            )
-          );
-          setSelected([]);
-          setLocked(false);
-        }, 700);
+    setMoves((m) => m + 1);
+    if (card.isTarget) {
+      const nextFound = [...foundIds, card.id];
+      setFoundIds(nextFound);
+      if (nextFound.length === 3) {
+        setPhase("won");
       }
+    } else {
+      setWrongCardId(card.id);
+      setTimeout(() => setWrongCardId(null), 650);
     }
   };
 
   return (
-    <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-      <div className="rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 sm:p-10">
+    <section
+      aria-labelledby="memory-game-heading"
+      className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8"
+    >
+      <div className="rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 text-[#32151D] sm:p-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#641B2B] sm:text-4xl">
-              HOW GOOD IS YOUR FOOD MEMORY?
+            <h2
+              id="memory-game-heading"
+              className="font-display text-3xl font-extrabold tracking-tight text-[#641B2B] sm:text-4xl"
+            >
+              How Good Is Your Food Memory?
             </h2>
-            <p className="mt-1 text-sm text-[#765D5D]">
-              Find the matching dishes. Prove you&apos;re a true food lover.
+            <p className="mt-1.5 text-sm text-[#765D5D]">
+              Memorize the 3 dishes shown for 5 seconds. After they flip and shuffle across the 9 cards, find all 3!
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {(["EASY", "MEDIUM", "HARD"] as Difficulty[]).map((d) => (
-              <button
-                key={d}
-                type="button"
-                onClick={() => setDifficulty(d)}
-                className={`rounded-full border px-3.5 py-1.5 font-display text-xs font-bold uppercase transition ${
-                  difficulty === d
-                    ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                    : "border-[#DCC9B8] bg-[#F2E7D5]/60 text-[#32151D]"
-                }`}
-              >
-                {d}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Game Stats */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[16px] bg-[#F2E7D5]/70 px-4 py-3 text-xs font-bold text-[#32151D]">
-          <div className="flex flex-wrap gap-5">
+          <div className="flex items-center gap-4 text-xs font-bold text-[#641B2B]">
+            <span>Found: {foundIds.length} / 3</span>
             <span>Moves: {moves}</span>
-            <span>Time: {seconds}s</span>
-            <span>
-              Matched: {matchedPairs} / {totalPairs}
-            </span>
+            <span>Time: {elapsed}s</span>
           </div>
-          <button
-            type="button"
-            onClick={() => resetGame(difficulty)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#641B2B] px-4 py-1.5 font-display text-[11px] font-bold text-[#FFF9F0] uppercase"
-          >
-            <RotateCcw className="h-3.5 w-3.5" /> Restart
-          </button>
         </div>
 
-        {isComplete ? (
-          <div className="mt-8 rounded-[22px] bg-[#3D101C] p-8 text-center text-[#FFF9F0]">
-            <Trophy className="mx-auto h-10 w-10 text-[#D4AF37]" />
-            <h3 className="mt-3 font-display text-2xl font-black sm:text-3xl">
-              YOU&apos;VE GOT A CRAVING MEMORY!
-            </h3>
-            <p className="mt-2 text-sm text-[#F2E7D5]">
-              Completed {difficulty} in {moves} moves and {seconds} seconds.
+        {phase === "idle" && (
+          <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#DCC9B8] bg-[#F2E7D5]/50 py-14 text-center">
+            <p className="text-sm font-medium text-[#32151D]">
+              9 cards total · 3 target dishes · 5-second preview
             </p>
             <button
               type="button"
-              onClick={() => resetGame(difficulty)}
-              className="mt-5 rounded-full bg-[#FFF9F0] px-6 py-2.5 font-display text-xs font-extrabold text-[#641B2B] uppercase"
+              onClick={startGame}
+              className="mt-4 rounded-full bg-[#641B2B] px-7 py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
             >
-              Play Again
+              Start Game
             </button>
           </div>
-        ) : (
-          <div className={`mt-6 grid gap-3 ${DIFF_CONFIG[difficulty].cols}`}>
-            {cards.map((card) => {
-              const revealed = card.flipped || card.matched;
-              return (
+        )}
+
+        {phase !== "idle" && (
+          <>
+            {phase === "preview" && (
+              <div className="mt-5 rounded-xl bg-[#641B2B] px-4 py-2.5 text-center font-display text-xs font-bold tracking-wider text-[#FFF9F0] uppercase">
+                Memorize these 3 dishes — flipping &amp; shuffling in {previewSeconds}s
+              </div>
+            )}
+
+            {phase === "won" && (
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#EDF3EC] px-5 py-3 text-xs font-bold text-[#346538]">
+                <span>
+                  You&apos;ve got a craving memory! Found all 3 in {moves} moves ({elapsed}s).
+                </span>
                 <button
-                  key={card.uid}
                   type="button"
-                  onClick={() => handleCardClick(card.uid)}
-                  aria-label={revealed ? card.key : "Hidden dish card"}
-                  className={`relative aspect-square overflow-hidden rounded-[14px] border-2 transition-all duration-300 ${
-                    card.matched
-                      ? "border-emerald-700 bg-[#FFF9F0]"
-                      : revealed
-                        ? "border-[#641B2B] bg-[#FFF9F0]"
-                        : "border-[#D4AF37]/40 bg-[#3D101C] hover:border-[#D4AF37]"
-                  }`}
+                  onClick={startGame}
+                  className="rounded-full bg-[#641B2B] px-4 py-1.5 text-[#FFF9F0]"
                 >
-                  {revealed ? (
-                    <img
-                      src={card.src}
-                      alt={card.key}
-                      className="h-full w-full object-contain p-1.5"
-                    />
-                  ) : (
-                    /* Custom Coded Mughal Xpress Card Back */
-                    <div className="flex h-full w-full flex-col items-center justify-center p-2">
-                      <div className="flex h-full w-full flex-col items-center justify-center rounded-[10px] border border-[#D4AF37]/45">
-                        <span className="font-display text-sm font-black text-[#D4AF37]">
-                          MX
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                  Play Again
                 </button>
-              );
-            })}
-          </div>
+              </div>
+            )}
+
+            {/* 3x3 Grid (9 cards total) */}
+            <div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-3 sm:gap-4">
+              {cards.map((card) => {
+                const isRevealed =
+                  (phase === "preview" && card.isTarget) ||
+                  foundIds.includes(card.id) ||
+                  wrongCardId === card.id ||
+                  phase === "won";
+
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={() => handleCardClick(card)}
+                    disabled={phase !== "playing" || foundIds.includes(card.id)}
+                    aria-label={isRevealed ? card.name : "Hidden dish card"}
+                    className={`group relative aspect-square overflow-hidden rounded-2xl border-2 transition-all duration-300 ${
+                      foundIds.includes(card.id)
+                        ? "border-[#346538] ring-2 ring-[#346538]/30"
+                        : wrongCardId === card.id
+                        ? "border-[#E52B38]"
+                        : "border-[#DCC9B8] hover:border-[#641B2B]"
+                    }`}
+                  >
+                    {isRevealed ? (
+                      <div className="relative h-full w-full bg-[#FFF9F0]">
+                        <img
+                          src={card.image}
+                          alt={card.name}
+                          className="h-full w-full object-cover"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 bg-[#32151D]/80 px-1.5 py-1 text-[10px] font-bold text-[#FFF9F0] truncate">
+                          {card.name}
+                        </div>
+                      </div>
+                    ) : (
+                      /* Custom Mughal Xpress Card Back */
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#641B2B] p-2 text-[#F2E7D5]">
+                        <div className="flex h-full w-full items-center justify-center rounded-xl border border-[#C59B57]/50">
+                          <span className="font-display text-sm font-extrabold tracking-widest text-[#F2E7D5]">
+                            MX
+                          </span>
+                        </div>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </>
         )}
       </div>
     </section>

@@ -82,79 +82,70 @@ export function DevilsDenNavbar() {
 }
 
 export function DevilsDenFooter() {
+  const footerDrinks = [
+    { src: "/images/dd-hero-section/devils-cold-brew.png", alt: "Devil's Cold Brew", center: false },
+    { src: "/images/dd-hero-section/devils-iced-coffee.png", alt: "Devil's Iced Coffee", center: false },
+    { src: "/images/dd-hero-section/hellfire-chocolate-shake.png", alt: "Hellfire Chocolate Shake", center: true },
+    { src: "/images/dd-hero-section/sinful-strawberry-frappe.png", alt: "Sinful Strawberry Frappe", center: false },
+    { src: "/images/dd-hero-section/devils-mocha.png", alt: "Devil's Mocha", center: false },
+  ];
+
   return (
-    <footer className="border-t border-[#39262B] bg-[#0D0B0D] text-white">
-      <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <img
-                src={SECTION_IMAGES.devilsDenMascot}
-                alt="Devil's Den Mascot"
-                className="h-12 w-12 rounded-full border border-[#E52B38] object-cover"
-              />
-              <span className="font-display text-2xl font-extrabold tracking-tight">
-                DEVIL&apos;S DEN
-              </span>
-            </div>
-            <p className="text-xs font-bold tracking-[0.2em] text-[#E52B38] uppercase">
-              COFFEE. DRINKS. QUESTIONABLE DECISIONS.
-            </p>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 rounded-full border border-[#39262B] bg-[#191316] px-4 py-2 text-xs font-bold text-[#D7CDD0] hover:border-[#E52B38] hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to Mughal Xpress
-            </Link>
-          </div>
+    <footer className="relative mt-16 border-t border-[#39262B] bg-[#0D0B0D] text-white">
+      {/* 5 Drinks Straddling the Top Edge (Lumere-inspired) */}
+      <div className="mx-auto -mt-14 flex max-w-[1100px] items-end justify-center gap-3 px-4 sm:-mt-20 sm:gap-8">
+        {footerDrinks.map((drink) => (
+          <Link
+            key={drink.alt}
+            href="/devils-den/menu"
+            className={`group relative block transition-transform duration-300 hover:-translate-y-2 ${
+              drink.center
+                ? "h-28 w-20 sm:h-40 sm:w-28"
+                : "h-20 w-14 opacity-90 sm:h-28 sm:w-20"
+            }`}
+          >
+            <img
+              src={drink.src}
+              alt={drink.alt}
+              loading="lazy"
+              className="h-full w-full object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.8)]"
+            />
+          </Link>
+        ))}
+      </div>
 
-          <div>
-            <h3 className="font-display text-xs font-extrabold tracking-widest text-[#D7CDD0] uppercase">
-              Drink Categories
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm text-[#D7CDD0]">
-              {DEVILS_DEN_CATEGORIES.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/devils-den/menu/${c.slug}`} className="hover:text-[#FF4545]">
-                    {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-display text-xs font-extrabold tracking-widest text-[#D7CDD0] uppercase">
-              Navigation
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm text-[#D7CDD0]">
-              {DEN_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="hover:text-[#FF4545]">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-display text-xs font-extrabold tracking-widest text-[#D7CDD0] uppercase">
-              The Den
-            </h3>
-            <p className="mt-4 text-sm text-[#D7CDD0]">
-              Inside Mughal Xpress. Verified location &amp; hours appear once configured.
-            </p>
-          </div>
+      {/* Massive Low-Opacity Background Wordmark */}
+      <div className="mx-auto max-w-[1320px] px-4 pt-10 pb-8 text-center sm:px-6 lg:px-8">
+        <div
+          aria-hidden="true"
+          className="select-none font-display text-5xl font-black tracking-tighter text-white/[0.06] uppercase sm:text-8xl lg:text-[130px] leading-none"
+        >
+          DEVIL&apos;S DEN
         </div>
 
-        <div className="mt-14 border-t border-[#39262B] pt-8 text-center">
-          <p className="font-display text-3xl font-extrabold tracking-tight text-[#E52B38] sm:text-5xl">
-            STAY HYDRATED. STAY DANGEROUS.
-          </p>
-          <p className="mt-4 text-xs text-[#D7CDD0]/70">
-            © {new Date().getFullYear()} Devil&apos;s Den by Mughal Xpress.
-          </p>
+        {/* Minimal Centered Navigation Links */}
+        <nav
+          aria-label="Devil's Den footer navigation"
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-[11px] font-bold tracking-[0.18em] text-[#D7CDD0]/80 uppercase"
+        >
+          <Link href="/devils-den/menu" className="transition hover:text-[#E52B38]">
+            Menu
+          </Link>
+          <Link href="/devils-den/about" className="transition hover:text-[#E52B38]">
+            About
+          </Link>
+          <Link href="/devils-den/contact" className="transition hover:text-[#E52B38]">
+            Contact
+          </Link>
+          <Link href="/" className="transition hover:text-[#E52B38]">
+            Mughal Xpress
+          </Link>
+        </nav>
+
+        {/* Bottom Legal & Location Bar */}
+        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#39262B] pt-6 text-xs text-[#D7CDD0]/60 sm:flex-row">
+          <span>© {new Date().getFullYear()} Devil&apos;s Den by Mughal Xpress. All rights reserved.</span>
+          <span>Inside Mughal Xpress</span>
         </div>
       </div>
     </footer>

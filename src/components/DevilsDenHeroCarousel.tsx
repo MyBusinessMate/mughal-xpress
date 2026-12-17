@@ -58,38 +58,38 @@ const HERO_DRINKS: HeroDrink[] = [
 
 // 5-slot circular 3D positions (desktop & mobile responsive via CSS variables/classes)
 function getSlotStyle(offset: number): React.CSSProperties {
-  // offset in {0, 1, 2, 3, 4} where 0 is center
+  // 5-slot 3D arc overlapping the lower-center arch
   switch (offset) {
     case 0:
       return {
-        transform: "translate3d(0%, -4%, 0) scale(1.08) rotate(-2deg)",
+        transform: "translate3d(0%, -6%, 0) scale(1.12) rotate(-2deg)",
         zIndex: 30,
         opacity: 1,
       };
     case 1:
       return {
-        transform: "translate3d(68%, -10%, 0) scale(0.82) rotate(9deg)",
+        transform: "translate3d(78%, -14%, 0) scale(0.84) rotate(11deg)",
         zIndex: 20,
-        opacity: 0.92,
+        opacity: 0.94,
       };
     case 2:
       return {
-        transform: "translate3d(132%, 6%, 0) scale(0.62) rotate(16deg)",
+        transform: "translate3d(150%, 6%, 0) scale(0.64) rotate(18deg)",
         zIndex: 10,
-        opacity: 0.68,
+        opacity: 0.72,
       };
     case 3:
       return {
-        transform: "translate3d(-132%, 6%, 0) scale(0.62) rotate(-16deg)",
+        transform: "translate3d(-150%, 6%, 0) scale(0.64) rotate(-18deg)",
         zIndex: 10,
-        opacity: 0.68,
+        opacity: 0.72,
       };
     case 4:
     default:
       return {
-        transform: "translate3d(-68%, -10%, 0) scale(0.82) rotate(-9deg)",
+        transform: "translate3d(-78%, -14%, 0) scale(0.84) rotate(-11deg)",
         zIndex: 20,
-        opacity: 0.92,
+        opacity: 0.94,
       };
   }
 }
@@ -141,11 +141,11 @@ export function DevilsDenHeroCarousel() {
         {/* Top Headline */}
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            GOOD PEOPLE.{" "}
-            <span className="text-[#E52B38]">BAD COFFEE</span> DECISIONS.
+            BOLD BREWS.{" "}
+            <span className="text-[#E52B38]">SINFUL SHAKES.</span>
           </h1>
           <p className="mt-3 text-sm text-[#D7CDD0] sm:text-base">
-            Bold brews, ice-cold shakes, and late-night caffeine rituals.
+            Chilled espresso, thick dark shakes, and late-night pours.
           </p>
         </div>
 

@@ -156,11 +156,11 @@ export default function DevilsDenPage() {
                   return (
                     <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
                       <div className="flex items-center gap-5">
-                        <div className="h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-[#191316] p-2">
+                        <div className="h-28 w-20 shrink-0">
                           <img
                             src={rec.image}
                             alt={rec.name}
-                            className="h-full w-full object-contain"
+                            className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(229,43,56,0.25)]"
                           />
                         </div>
                         <div>
@@ -177,9 +177,9 @@ export default function DevilsDenPage() {
                       </div>
                       <Link
                         href="/devils-den/menu"
-                        className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#E52B38] px-5 py-2.5 font-display text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#FF4545]"
+                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E52B38] px-4 py-2 font-display text-[11px] font-bold tracking-wider text-white uppercase transition hover:bg-[#FF4545]"
                       >
-                        Explore Menu <ArrowRight className="h-3.5 w-3.5" />
+                        Explore Menu <ArrowRight className="h-3 w-3" />
                       </Link>
                     </div>
                   );

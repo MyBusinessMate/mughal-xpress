@@ -328,7 +328,7 @@ export default function DevilsDenPage() {
               <div className="relative flex items-center justify-center py-4 lg:col-span-6">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#E52B38]/20 blur-3xl"
+                  className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#E52B38]/20 blur-3xl lg:h-80 lg:w-80"
                 />
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -337,7 +337,7 @@ export default function DevilsDenPage() {
                     animate={{ scale: 1, opacity: 1, y: 0 }}
                     exit={{ scale: 0.9, opacity: 0, y: -12 }}
                     transition={{ duration: 0.28, ease: "easeOut" }}
-                    className="relative z-10 h-72 w-56 sm:h-80 sm:w-64"
+                    className="relative z-10 h-72 w-56 sm:h-80 sm:w-64 lg:h-96 lg:w-72"
                   >
                     <img
                       src={DIAL_DRINKS[dialIdx].img}
@@ -397,7 +397,7 @@ export default function DevilsDenPage() {
                   href="/devils-den/menu"
                   className="group relative flex flex-col items-center rounded-[24px] border border-[#39262B] bg-[#0D0B0D]/80 p-6 text-center transition hover:border-[#E52B38]"
                 >
-                  <div className="relative h-52 w-40 transition-transform duration-300 group-hover:-translate-y-2">
+                  <div className="relative h-52 w-40 transition-transform duration-300 group-hover:-translate-y-2 lg:h-64 lg:w-48">
                     <img
                       src={card.img}
                       alt={card.title}
@@ -435,7 +435,7 @@ export default function DevilsDenPage() {
             />
 
             {/* Floating Center PNG Drink (No Card Border) */}
-            <div className="relative z-10 h-60 w-44 rotate-12 sm:h-72 sm:w-52">
+            <div className="relative z-10 h-60 w-44 rotate-12 sm:h-72 sm:w-52 lg:h-80 lg:w-60">
               <img
                 src="/images/.webp"
                 alt="Devil's Den Iced Coffee"

@@ -40,7 +40,7 @@ export default function StorehouseMenuBookPage() {
       </div>
 
       {/* Summary */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <div className="rounded-lg border border-[#EAEAEA] bg-white p-4">
           <div className="text-xs text-[#787774]">Total Eligible Dishes</div>
           <div className="mt-1 text-2xl font-semibold text-[#111111]">

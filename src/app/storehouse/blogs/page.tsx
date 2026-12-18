@@ -63,7 +63,7 @@ export default function StorehouseBlogListPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by headline..."
-          className="w-64 rounded-md border border-[#EAEAEA] bg-white px-3 py-2 text-xs focus:border-[#641B2B] focus:outline-none"
+          className="w-full rounded-md border border-[#EAEAEA] bg-white px-3 py-2 text-xs focus:border-[#641B2B] focus:outline-none sm:w-64"
         />
         <div className="flex rounded-md border border-[#EAEAEA] bg-white p-0.5 text-xs">
           {(["all", "draft", "published"] as const).map((tab) => (

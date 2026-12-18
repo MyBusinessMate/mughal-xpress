@@ -35,7 +35,7 @@ export default function StorehouseMediaPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search filename..."
-          className="w-60 rounded-md border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs"
+          className="w-full rounded-md border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs sm:w-60"
         />
         <select
           value={typeFilter}
@@ -48,7 +48,7 @@ export default function StorehouseMediaPage() {
         </select>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
         {filtered.map((m) => (
           <div key={m.id} className="rounded-lg border border-[#EAEAEA] bg-white p-2.5 space-y-2">
             <div className="aspect-square overflow-hidden rounded bg-[#F7F6F3]">

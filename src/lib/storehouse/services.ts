@@ -1,6 +1,6 @@
 import { MENU_ITEMS } from "@/data/menu";
 import { SITE_CONFIG } from "@/data/site-config";
-import { DISH_IMAGES, SECTION_IMAGES } from "@/data/assets";
+import { DISH_IMAGES, SECTION_IMAGES, HERO_IMAGES } from "@/data/assets";
 import type {
   ActivityEntry,
   BlogPost,
@@ -47,7 +47,7 @@ export const INITIAL_BUSINESS_INFO: BusinessInformation = {
   shortDescription: "Good Food. Great Mood.",
   fullDescription:
     "Mughal Xpress brings together slow-cooked handi biryanis, char-grilled starters, and bold Indian flavours.",
-  logoUrl: "/images/hero/tv-Chicken-65-Biryani.webp",
+  logoUrl: HERO_IMAGES[0].src,
   websiteUrl: "https://mughalxpress.com",
   primaryPhone: SITE_CONFIG.location.phone,
   secondaryPhone: "",

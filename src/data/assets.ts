@@ -79,3 +79,115 @@ export const DEVILS_DEN_HERO_IMAGES = {
   hellfireShake: "/images/dd-hero-section/hellfire-chocolate-shake.webp",
   sinfulStrawberry: "/images/dd-hero-section/sinful-strawberry-frappe.webp",
 } as const;
+
+export type AssetType = "image" | "video" | "svg";
+
+export type AssetCategory =
+  | "dishes"
+  | "homepage-hero"
+  | "website-sections"
+  | "devils-den"
+  | "brand"
+  | "promotional";
+
+export interface AssetRecord {
+  id: string;
+  name: string;
+  src: string;
+  type: AssetType;
+  mimeType: string;
+  category: AssetCategory;
+  alt: string;
+  tags: string[];
+  folder: string;
+}
+
+export const ASSET_CATALOG: AssetRecord[] = [
+  ...Object.entries(DISH_IMAGES).map(([key, src]) => ({
+    id: `dish.${key}`,
+    name: key,
+    src,
+    type: "image" as const,
+    mimeType: "image/webp",
+    category: "dishes" as const,
+    alt: key,
+    tags: ["dish", "menu"],
+    folder: "public/images/dishes",
+  })),
+  ...HERO_IMAGES.map((h) => ({
+    id: `hero.${h.id}`,
+    name: h.dishName,
+    src: h.src,
+    type: "image" as const,
+    mimeType: "image/webp",
+    category: "homepage-hero" as const,
+    alt: h.alt,
+    tags: ["hero", "carousel"],
+    folder: "public/images/hero-section",
+  })),
+  ...Object.entries(SECTION_IMAGES).map(([key, src]) => ({
+    id: `section.${key}`,
+    name: key,
+    src,
+    type: "image" as const,
+    mimeType: "image/webp",
+    category: "website-sections" as const,
+    alt: key,
+    tags: ["section", "editorial"],
+    folder: "public/images/sections",
+  })),
+  ...Object.entries(DEVILS_DEN_HERO_IMAGES).map(([key, src]) => ({
+    id: `devils-den.${key}`,
+    name: key,
+    src,
+    type: "image" as const,
+    mimeType: "image/webp",
+    category: "devils-den" as const,
+    alt: `Devil's Den ${key}`,
+    tags: ["devils-den", "drinks"],
+    folder: "public/images/dd-hero-section",
+  })),
+  {
+    id: "brand.takeaway-bag",
+    name: "Mughal Xpress Takeaway Bag",
+    src: "/images/Mughal-Xpress-Takeaway-Bag.webp",
+    type: "image",
+    mimeType: "image/webp",
+    category: "brand",
+    alt: "Mughal Xpress Takeaway Bag",
+    tags: ["brand", "packaging"],
+    folder: "public/images",
+  },
+];
+
+export function getAsset(assetId: string): AssetRecord | undefined {
+  return ASSET_CATALOG.find((a) => a.id === assetId);
+}
+
+export function getAssetUrl(assetId: string, fallback = HERO_IMAGES[0].src): string {
+  return getAsset(assetId)?.src ?? fallback;
+}
+
+export function getAssetsByCategory(category: AssetCategory): AssetRecord[] {
+  return ASSET_CATALOG.filter((a) => a.category === category);
+}
+
+export function getAllAssets(): AssetRecord[] {
+  return ASSET_CATALOG;
+}
+
+export function searchAssets(query: string): AssetRecord[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return ASSET_CATALOG;
+  return ASSET_CATALOG.filter(
+    (a) =>
+      a.id.toLowerCase().includes(q) ||
+      a.name.toLowerCase().includes(q) ||
+      a.tags.some((t) => t.toLowerCase().includes(q))
+  );
+}
+
+export function getAssetsByTag(tag: string): AssetRecord[] {
+  const t = tag.trim().toLowerCase();
+  return ASSET_CATALOG.filter((a) => a.tags.some((x) => x.toLowerCase() === t));
+}

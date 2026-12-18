@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site-config";
+import { HERO_IMAGES } from "@/data/assets";
 
 export const SITE_URL =
   (process.env.NEXT_PUBLIC_SITE_URL || "https://mughalxpress.com").replace(/\/+$/, "");
 
-export const DEFAULT_OG_IMAGE = "/images/hero/tv-Chicken-65-Biryani.webp";
+export const DEFAULT_OG_IMAGE = HERO_IMAGES[0].src;
 
 /**
  * Central keyword configuration table (to be populated with owner-provided keywords).
@@ -81,7 +82,7 @@ export function getOrganizationSchema() {
     "@id": `${SITE_URL}/#organization`,
     name: SITE_CONFIG.brandName,
     url: SITE_URL,
-    logo: `${SITE_URL}/images/hero/tv-Chicken-65-Biryani.webp`,
+    logo: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
     servesCuisine: ["Indian", "Biryani", "Mughlai", "Chinese"],
   };
 

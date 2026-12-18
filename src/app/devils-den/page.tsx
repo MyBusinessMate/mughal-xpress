@@ -154,8 +154,8 @@ export default function DevilsDenPage() {
                   };
                   const rec = MOOD_FALLBACKS[selectedMood] ?? MOOD_FALLBACKS.focus;
                   return (
-                    <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-                      <div className="flex items-center gap-5">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-center gap-4">
                         <div className="h-28 w-20 shrink-0">
                           <img
                             src={rec.image}
@@ -163,24 +163,24 @@ export default function DevilsDenPage() {
                             className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(229,43,56,0.25)]"
                           />
                         </div>
-                        <div>
+                        <div className="min-w-0 flex-1">
                           <span className="inline-block rounded-full bg-[#300B15] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#FF4545] uppercase">
                             {rec.tag}
                           </span>
-                          <h3 className="mt-1.5 font-display text-xl font-extrabold text-white">
+                          <h3 className="mt-1.5 font-display text-lg font-extrabold text-white sm:text-xl">
                             {rec.name}
                           </h3>
                           <p className="mt-1 text-xs text-[#D7CDD0] sm:text-sm">
                             {rec.note}
                           </p>
+                          <Link
+                            href="/devils-den/menu"
+                            className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#E52B38] px-3.5 py-1.5 font-display text-[10px] font-bold tracking-wider text-white uppercase transition hover:bg-[#FF4545]"
+                          >
+                            Explore Dish <ArrowRight className="h-3 w-3" />
+                          </Link>
                         </div>
                       </div>
-                      <Link
-                        href="/devils-den/menu"
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#E52B38] px-4 py-2 font-display text-[11px] font-bold tracking-wider text-white uppercase transition hover:bg-[#FF4545]"
-                      >
-                        Explore Menu <ArrowRight className="h-3 w-3" />
-                      </Link>
                     </div>
                   );
                 })()

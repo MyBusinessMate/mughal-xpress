@@ -9,8 +9,8 @@ interface HeroDrink {
   name: string;
   subtitle: string;
   image: string;
-  floatDuration: string;
-  floatDelay: string;
+  duration: string;
+  delay: string;
 }
 
 const HERO_DRINKS: HeroDrink[] = [
@@ -18,47 +18,45 @@ const HERO_DRINKS: HeroDrink[] = [
     id: "cold-brew",
     name: "Devil's Cold Brew",
     subtitle: "Slow-steeped & dangerously smooth",
-    image: "/images/.webp",
-    floatDuration: "4.4s",
-    floatDelay: "0s",
+    image: "/images/dd-hero-section/devils-cold-brew.webp",
+    duration: "4.4s",
+    delay: "0s",
   },
   {
     id: "iced-coffee",
     name: "Devil's Iced Coffee",
     subtitle: "Chilled espresso with a dark kick",
-    image: "/images/.webp",
-    floatDuration: "5.1s",
-    floatDelay: "-1.2s",
+    image: "/images/dd-hero-section/devils-iced-coffee.webp",
+    duration: "5.0s",
+    delay: "-1.1s",
   },
   {
     id: "mocha",
     name: "Devil's Mocha",
     subtitle: "Rich cocoa meets bold roast",
-    image: "/images/.webp",
-    floatDuration: "4.7s",
-    floatDelay: "-2.4s",
+    image: "/images/dd-hero-section/devils-mocha.webp",
+    duration: "4.7s",
+    delay: "-2.2s",
   },
   {
     id: "hellfire-shake",
     name: "Hellfire Chocolate Shake",
     subtitle: "Thick, dark & unapologetic",
-    image: "/images/.webp",
-    floatDuration: "5.4s",
-    floatDelay: "-0.8s",
+    image: "/images/dd-hero-section/hellfire-chocolate-shake.webp",
+    duration: "5.3s",
+    delay: "-0.7s",
   },
   {
     id: "sinful-strawberry",
     name: "Sinful Strawberry Frappe",
     subtitle: "Sweet chaos in a tall glass",
-    image: "/images/.webp",
-    floatDuration: "4.9s",
-    floatDelay: "-1.8s",
+    image: "/images/dd-hero-section/sinful-strawberry-frappe.webp",
+    duration: "4.8s",
+    delay: "-1.7s",
   },
 ];
 
-// 5-slot circular 3D positions (desktop & mobile responsive via CSS variables/classes)
-function getSlotStyle(offset: number): React.CSSProperties {
-  // 5-slot 3D arc overlapping the lower-center arch
+function getSlotTransform(offset: number): React.CSSProperties {
   switch (offset) {
     case 0:
       return {
@@ -121,7 +119,6 @@ export function DevilsDenHeroCarousel() {
       aria-label="Devil's Den Featured Drinks"
       className="relative overflow-hidden border-b border-[#39262B] bg-[#0D0B0D] pt-10 pb-14 sm:pt-14 sm:pb-20"
     >
-      {/* Subtle atmospheric dark-red radial glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -131,14 +128,12 @@ export function DevilsDenHeroCarousel() {
         }}
       />
 
-      {/* Arch / curved dark-wine backdrop behind center glass (inspired by reference) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute bottom-0 left-1/2 h-[290px] w-[340px] -translate-x-1/2 rounded-t-full border-t border-[#E52B38]/30 bg-gradient-to-b from-[#300B15]/90 to-[#0D0B0D] sm:h-[380px] sm:w-[520px]"
       />
 
       <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
-        {/* Top Headline */}
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
             BOLD BREWS.{" "}
@@ -149,11 +144,10 @@ export function DevilsDenHeroCarousel() {
           </p>
         </div>
 
-        {/* 3D Floating Product Carousel Stage */}
         <div className="relative mx-auto mt-8 flex h-[300px] w-full max-w-[1000px] items-center justify-center sm:mt-10 sm:h-[400px] lg:h-[440px]">
           {HERO_DRINKS.map((drink, idx) => {
             const offset = (idx - activeIndex + HERO_DRINKS.length) % HERO_DRINKS.length;
-            const slotStyle = getSlotStyle(offset);
+            const slotStyle = getSlotTransform(offset);
             const isCenter = offset === 0;
 
             return (
@@ -183,14 +177,16 @@ export function DevilsDenHeroCarousel() {
                   style={{
                     animation: reducedMotion
                       ? "none"
-                      : `dd-float ${drink.floatDuration} ease-in-out ${drink.floatDelay} infinite`,
+                      : `dd-float ${drink.duration} ease-in-out ${drink.delay} infinite`,
                   }}
                 >
                   <img
                     src={drink.image}
                     alt={drink.name}
-                    loading="eager"
-                    className="h-full w-full object-contain select-none"
+                    width={250}
+                    height={360}
+                    decoding="async"
+                    className="block h-full w-full object-contain select-none"
                     style={{
                       filter: isCenter
                         ? "drop-shadow(0 28px 36px rgba(0, 0, 0, 0.75))"
@@ -203,7 +199,6 @@ export function DevilsDenHeroCarousel() {
           })}
         </div>
 
-        {/* Active Drink Caption + 5 Indicators + CTA */}
         <div className="relative z-20 mt-2 flex flex-col items-center text-center">
           <div className="font-display text-lg font-bold text-white sm:text-xl">
             {activeDrink.name}
@@ -212,7 +207,6 @@ export function DevilsDenHeroCarousel() {
             {activeDrink.subtitle}
           </p>
 
-          {/* 5 Product Indicators */}
           <div className="mt-4 flex items-center gap-2" role="tablist" aria-label="Select drink">
             {HERO_DRINKS.map((drink, idx) => (
               <button
@@ -242,7 +236,6 @@ export function DevilsDenHeroCarousel() {
         </div>
       </div>
 
-      {/* Independent GPU-friendly floating keyframes */}
       <style jsx>{`
         @keyframes dd-float {
           0%,

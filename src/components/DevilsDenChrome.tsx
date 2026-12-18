@@ -18,7 +18,7 @@ export function DevilsDenNavbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#39262B] bg-[#0D0B0D]/95 text-white backdrop-blur-md">
+    <header className={`sticky top-0 border-b border-[#39262B] bg-[#0D0B0D]/95 text-white backdrop-blur-md ${open ? "z-[9999]" : "z-40"}`}>
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link
           href="/devils-den"
@@ -62,12 +62,12 @@ export function DevilsDenNavbar() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
+        <div className="fixed inset-0 z-[9999] flex justify-end lg:hidden">
           <div
             onClick={() => setOpen(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <aside className="relative z-10 flex h-full w-72 flex-col justify-between border-l border-[#39262B] bg-[#0D0B0D] p-6 text-white shadow-2xl">
+          <aside className="relative z-10 flex h-[100dvh] w-72 flex-col justify-between border-l border-[#39262B] bg-[#0D0B0D] p-6 text-white shadow-2xl">
             <div>
               <div className="flex items-center justify-between border-b border-[#39262B] pb-4">
                 <span className="font-display text-sm font-black tracking-widest text-[#E52B38] uppercase">

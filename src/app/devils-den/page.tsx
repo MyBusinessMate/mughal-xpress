@@ -154,23 +154,26 @@ export default function DevilsDenPage() {
                   };
                   const rec = MOOD_FALLBACKS[selectedMood] ?? MOOD_FALLBACKS.focus;
                   return (
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="flex items-center gap-4">
-                        <div className="h-28 w-20 shrink-0">
+                    <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-center gap-4 sm:gap-6">
+                        <div className="h-28 w-20 shrink-0 sm:h-40 sm:w-28">
                           <img
                             src={rec.image}
                             alt={rec.name}
-                            className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(229,43,56,0.25)]"
+                            width={112}
+                            height={160}
+                            decoding="async"
+                            className="block h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(229,43,56,0.28)]"
                           />
                         </div>
                         <div className="min-w-0 flex-1">
                           <span className="inline-block rounded-full bg-[#300B15] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#FF4545] uppercase">
                             {rec.tag}
                           </span>
-                          <h3 className="mt-1.5 font-display text-lg font-extrabold text-white sm:text-xl">
+                          <h3 className="mt-1.5 font-display text-lg font-extrabold text-white sm:text-2xl">
                             {rec.name}
                           </h3>
-                          <p className="mt-1 text-xs text-[#D7CDD0] sm:text-sm">
+                          <p className="mt-1 max-w-md text-xs text-[#D7CDD0] sm:text-sm">
                             {rec.note}
                           </p>
                           <Link
@@ -179,6 +182,26 @@ export default function DevilsDenPage() {
                           >
                             Explore Dish <ArrowRight className="h-3 w-3" />
                           </Link>
+                        </div>
+                      </div>
+
+                      {/* Desktop-only Tasting Notes */}
+                      <div className="hidden shrink-0 gap-3 border-l border-[#39262B] pl-6 lg:grid lg:grid-cols-2">
+                        <div className="rounded-xl border border-[#39262B] bg-[#191316] px-4 py-3">
+                          <div className="text-[10px] font-bold tracking-wider text-[#FF4545] uppercase">
+                            Serve
+                          </div>
+                          <div className="mt-0.5 font-display text-sm font-bold text-white">
+                            Over Ice
+                          </div>
+                        </div>
+                        <div className="rounded-xl border border-[#39262B] bg-[#191316] px-4 py-3">
+                          <div className="text-[10px] font-bold tracking-wider text-[#FF4545] uppercase">
+                            Craft
+                          </div>
+                          <div className="mt-0.5 font-display text-sm font-bold text-white">
+                            Fresh Pour
+                          </div>
                         </div>
                       </div>
                     </div>

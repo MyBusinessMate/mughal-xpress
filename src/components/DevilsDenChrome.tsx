@@ -62,19 +62,56 @@ export function DevilsDenNavbar() {
       </div>
 
       {open && (
-        <div className="border-t border-[#39262B] bg-[#191316] px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-3">
-            {DEN_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="font-display text-base font-bold text-white hover:text-[#FF4545]"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+        <div className="fixed inset-0 z-50 flex justify-end lg:hidden">
+          <div
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+          />
+          <aside className="relative z-10 flex h-full w-72 flex-col justify-between border-l border-[#39262B] bg-[#0D0B0D] p-6 text-white shadow-2xl">
+            <div>
+              <div className="flex items-center justify-between border-b border-[#39262B] pb-4">
+                <span className="font-display text-sm font-black tracking-widest text-[#E52B38] uppercase">
+                  Devil&apos;s Den
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#39262B] bg-[#191316] text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <nav aria-label="Devil's Den mobile navigation" className="mt-6 space-y-2">
+                {DEN_LINKS.map((link, idx) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="group flex items-center justify-between rounded-xl border border-transparent px-3 py-3 transition hover:border-[#39262B] hover:bg-[#191316]"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-xs font-black text-[#E52B38]">
+                        0{idx + 1}
+                      </span>
+                      <span className="font-display text-lg font-extrabold text-white group-hover:text-[#FF4545]">
+                        {link.label}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </nav>
+            </div>
+
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#39262B] bg-[#191316] px-4 py-3 font-display text-xs font-bold text-[#D7CDD0] transition hover:border-[#E52B38] hover:text-white"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to Mughal Xpress
+            </Link>
+          </aside>
         </div>
       )}
     </header>

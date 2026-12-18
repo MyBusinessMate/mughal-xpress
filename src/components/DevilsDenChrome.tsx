@@ -92,11 +92,11 @@ export function DevilsDenFooter() {
   }, []);
 
   const footerDrinks = [
-    { src: "/images/dd-hero-section/devils-cold-brew.png", alt: "Devil's Cold Brew" },
-    { src: "/images/dd-hero-section/devils-iced-coffee.png", alt: "Devil's Iced Coffee" },
-    { src: "/images/dd-hero-section/hellfire-chocolate-shake.png", alt: "Hellfire Chocolate Shake" },
-    { src: "/images/dd-hero-section/sinful-strawberry-frappe.png", alt: "Sinful Strawberry Frappe" },
-    { src: "/images/dd-hero-section/devils-mocha.png", alt: "Devil's Mocha" },
+    { src: "/images/.webp", alt: "Devil's Cold Brew" },
+    { src: "/images/.webp", alt: "Devil's Iced Coffee" },
+    { src: "/images/.webp", alt: "Hellfire Chocolate Shake" },
+    { src: "/images/.webp", alt: "Sinful Strawberry Frappe" },
+    { src: "/images/.webp", alt: "Devil's Mocha" },
   ];
 
   return (

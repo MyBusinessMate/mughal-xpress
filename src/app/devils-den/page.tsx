@@ -27,17 +27,17 @@ export default function DevilsDenPage() {
     {
       name: "Iced Devil's Brew",
       tag: "ICED & BOLD",
-      img: "/images/dd-hero-section/devils-iced-coffee.png",
+      img: "/images/.webp",
     },
     {
       name: "Hellfire Chocolate Shake",
       tag: "THICK & SWEET",
-      img: "/images/dd-hero-section/hellfire-chocolate-shake.png",
+      img: "/images/.webp",
     },
     {
       name: "Devil's Cold Brew",
       tag: "PURE CAFFEINE",
-      img: "/images/dd-hero-section/devils-cold-brew.png",
+      img: "/images/.webp",
     },
   ];
 
@@ -124,31 +124,31 @@ export default function DevilsDenPage() {
                     focus: {
                       name: "Devil's Cold Brew",
                       note: "Slow-steeped, dark-roasted, and built to lock you in.",
-                      image: "/images/dd-hero-section/devils-cold-brew.png",
+                      image: "/images/.webp",
                       tag: "HIGH CAFFEINE",
                     },
                     energy: {
                       name: "Devil's Iced Coffee",
                       note: "Chilled espresso with a sharp, clean kick over ice.",
-                      image: "/images/dd-hero-section/devils-iced-coffee.png",
+                      image: "/images/.webp",
                       tag: "INSTANT WAKEUP",
                     },
                     treat: {
                       name: "Hellfire Chocolate Shake",
                       note: "Thick, dark cocoa indulgence with zero apologies.",
-                      image: "/images/dd-hero-section/hellfire-chocolate-shake.png",
+                      image: "/images/.webp",
                       tag: "PURE INDULGENCE",
                     },
                     push: {
                       name: "Devil's Mocha",
                       note: "Bold espresso meets velvety dark chocolate.",
-                      image: "/images/dd-hero-section/devils-mocha.png",
+                      image: "/images/.webp",
                       tag: "SMOOTH KICK",
                     },
                     sweet: {
                       name: "Sinful Strawberry Frappe",
                       note: "Sweet, creamy chaos in a tall chilled glass.",
-                      image: "/images/dd-hero-section/sinful-strawberry-frappe.png",
+                      image: "/images/.webp",
                       tag: "SWEET CRAVING",
                     },
                   };
@@ -353,17 +353,17 @@ export default function DevilsDenPage() {
                 {
                   title: "Iced Devil's Brew",
                   tag: "COLD & BOLD",
-                  img: "/images/dd-hero-section/devils-iced-coffee.png",
+                  img: "/images/.webp",
                 },
                 {
                   title: "Hellfire Chocolate Shake",
                   tag: "THICK & SWEET",
-                  img: "/images/dd-hero-section/hellfire-chocolate-shake.png",
+                  img: "/images/.webp",
                 },
                 {
                   title: "Devil's Cold Brew",
                   tag: "PURE CAFFEINE",
-                  img: "/images/dd-hero-section/devils-cold-brew.png",
+                  img: "/images/.webp",
                 },
               ].map((card) => (
                 <Link
@@ -409,7 +409,7 @@ export default function DevilsDenPage() {
             {/* Floating Center PNG Drink (No Card Border) */}
             <div className="relative z-10 h-60 w-44 rotate-12 sm:h-72 sm:w-52">
               <img
-                src="/images/dd-hero-section/devils-iced-coffee.png"
+                src="/images/.webp"
                 alt="Devil's Den Iced Coffee"
                 loading="lazy"
                 className="h-full w-full object-contain drop-shadow-[0_24px_36px_rgba(229,43,56,0.28)]"
@@ -524,7 +524,7 @@ export default function DevilsDenPage() {
                 className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#0D0B0D]/20 blur-2xl"
               />
               <img
-                src="/images/dd-hero-section/devils-cold-brew.png"
+                src="/images/.webp"
                 alt="Devil's Cold Brew"
                 loading="lazy"
                 className="relative z-10 -mr-5 h-36 w-20 -rotate-12 object-contain drop-shadow-xl sm:h-44 sm:w-24"
@@ -536,7 +536,7 @@ export default function DevilsDenPage() {
                 className="relative z-20 h-44 w-44 rounded-full border-4 border-white object-cover shadow-2xl sm:h-52 sm:w-52"
               />
               <img
-                src="/images/dd-hero-section/hellfire-chocolate-shake.png"
+                src="/images/.webp"
                 alt="Hellfire Chocolate Shake"
                 loading="lazy"
                 className="relative z-10 -ml-5 h-36 w-20 rotate-12 object-contain drop-shadow-xl sm:h-44 sm:w-24"
@@ -563,11 +563,11 @@ export default function DevilsDenPage() {
             <div className="relative flex h-56 items-end justify-center gap-2 sm:h-64 sm:gap-3 lg:col-span-5">
               {(() => {
                 const BREW_DRINKS = [
-                  { src: "/images/dd-hero-section/devils-cold-brew.png", alt: "Devil's Cold Brew" },
-                  { src: "/images/dd-hero-section/devils-iced-coffee.png", alt: "Devil's Iced Coffee" },
-                  { src: "/images/dd-hero-section/hellfire-chocolate-shake.png", alt: "Hellfire Chocolate Shake" },
-                  { src: "/images/dd-hero-section/sinful-strawberry-frappe.png", alt: "Sinful Strawberry Frappe" },
-                  { src: "/images/dd-hero-section/devils-mocha.png", alt: "Devil's Mocha" },
+                  { src: "/images/.webp", alt: "Devil's Cold Brew" },
+                  { src: "/images/.webp", alt: "Devil's Iced Coffee" },
+                  { src: "/images/.webp", alt: "Hellfire Chocolate Shake" },
+                  { src: "/images/.webp", alt: "Sinful Strawberry Frappe" },
+                  { src: "/images/.webp", alt: "Devil's Mocha" },
                 ];
                 const slotClasses = [
                   "h-24 w-12 sm:h-32 sm:w-14 opacity-80",

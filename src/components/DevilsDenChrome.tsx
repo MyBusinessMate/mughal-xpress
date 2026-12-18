@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Flame, Menu, X } from "lucide-react";
 import { DEVILS_DEN_CATEGORIES } from "@/data/devils-den";
+import { DEVILS_DEN_HERO_IMAGES } from "@/data/assets";
 import { SECTION_IMAGES } from "@/data/assets";
 
 const DEN_LINKS = [
@@ -129,11 +130,11 @@ export function DevilsDenFooter() {
   }, []);
 
   const footerDrinks = [
-    { src: "/images/.webp", alt: "Devil's Cold Brew" },
-    { src: "/images/.webp", alt: "Devil's Iced Coffee" },
-    { src: "/images/.webp", alt: "Hellfire Chocolate Shake" },
-    { src: "/images/.webp", alt: "Sinful Strawberry Frappe" },
-    { src: "/images/.webp", alt: "Devil's Mocha" },
+    { src: DEVILS_DEN_HERO_IMAGES.coldBrew, alt: "Devil's Cold Brew" },
+    { src: DEVILS_DEN_HERO_IMAGES.icedCoffee, alt: "Devil's Iced Coffee" },
+    { src: DEVILS_DEN_HERO_IMAGES.hellfireShake, alt: "Hellfire Chocolate Shake" },
+    { src: DEVILS_DEN_HERO_IMAGES.sinfulStrawberry, alt: "Sinful Strawberry Frappe" },
+    { src: DEVILS_DEN_HERO_IMAGES.mocha, alt: "Devil's Mocha" },
   ];
 
   return (

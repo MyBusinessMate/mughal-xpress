@@ -71,3 +71,11 @@ export const SECTION_IMAGES = {
   devilsDenChocolateShake: "/images/sections/section-devils-den-chocolate-shake.webp",
   devilsDenSpecialityCoffee: "/images/sections/section-devils-den-speciality-coffee.webp",
 } as const;
+
+export const DEVILS_DEN_HERO_IMAGES = {
+  coldBrew: "/images/dd-hero-section/devils-cold-brew.webp",
+  icedCoffee: "/images/dd-hero-section/devils-iced-coffee.webp",
+  mocha: "/images/dd-hero-section/devils-mocha.webp",
+  hellfireShake: "/images/dd-hero-section/hellfire-chocolate-shake.webp",
+  sinfulStrawberry: "/images/dd-hero-section/sinful-strawberry-frappe.webp",
+} as const;

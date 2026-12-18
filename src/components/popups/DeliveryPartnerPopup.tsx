@@ -59,7 +59,7 @@ export function DeliveryPartnerPopup() {
           {/* Left: Takeaway Bag */}
           <div className="flex items-center justify-center sm:col-span-5">
             <img
-              src="/images/.webp"
+              src="/images/Mughal-Xpress-Takeaway-Bag.webp"
               alt="Mughal Xpress Takeaway Bag"
               className="h-44 w-44 object-contain drop-shadow-lg sm:h-56 sm:w-56"
             />

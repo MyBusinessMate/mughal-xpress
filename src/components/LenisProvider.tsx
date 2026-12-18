@@ -6,7 +6,9 @@ import Lenis from "lenis";
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    const isTouchDevice =
+      window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+    if (prefersReduced || isTouchDevice) return;
 
     const lenis = new Lenis({
       duration: 1.15,

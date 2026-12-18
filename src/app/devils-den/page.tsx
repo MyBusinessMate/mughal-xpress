@@ -342,7 +342,10 @@ export default function DevilsDenPage() {
                     <img
                       src={DIAL_DRINKS[dialIdx].img}
                       alt={DIAL_DRINKS[dialIdx].name}
-                      className="h-full w-full object-contain drop-shadow-[0_25px_45px_rgba(229,43,56,0.35)]"
+                      width={256}
+                      height={320}
+                      decoding="async"
+                      className="block h-full w-full object-contain drop-shadow-[0_25px_45px_rgba(229,43,56,0.35)]"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -398,8 +401,10 @@ export default function DevilsDenPage() {
                     <img
                       src={card.img}
                       alt={card.title}
-                      loading="lazy"
-                      className="h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(229,43,56,0.28)]"
+                      width={160}
+                      height={208}
+                      decoding="async"
+                      className="block h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(229,43,56,0.28)]"
                     />
                   </div>
                   <span className="mt-4 block font-display text-[10px] font-extrabold tracking-[0.2em] text-[#E52B38] uppercase">
@@ -609,8 +614,10 @@ export default function DevilsDenPage() {
                       <img
                         src={item.src}
                         alt={item.alt}
-                        loading="lazy"
-                        className="h-full w-full object-contain drop-shadow-[0_18px_26px_rgba(0,0,0,0.75)]"
+                        width={112}
+                        height={240}
+                        decoding="async"
+                        className="block h-full w-full object-contain drop-shadow-[0_18px_26px_rgba(0,0,0,0.75)]"
                       />
                     </div>
                   );

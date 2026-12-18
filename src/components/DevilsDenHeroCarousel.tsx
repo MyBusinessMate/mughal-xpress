@@ -204,7 +204,7 @@ export function DevilsDenHeroCarousel() {
         </div>
 
         {/* Active Drink Caption + 5 Indicators + CTA */}
-        <div className="relative z-40 mt-2 flex flex-col items-center text-center">
+        <div className="relative z-20 mt-2 flex flex-col items-center text-center">
           <div className="font-display text-lg font-bold text-white sm:text-xl">
             {activeDrink.name}
           </div>

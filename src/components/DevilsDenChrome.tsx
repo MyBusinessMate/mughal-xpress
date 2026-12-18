@@ -18,7 +18,7 @@ export function DevilsDenNavbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className={`sticky top-0 border-b border-[#39262B] bg-[#0D0B0D]/95 text-white backdrop-blur-md ${open ? "z-[9999]" : "z-40"}`}>
+    <header className={`sticky top-0 border-b border-[#39262B] bg-[#0D0B0D] text-white ${open ? "z-[9999]" : "z-50"}`}>
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link
           href="/devils-den"

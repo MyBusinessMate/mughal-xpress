@@ -156,8 +156,10 @@ export function DevilsDenFooter() {
               <img
                 src={drink.src}
                 alt={drink.alt}
-                loading="lazy"
-                className="h-full w-full object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.8)]"
+                width={112}
+                height={160}
+                decoding="async"
+                className="block h-full w-full object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.8)]"
               />
             </Link>
           );

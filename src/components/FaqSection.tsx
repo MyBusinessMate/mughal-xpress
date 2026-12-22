@@ -24,7 +24,7 @@ export function FaqSection({
       className={
         dark
           ? "mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8 text-white"
-          : "mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8 text-[#32151D]"
+          : "mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8 text-[#000000]"
       }
     >
       <JsonLd data={faqSchema} />
@@ -41,7 +41,7 @@ export function FaqSection({
             className={
               dark
                 ? "rounded-2xl border border-[#39262B] bg-[#191316] p-5"
-                : "rounded-2xl border border-[#DCC9B8] bg-[#FFF9F0] p-5"
+                : "rounded-2xl border border-[#D4AF37] bg-[#F6EFE3] p-5"
             }
           >
             <dt className="font-display text-base font-bold sm:text-lg">

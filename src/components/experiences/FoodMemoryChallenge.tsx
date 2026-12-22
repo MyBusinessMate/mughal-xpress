@@ -90,12 +90,12 @@ export function FoodMemoryChallenge() {
       aria-labelledby="memory-game-heading"
       className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8"
     >
-      <div className="rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 text-[#32151D] sm:p-10">
+      <div className="rounded-[28px] border border-[#D4AF37] bg-[#F6EFE3] p-6 text-[#000000] sm:p-10">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2
               id="memory-game-heading"
-              className="font-display text-3xl font-extrabold tracking-tight text-[#641B2B] sm:text-4xl"
+              className="font-display text-3xl font-extrabold tracking-tight text-[#F30805] sm:text-4xl"
             >
               How Good Is Your Food Memory?
             </h2>
@@ -104,7 +104,7 @@ export function FoodMemoryChallenge() {
             </p>
           </div>
 
-          <div className="flex items-center gap-4 text-xs font-bold text-[#641B2B]">
+          <div className="flex items-center gap-4 text-xs font-bold text-[#F30805]">
             <span>Found: {foundIds.length} / 3</span>
             <span>Moves: {moves}</span>
             <span>Time: {elapsed}s</span>
@@ -112,14 +112,14 @@ export function FoodMemoryChallenge() {
         </div>
 
         {phase === "idle" && (
-          <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#DCC9B8] bg-[#F2E7D5]/50 py-14 text-center">
-            <p className="text-sm font-medium text-[#32151D]">
+          <div className="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D4AF37] bg-[#EDE0CB]/50 py-14 text-center">
+            <p className="text-sm font-medium text-[#000000]">
               9 cards total · 3 target dishes · 5-second preview
             </p>
             <button
               type="button"
               onClick={startGame}
-              className="mt-4 rounded-full bg-[#641B2B] px-7 py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+              className="mt-4 rounded-full bg-[#F30805] px-7 py-3 font-display text-xs font-extrabold tracking-wider text-[#F6EFE3] uppercase transition hover:bg-[#C90603]"
             >
               Start Game
             </button>
@@ -129,7 +129,7 @@ export function FoodMemoryChallenge() {
         {phase !== "idle" && (
           <>
             {phase === "preview" && (
-              <div className="mt-5 rounded-xl bg-[#641B2B] px-4 py-2.5 text-center font-display text-xs font-bold tracking-wider text-[#FFF9F0] uppercase">
+              <div className="mt-5 rounded-xl bg-[#F30805] px-4 py-2.5 text-center font-display text-xs font-bold tracking-wider text-[#F6EFE3] uppercase">
                 Memorize these 3 dishes — flipping &amp; shuffling in {previewSeconds}s
               </div>
             )}
@@ -142,7 +142,7 @@ export function FoodMemoryChallenge() {
                 <button
                   type="button"
                   onClick={startGame}
-                  className="rounded-full bg-[#641B2B] px-4 py-1.5 text-[#FFF9F0]"
+                  className="rounded-full bg-[#F30805] px-4 py-1.5 text-[#F6EFE3]"
                 >
                   Play Again
                 </button>
@@ -170,25 +170,25 @@ export function FoodMemoryChallenge() {
                         ? "border-[#346538] ring-2 ring-[#346538]/30"
                         : wrongCardId === card.id
                         ? "border-[#E52B38]"
-                        : "border-[#DCC9B8] hover:border-[#641B2B]"
+                        : "border-[#D4AF37] hover:border-[#F30805]"
                     }`}
                   >
                     {isRevealed ? (
-                      <div className="relative h-full w-full bg-[#FFF9F0]">
+                      <div className="relative h-full w-full bg-[#F6EFE3]">
                         <img
                           src={card.image}
                           alt={card.name}
                           className="h-full w-full object-cover"
                         />
-                        <div className="absolute inset-x-0 bottom-0 bg-[#32151D]/80 px-1.5 py-1 text-[10px] font-bold text-[#FFF9F0] truncate">
+                        <div className="absolute inset-x-0 bottom-0 bg-[#000000]/80 px-1.5 py-1 text-[10px] font-bold text-[#F6EFE3] truncate">
                           {card.name}
                         </div>
                       </div>
                     ) : (
                       /* Custom Mughal Xpress Card Back */
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#641B2B] p-2 text-[#F2E7D5]">
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-[#F30805] p-2 text-[#EDE0CB]">
                         <div className="flex h-full w-full items-center justify-center rounded-xl border border-[#C59B57]/50">
-                          <span className="font-display text-sm font-extrabold tracking-widest text-[#F2E7D5]">
+                          <span className="font-display text-sm font-extrabold tracking-widest text-[#EDE0CB]">
                             MX
                           </span>
                         </div>

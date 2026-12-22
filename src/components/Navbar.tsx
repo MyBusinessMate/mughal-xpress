@@ -15,7 +15,7 @@ const LEFT_LINKS = [
 ];
 
 const RIGHT_LINKS = [
-  { label: "Devil's Den", href: "/devils-den", isDen: true },
+  { label: "WOLFI'S Den", href: "/", isDen: true },
   { label: "Our Story", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -81,7 +81,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
   return (
     <>
       {/* SECTION 01 — ANNOUNCEMENT STRIP (Délice-inspired) */}
-      <div className="border-b border-[#8E3347]/40 bg-[#641B2B] px-4 py-2 text-[#FFF9F0]">
+      <div className="border-b border-[#C90603]/40 bg-[#F30805] px-4 py-2 text-[#F6EFE3]">
         <div className="mx-auto flex h-5 max-w-[1360px] items-center justify-center overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.p
@@ -100,8 +100,8 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
 
       {/* SECTION 02 — CENTERED-LOGO EDITORIAL NAVIGATION (Blanchette / Casa Tori inspired) */}
       <header
-        className={`sticky top-0 z-40 border-b border-[#DCC9B8] transition-all duration-200 ${
-          scrolled ? "bg-[#FFF9F0]/95 shadow-sm backdrop-blur-md" : "bg-[#FFF9F0]"
+        className={`sticky top-0 z-40 border-b border-[#D4AF37] transition-all duration-200 ${
+          scrolled ? "bg-[#F6EFE3]/95 shadow-sm backdrop-blur-md" : "bg-[#F6EFE3]"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:h-20 lg:px-8">
@@ -111,7 +111,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-xs font-bold tracking-[0.14em] text-[#32151D] uppercase transition hover:text-[#641B2B]"
+                className="text-xs font-bold tracking-[0.14em] text-[#000000] uppercase transition hover:text-[#F30805]"
               >
                 {link.label}
               </Link>
@@ -121,7 +121,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
           {/* Mobile Left Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-[#641B2B] lg:hidden"
+            className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-[#F30805] lg:hidden"
           >
             <span>Mughal Xpress</span>
           </Link>
@@ -131,7 +131,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
             href="/"
             className="hidden flex-col items-center text-center lg:flex"
           >
-            <span className="font-display text-2xl font-extrabold tracking-tight text-[#641B2B]">
+            <span className="font-display text-2xl font-extrabold tracking-tight text-[#F30805]">
               Mughal Xpress
             </span>
             <span className="text-[9px] font-bold tracking-[0.28em] text-[#765D5D] uppercase">
@@ -142,12 +142,12 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
           {/* Right: Desktop Links + Actions */}
           <div className="flex items-center gap-2 sm:gap-4">
             <Link
-              href="/devils-den"
-              aria-label="Enter Devil's Den"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#641B2B] px-3 py-1.5 font-display text-[11px] font-bold tracking-wide text-[#FFF9F0] transition hover:bg-[#8E3347] lg:hidden"
+              href="/"
+              aria-label="Enter WOLFI'S Den"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#F30805] px-3 py-1.5 font-display text-[11px] font-bold tracking-wide text-[#F6EFE3] transition hover:bg-[#C90603] lg:hidden"
             >
               <Flame className="h-3.5 w-3.5 text-[#FF4545]" />
-              <span>Devil&apos;s Den</span>
+              <span>Wolfi&apos;s Den</span>
             </Link>
             <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary right">
               {RIGHT_LINKS.map((link) => (
@@ -157,7 +157,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                   className={`text-xs font-bold tracking-[0.14em] uppercase transition ${
                     link.isDen
                       ? "inline-flex items-center gap-1 rounded-full bg-[#0D0B0D] px-3 py-1.5 text-[#FF4545] hover:bg-[#300B15]"
-                      : "text-[#32151D] hover:text-[#641B2B]"
+                      : "text-[#000000] hover:text-[#F30805]"
                   }`}
                 >
                   {link.isDen && <Flame className="h-3 w-3" />}
@@ -171,7 +171,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                 type="button"
                 onClick={onSearchClick}
                 aria-label="Search dishes"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#F2E7D5]/60 text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37] bg-[#EDE0CB]/60 text-[#000000] transition hover:border-[#F30805] hover:text-[#F30805]"
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -179,7 +179,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
               <Link
                 href="/menu"
                 aria-label="Search menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#F2E7D5]/60 text-[#32151D] transition hover:border-[#641B2B] hover:text-[#641B2B]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37] bg-[#EDE0CB]/60 text-[#000000] transition hover:border-[#F30805] hover:text-[#F30805]"
               >
                 <Search className="h-4 w-4" />
               </Link>
@@ -187,7 +187,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
 
             <Link
               href="/menu"
-              className="hidden rounded-full bg-[#641B2B] px-5 py-2.5 font-display text-[11px] font-bold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347] sm:inline-flex"
+              className="hidden rounded-full bg-[#F30805] px-5 py-2.5 font-display text-[11px] font-bold tracking-wider text-[#F6EFE3] uppercase transition hover:bg-[#C90603] sm:inline-flex"
             >
               Order Now
             </Link>
@@ -196,7 +196,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#641B2B] text-[#FFF9F0] lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F30805] text-[#F6EFE3] lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
@@ -213,9 +213,9 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 overflow-y-auto bg-[#3D101C] text-[#FFF9F0] lg:hidden"
+            className="fixed inset-0 z-50 overflow-y-auto bg-[#000000] text-[#F6EFE3] lg:hidden"
           >
-            <div className="mx-menu-revealer flex min-h-full flex-col justify-between bg-[#3D101C] p-6">
+            <div className="mx-menu-revealer flex min-h-full flex-col justify-between bg-[#000000] p-6">
               <div className="flex items-center justify-between">
                 <span className="font-display text-xl font-extrabold tracking-tight">
                   MUGHAL XPRESS
@@ -224,7 +224,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#641B2B] text-[#FFF9F0]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F30805] text-[#F6EFE3]"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -235,7 +235,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                   { label: "Home", href: "/", img: DISH_IMAGES.chicken65Biryani },
                   { label: "Menu", href: "/menu", img: DISH_IMAGES.chickenDumBiryani },
                   { label: "Combos", href: "/menu/combos", img: DISH_IMAGES.chickenManchurian },
-                  { label: "Devil's Den", href: "/devils-den", img: DISH_IMAGES.chickenTikka, isDen: true },
+                  { label: "WOLFI'S Den", href: "/wolfies-den", img: DISH_IMAGES.chickenTikka, isDen: true },
                   { label: "Our Story", href: "/about", img: DISH_IMAGES.muttonGheeRoastBiryani },
                   { label: "Offers", href: "/offers", img: DISH_IMAGES.apolloFish },
                   { label: "Contact", href: "/contact", img: DISH_IMAGES.butterGarlicNaan },
@@ -244,9 +244,9 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="group flex items-center gap-4 border-b border-[#641B2B]/60 pb-3"
+                    className="group flex items-center gap-4 border-b border-[#F30805]/60 pb-3"
                   >
-                    <span className="font-mono text-xs font-bold text-[#DCC9B8]">
+                    <span className="font-mono text-xs font-bold text-[#EDE0CB]">
                       0{idx + 1}
                     </span>
                     <img
@@ -259,7 +259,7 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                       className={`mx-menu-item-copy font-display text-2xl font-extrabold tracking-tight transition ${
                         link.isDen
                           ? "text-[#FF4545]"
-                          : "text-[#FFF9F0] group-hover:text-[#F2E7D5]"
+                          : "text-[#F6EFE3] group-hover:text-[#EDE0CB]"
                       }`}
                     >
                       {link.label}
@@ -268,8 +268,8 @@ export function Navbar({ onSearchClick }: { onSearchClick?: () => void }) {
                 ))}
               </nav>
 
-              <div className="border-t border-[#8E3347]/40 pt-4">
-                <p className="text-xs tracking-[0.2em] text-[#DCC9B8] uppercase">
+              <div className="border-t border-[#C90603]/40 pt-4">
+                <p className="text-xs tracking-[0.2em] text-[#EDE0CB]/80 uppercase">
                   GOOD FOOD. GREAT MOOD.
                 </p>
               </div>

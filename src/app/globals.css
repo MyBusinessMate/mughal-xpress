@@ -2,14 +2,15 @@
 
 :root {
   /* Mughal Xpress Palette */
-  --mx-burgundy: #641B2B;
-  --mx-burgundy-dark: #3D101C;
-  --mx-burgundy-light: #8E3347;
-  --mx-beige: #F2E7D5;
-  --mx-cream: #FFF9F0;
-  --mx-text: #32151D;
-  --mx-text-muted: #765D5D;
-  --mx-border: #DCC9B8;
+  --mx-burgundy: #F30805;
+  --mx-burgundy-dark: #000000;
+  --mx-burgundy-light: #C90603;
+  --mx-gold: #D4AF37;
+  --mx-beige: #EDE0CB;
+  --mx-cream: #F6EFE3;
+  --mx-text: #000000;
+  --mx-text-muted: #6E584B;
+  --mx-border: #D4AF37;
 
   /* Devil's Den Palette */
   --dd-black: #0D0B0D;
@@ -31,17 +32,18 @@
 }
 
 @theme inline {
-  --font-display: var(--font-autour-one), system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-mx-display), serif;
+  --font-sans: var(--font-wolf-body), system-ui, sans-serif;
 
-  --color-mx-burgundy: #641B2B;
-  --color-mx-burgundy-dark: #3D101C;
-  --color-mx-burgundy-light: #8E3347;
-  --color-mx-beige: #F2E7D5;
-  --color-mx-cream: #FFF9F0;
-  --color-mx-text: #32151D;
-  --color-mx-muted: #765D5D;
-  --color-mx-border: #DCC9B8;
+  --color-mx-burgundy: #F30805;
+  --color-mx-burgundy-dark: #000000;
+  --color-mx-burgundy-light: #C90603;
+  --color-mx-gold: #D4AF37;
+  --color-mx-beige: #EDE0CB;
+  --color-mx-cream: #F6EFE3;
+  --color-mx-text: #000000;
+  --color-mx-muted: #6E584B;
+  --color-mx-border: #D4AF37;
 
   --color-dd-black: #0D0B0D;
   --color-dd-secondary: #191316;
@@ -60,32 +62,68 @@ html {
 }
 
 body {
-  background-color: var(--mx-beige);
-  color: var(--mx-text);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  background-color: #000000;
+  color: #EDE0CB;
+  font-family: var(--font-wolf-body), system-ui, sans-serif;
   overflow-x: clip;
   overscroll-behavior-y: contain;
   touch-action: manipulation;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Mughal Xpress Dark Mode (default) */
+html:not([data-mx-theme="light"]) body {
+  background-color: #000000;
+  color: #EDE0CB;
+}
+html:not([data-mx-theme="light"]) :not(.wolf-theme):not(.wolf-theme *).bg-\[\#EDE0CB\],
+html:not([data-mx-theme="light"]) :not(.wolf-theme):not(.wolf-theme *).bg-\[\#F6EFE3\],
+html:not([data-mx-theme="light"]) :not(.wolf-theme):not(.wolf-theme *).bg-\[\#EDE0CB\]\/95,
+html:not([data-mx-theme="light"]) :not(.wolf-theme):not(.wolf-theme *).bg-\[\#F6EFE3\]\/95 {
+  background-color: rgba(10, 10, 10, 0.96);
+  color: #EDE0CB;
+}
+html:not([data-mx-theme="light"]) :not(.wolf-theme):not(.wolf-theme *) header {
+  background-color: rgba(10, 10, 10, 0.96);
+  border-color: rgba(212, 175, 55, 0.35);
+}
+html:not([data-mx-theme="light"]) :not(.wolf-theme):not(.wolf-theme *).text-\[\#000000\] {
+  color: #EDE0CB;
+}
+html:not([data-mx-theme="light"]) :not(.wolf-theme):not(.wolf-theme *).text-\[\#765D5D\] {
+  color: #C4B4A2;
+}
+
+/* Mughal Xpress Light Mode (Beige) */
+html[data-mx-theme="light"] body {
+  background-color: #EDE0CB;
+  color: #000000;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: var(--font-autour-one), system-ui, sans-serif;
+  font-family: var(--font-mx-display), serif;
+}
+
+.font-mx-accent {
+  font-family: var(--font-mx-accent), serif;
+  font-style: italic;
 }
 
 .font-hand {
-  font-family: var(--font-caveat), cursive;
+  font-family: var(--font-mx-accent), serif;
+  font-style: italic;
 }
 
 .text-extruded {
-  color: #FFF9F0;
-  -webkit-text-stroke: 2px #641B2B;
-  text-shadow: 3px 3px 0px #641B2B;
+  color: #F6EFE3;
+  -webkit-text-stroke: 2px #F30805;
+  text-shadow: 3px 3px 0px #F30805;
 }
 
 .text-extruded-dark {
-  color: #641B2B;
-  text-shadow: 3px 3px 0px #DCC9B8;
+  color: #F30805;
+  text-shadow: 3px 3px 0px #D4AF37;
 }
 
 /* Creative Organic & Broken Shapes */
@@ -150,22 +188,76 @@ html[data-temp-theme="true"] body {
   color: var(--theme-text) !important;
 }
 
-html[data-temp-theme="true"] .bg-\[\#F2E7D5\] {
+html[data-temp-theme="true"] .bg-\[\#EDE0CB\] {
   background-color: var(--theme-background) !important;
 }
 
-html[data-temp-theme="true"] .text-\[\#32151D\] {
+html[data-temp-theme="true"] .text-\[\#000000\] {
   color: var(--theme-text) !important;
 }
 
-html[data-temp-theme="true"] .bg-\[\#641B2B\] {
+html[data-temp-theme="true"] .bg-\[\#F30805\] {
   background-color: var(--theme-accent) !important;
 }
 
-html[data-temp-theme="true"] .text-\[\#641B2B\] {
+html[data-temp-theme="true"] .text-\[\#F30805\] {
   color: var(--theme-accent) !important;
 }
 
-html[data-temp-theme="true"] .border-\[\#641B2B\] {
+html[data-temp-theme="true"] .border-\[\#F30805\] {
   border-color: var(--theme-accent) !important;
+}
+
+/* Scoped Wolfie's Den Brand Tokens */
+.wolf-theme {
+  --wolf-bg: #000000;
+  --wolf-surface: #0D0B0D;
+  --wolf-accent: #8B0000;
+  --wolf-accent-bright: #B81414;
+  --wolf-muted: #808080;
+  --wolf-text: #FFFFFF;
+  --wolf-border: #262626;
+  background-color: var(--wolf-bg);
+  color: var(--wolf-text);
+  font-family: var(--font-wolf-body), "Montserrat", sans-serif;
+}
+
+.font-wolf-display {
+  font-family: var(--font-wolf-display), "UnifrakturMaguntia", serif;
+}
+
+.font-wolf-accent {
+  font-family: var(--font-wolf-accent), "Pirata One", serif;
+}
+
+.font-wolf-body {
+  font-family: var(--font-wolf-body), "Montserrat", sans-serif;
+}
+
+/* Wolfie's Den brand textures, patterns & atmospheric overlays */
+.wolf-bg-diamond {
+  background-color: #000000;
+  background-image:
+    radial-gradient(circle at center, rgba(139, 0, 0, 0.35) 1.5px, transparent 1.5px),
+    linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.06) 50%, transparent 51%),
+    linear-gradient(-45deg, transparent 49%, rgba(255, 255, 255, 0.06) 50%, transparent 51%);
+  background-size: 28px 28px;
+}
+
+.wolf-glow-crimson {
+  background-image: radial-gradient(
+    ellipse 60% 50% at 50% 0%,
+    rgba(139, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
+}
+
+.wolf-bg-slash {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(139, 0, 0, 0.14) 0px,
+    rgba(139, 0, 0, 0.14) 2px,
+    transparent 2px,
+    transparent 10px
+  );
 }

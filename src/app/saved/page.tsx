@@ -14,7 +14,7 @@ export default function SavedPage() {
   const savedDishes = MENU_ITEMS.filter((d) => savedIds.includes(d.id));
 
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <Navbar />
 
       <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
@@ -32,15 +32,15 @@ export default function SavedPage() {
             ))}
           </div>
         ) : (
-          <div className="mt-10 rounded-[22px] border border-dashed border-[#DCC9B8] bg-[#FFF9F0] p-10 text-center">
-            <Heart className="mx-auto h-8 w-8 text-[#641B2B]" />
+          <div className="mt-10 rounded-[22px] border border-dashed border-[#D4AF37] bg-[#F6EFE3] p-10 text-center">
+            <Heart className="mx-auto h-8 w-8 text-[#F30805]" />
             <p className="mt-3 font-display text-lg font-bold">No saved dishes yet.</p>
             <p className="mt-1 text-sm text-[#765D5D]">
               Tap the heart icon on any dish to save it here.
             </p>
             <Link
               href="/menu"
-              className="mt-5 inline-flex rounded-full bg-[#641B2B] px-6 py-2.5 font-display text-xs font-bold text-[#FFF9F0] uppercase"
+              className="mt-5 inline-flex rounded-full bg-[#F30805] px-6 py-2.5 font-display text-xs font-bold text-[#F6EFE3] uppercase"
             >
               Explore The Menu
             </Link>

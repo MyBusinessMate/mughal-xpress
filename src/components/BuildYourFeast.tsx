@@ -50,10 +50,10 @@ export function BuildYourFeast() {
   return (
     <section className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mb-10 max-w-2xl">
-        <span className="font-hand text-2xl font-bold text-[#641B2B]">
+        <span className="font-hand text-2xl font-bold text-[#F30805]">
           build your own feast
         </span>
-        <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#32151D] sm:text-4xl">
+        <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#000000] sm:text-4xl">
           One Dish? That&apos;s Not How We Roll.
         </h2>
         <p className="mt-2 text-base text-[#765D5D]">
@@ -65,16 +65,16 @@ export function BuildYourFeast() {
         {/* LEFT: Interactive Dish Picker + Live Table */}
         <div className="space-y-6 lg:col-span-7">
           {/* Live Table Preview */}
-          <div className="rounded-[24px] border-2 border-[#DCC9B8] bg-[#3D101C] p-5 text-[#FFF9F0] shadow-inner">
+          <div className="rounded-[24px] border-2 border-[#D4AF37] bg-[#000000] p-5 text-[#F6EFE3] shadow-inner">
             <div className="flex items-center justify-between">
-              <span className="font-display text-xs font-extrabold tracking-widest text-[#F2E7D5] uppercase">
+              <span className="font-display text-xs font-extrabold tracking-widest text-[#EDE0CB] uppercase">
                 Your Table ({selectedItems.reduce((s, i) => s + i.qty, 0)} items)
               </span>
               {selectedItems.length > 0 && (
                 <button
                   type="button"
                   onClick={clearFeast}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#DCC9B8] hover:text-white"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#D4AF37] hover:text-white"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Clear Table
                 </button>
@@ -86,7 +86,7 @@ export function BuildYourFeast() {
                 {selectedItems.map(({ dish, qty }) => (
                   <div
                     key={dish.id}
-                    className="flex items-center gap-2 rounded-full border border-[#8E3347] bg-[#641B2B] py-1 pr-3 pl-1"
+                    className="flex items-center gap-2 rounded-full border border-[#C90603] bg-[#F30805] py-1 pr-3 pl-1"
                   >
                     <img
                       src={dish.image}
@@ -100,7 +100,7 @@ export function BuildYourFeast() {
                 ))}
               </div>
             ) : (
-              <p className="mt-4 text-xs text-[#DCC9B8]">
+              <p className="mt-4 text-xs text-[#D4AF37]">
                 Your table is empty. Tap + on any dish below to add it.
               </p>
             )}
@@ -115,8 +115,8 @@ export function BuildYourFeast() {
                   key={dish.id}
                   className={`flex flex-col justify-between rounded-[16px] border p-3 transition ${
                     qty > 0
-                      ? "border-[#641B2B] bg-[#FFF9F0] shadow-sm"
-                      : "border-[#DCC9B8] bg-[#FFF9F0]/80"
+                      ? "border-[#F30805] bg-[#F6EFE3] shadow-sm"
+                      : "border-[#D4AF37] bg-[#F6EFE3]/80"
                   }`}
                 >
                   <div>
@@ -126,20 +126,20 @@ export function BuildYourFeast() {
                       loading="lazy"
                       className="aspect-[4/3] w-full rounded-[10px] object-cover"
                     />
-                    <h3 className="mt-2 line-clamp-1 font-display text-xs font-extrabold text-[#32151D]">
+                    <h3 className="mt-2 line-clamp-1 font-display text-xs font-extrabold text-[#000000]">
                       {dish.name}
                     </h3>
-                    <p className="text-xs font-bold text-[#641B2B]">₹{dish.price}</p>
+                    <p className="text-xs font-bold text-[#F30805]">₹{dish.price}</p>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between">
                     {qty > 0 ? (
-                      <div className="flex w-full items-center justify-between rounded-full bg-[#641B2B] px-2 py-1 text-[#FFF9F0]">
+                      <div className="flex w-full items-center justify-between rounded-full bg-[#F30805] px-2 py-1 text-[#F6EFE3]">
                         <button
                           type="button"
                           onClick={() => removeDish(dish.id)}
                           aria-label={`Remove ${dish.name}`}
-                          className="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-[#8E3347]"
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-[#C90603]"
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
@@ -148,7 +148,7 @@ export function BuildYourFeast() {
                           type="button"
                           onClick={() => addDish(dish.id)}
                           aria-label={`Add another ${dish.name}`}
-                          className="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-[#8E3347]"
+                          className="inline-flex h-6 w-6 items-center justify-center rounded-full hover:bg-[#C90603]"
                         >
                           <Plus className="h-3.5 w-3.5" />
                         </button>
@@ -157,7 +157,7 @@ export function BuildYourFeast() {
                       <button
                         type="button"
                         onClick={() => addDish(dish.id)}
-                        className="inline-flex w-full items-center justify-center gap-1 rounded-full border border-[#641B2B] py-1.5 font-display text-[11px] font-extrabold text-[#641B2B] uppercase transition hover:bg-[#641B2B] hover:text-[#FFF9F0]"
+                        className="inline-flex w-full items-center justify-center gap-1 rounded-full border border-[#F30805] py-1.5 font-display text-[11px] font-extrabold text-[#F30805] uppercase transition hover:bg-[#F30805] hover:text-[#F6EFE3]"
                       >
                         <Plus className="h-3.5 w-3.5" /> Add
                       </button>

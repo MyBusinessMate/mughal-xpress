@@ -51,7 +51,7 @@ export function RecentlyExplored({ excludeId }: { excludeId?: string }) {
     <section className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#32151D] sm:text-3xl">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#000000] sm:text-3xl">
             STILL THINKING ABOUT THESE?
           </h2>
           <p className="mt-1 text-xs text-[#765D5D] sm:text-sm">Your recent cravings.</p>
@@ -59,7 +59,7 @@ export function RecentlyExplored({ excludeId }: { excludeId?: string }) {
         <button
           type="button"
           onClick={clearHistory}
-          className="inline-flex items-center gap-1 text-xs font-bold text-[#765D5D] hover:text-[#641B2B]"
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#765D5D] hover:text-[#F30805]"
         >
           <Trash2 className="h-3.5 w-3.5" /> Clear
         </button>
@@ -70,7 +70,7 @@ export function RecentlyExplored({ excludeId }: { excludeId?: string }) {
           <Link
             key={dish.id}
             href={`/menu/${dish.category}/${dish.slug}`}
-            className="w-44 shrink-0 snap-start rounded-[16px] border border-[#DCC9B8] bg-[#FFF9F0] p-3 transition hover:border-[#641B2B] sm:w-52"
+            className="w-44 shrink-0 snap-start rounded-[16px] border border-[#D4AF37] bg-[#F6EFE3] p-3 transition hover:border-[#F30805] sm:w-52"
           >
             <img
               src={dish.image}
@@ -78,10 +78,10 @@ export function RecentlyExplored({ excludeId }: { excludeId?: string }) {
               loading="lazy"
               className="aspect-[4/3] w-full rounded-[10px] object-contain"
             />
-            <span className="mt-2 block text-[10px] font-bold tracking-wider text-[#641B2B] uppercase">
+            <span className="mt-2 block text-[10px] font-bold tracking-wider text-[#F30805] uppercase">
               {dish.categoryLabel}
             </span>
-            <h3 className="mt-0.5 line-clamp-1 font-display text-sm font-extrabold text-[#32151D]">
+            <h3 className="mt-0.5 line-clamp-1 font-display text-sm font-extrabold text-[#000000]">
               {dish.name}
             </h3>
           </Link>

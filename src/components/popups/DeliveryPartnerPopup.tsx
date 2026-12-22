@@ -24,7 +24,7 @@ export function DeliveryPartnerPopup() {
 
   return (
     <div
-      className="fixed inset-0 z-[9995] flex items-center justify-center bg-[#32151D]/55 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[9995] flex items-center justify-center bg-[#000000]/55 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="delivery-popup-title"
@@ -32,14 +32,14 @@ export function DeliveryPartnerPopup() {
         if (e.target === e.currentTarget) closePopup();
       }}
     >
-      <div className="relative w-full max-w-2xl overflow-hidden rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] shadow-[0_28px_70px_rgba(50,21,29,0.28)]">
+      <div className="relative w-full max-w-2xl overflow-hidden rounded-[28px] border border-[#D4AF37] bg-[#F6EFE3] text-[#000000] shadow-[0_28px_70px_rgba(50,21,29,0.28)]">
         {/* Close Button */}
         <button
           ref={closeBtnRef}
           type="button"
           onClick={closePopup}
           aria-label="Close delivery partner selection"
-          className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0]/90 text-[#641B2B] transition hover:bg-[#F2E7D5]"
+          className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37] bg-[#F6EFE3]/90 text-[#F30805] transition hover:bg-[#EDE0CB]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -49,7 +49,7 @@ export function DeliveryPartnerPopup() {
           aria-hidden="true"
           viewBox="0 0 600 70"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute right-0 bottom-0 left-0 h-12 w-full text-[#641B2B]"
+          className="pointer-events-none absolute right-0 bottom-0 left-0 h-12 w-full text-[#F30805]"
           fill="currentColor"
         >
           <path d="M0,20 C160,65 360,0 600,25 L600,70 L0,70 Z" />
@@ -67,8 +67,8 @@ export function DeliveryPartnerPopup() {
 
           {/* Right: Title & Partner Buttons */}
           <div className="text-center sm:col-span-7">
-            <div className="flex items-center justify-center gap-3 text-[#641B2B]">
-              <span className="h-[1px] w-10 bg-[#641B2B]/35" />
+            <div className="flex items-center justify-center gap-3 text-[#F30805]">
+              <span className="h-[1px] w-10 bg-[#F30805]/35" />
               <svg
                 className="h-6 w-6"
                 viewBox="0 0 24 24"
@@ -78,12 +78,12 @@ export function DeliveryPartnerPopup() {
               >
                 <path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 7v2M9 4v2M15 4v2" />
               </svg>
-              <span className="h-[1px] w-10 bg-[#641B2B]/35" />
+              <span className="h-[1px] w-10 bg-[#F30805]/35" />
             </div>
 
             <h2
               id="delivery-popup-title"
-              className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-[#641B2B] sm:text-3xl"
+              className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-[#F30805] sm:text-3xl"
             >
               How Would You Like to Order?
             </h2>
@@ -120,7 +120,7 @@ export function DeliveryPartnerPopup() {
                 )}
               </div>
             ) : (
-              <p className="mt-5 rounded-xl border border-[#DCC9B8] bg-[#F2E7D5]/60 px-4 py-3 text-xs text-[#765D5D]">
+              <p className="mt-5 rounded-xl border border-[#D4AF37] bg-[#EDE0CB]/60 px-4 py-3 text-xs text-[#765D5D]">
                 Delivery partner links are not configured yet in site settings.
               </p>
             )}

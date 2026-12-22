@@ -23,7 +23,7 @@ export function MenuBookSection({
   const prevPage = () => setPageIdx((p) => (p - 1 + totalPages) % totalPages);
 
   return (
-    <section className="bg-[#0D0B0D] py-16 text-[#FFF9F0] sm:py-24">
+    <section className="bg-[#0D0B0D] py-16 text-[#F6EFE3] sm:py-24">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         <AnimatePresence mode="wait">
           {!isOpen ? (
@@ -55,7 +55,7 @@ export function MenuBookSection({
               transition={{ duration: 0.3 }}
               className="mx-auto max-w-5xl rounded-[18px] bg-[#2e1307] p-3 shadow-[0_30px_70px_rgba(0,0,0,0.9)] sm:p-5"
             >
-              <div className="overflow-hidden rounded-[12px] border border-[#c59b57]/50 bg-[#FBF7EF] text-[#32151D]">
+              <div className="overflow-hidden rounded-[12px] border border-[#c59b57]/50 bg-[#FBF7EF] text-[#000000]">
                 {/* Book Top Bar */}
                 <div className="flex items-center justify-between border-b border-[#c59b57]/40 bg-[#2e1307] px-5 py-3 text-[#f5efe6]">
                   <span className="font-display text-xs font-extrabold tracking-widest text-[#d4a85d] uppercase">
@@ -65,7 +65,7 @@ export function MenuBookSection({
                     type="button"
                     onClick={() => setIsOpen(false)}
                     aria-label="Close Menu Book"
-                    className="inline-flex items-center gap-1 rounded-full border border-[#c59b57]/50 bg-[#3D101C] px-3 py-1 text-xs font-bold text-[#f5efe6] hover:bg-[#641B2B]"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#c59b57]/50 bg-[#000000] px-3 py-1 text-xs font-bold text-[#f5efe6] hover:bg-[#F30805]"
                   >
                     <X className="h-3.5 w-3.5" /> Close Book
                   </button>
@@ -80,19 +80,19 @@ export function MenuBookSection({
                   />
 
                   {/* Left Page: Category Showcase */}
-                  <div className="flex flex-col justify-between border-b border-[#DCC9B8] bg-[#F6EFE2] p-6 md:col-span-5 md:border-r md:border-b-0 sm:p-8">
+                  <div className="flex flex-col justify-between border-b border-[#D4AF37] bg-[#F6EFE2] p-6 md:col-span-5 md:border-r md:border-b-0 sm:p-8">
                     <div>
-                      <span className="font-display text-[11px] font-extrabold tracking-[0.2em] text-[#8E3347] uppercase">
+                      <span className="font-display text-[11px] font-extrabold tracking-[0.2em] text-[#C90603] uppercase">
                         Chapter 0{pageIdx + 1}
                       </span>
-                      <h3 className="mt-2 font-display text-3xl font-black text-[#32151D]">
+                      <h3 className="mt-2 font-display text-3xl font-black text-[#000000]">
                         {currentCat.name}
                       </h3>
                       <div className="my-3 h-px w-12 bg-[#c59b57]" />
                       <p className="text-sm text-[#765D5D]">{currentCat.description}</p>
                     </div>
 
-                    <div className="mt-6 aspect-[4/3] overflow-hidden rounded-[12px] border border-[#c59b57]/40 bg-[#FFF9F0] p-1.5 shadow-sm">
+                    <div className="mt-6 aspect-[4/3] overflow-hidden rounded-[12px] border border-[#c59b57]/40 bg-[#F6EFE3] p-1.5 shadow-sm">
                       <img
                         src={currentCat.image}
                         alt={currentCat.name}
@@ -103,21 +103,21 @@ export function MenuBookSection({
 
                   {/* Right Page: Dish Listings */}
                   <div className="flex flex-col justify-between bg-[#FBF7EF] p-6 md:col-span-7 sm:p-8">
-                    <ul className="divide-y divide-[#DCC9B8]/70">
+                    <ul className="divide-y divide-[#D4AF37]/70">
                       {currentDishes.map((dish) => (
                         <li key={dish.id} className="py-3">
                           <button
                             type="button"
                             onClick={() => onSelectDish?.(dish)}
-                            className="flex w-full items-center justify-between gap-3 text-left transition hover:text-[#641B2B]"
+                            className="flex w-full items-center justify-between gap-3 text-left transition hover:text-[#F30805]"
                           >
                             <div className="flex items-center gap-2.5">
                               <VegIndicator isVeg={dish.isVeg} />
-                              <span className="font-display text-sm font-bold text-[#32151D]">
+                              <span className="font-display text-sm font-bold text-[#000000]">
                                 {dish.name}
                               </span>
                             </div>
-                            <span className="shrink-0 font-display text-sm font-extrabold text-[#641B2B]">
+                            <span className="shrink-0 font-display text-sm font-extrabold text-[#F30805]">
                               {dish.portions
                                 ? `₹${dish.portions[0].price} / ₹${dish.portions[1].price}`
                                 : `₹${dish.price}`}
@@ -128,11 +128,11 @@ export function MenuBookSection({
                     </ul>
 
                     {/* Page Navigation */}
-                    <div className="mt-6 flex items-center justify-between border-t border-[#DCC9B8] pt-4">
+                    <div className="mt-6 flex items-center justify-between border-t border-[#D4AF37] pt-4">
                       <button
                         type="button"
                         onClick={prevPage}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#DCC9B8] bg-[#F2E7D5] px-4 py-2 font-display text-xs font-bold text-[#32151D] hover:border-[#641B2B]"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37] bg-[#EDE0CB] px-4 py-2 font-display text-xs font-bold text-[#000000] hover:border-[#F30805]"
                       >
                         <ChevronLeft className="h-4 w-4" /> Prev
                       </button>
@@ -142,7 +142,7 @@ export function MenuBookSection({
                       <button
                         type="button"
                         onClick={nextPage}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#641B2B] px-4 py-2 font-display text-xs font-bold text-[#FFF9F0] hover:bg-[#8E3347]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F30805] px-4 py-2 font-display text-xs font-bold text-[#F6EFE3] hover:bg-[#C90603]"
                       >
                         Next <ChevronRight className="h-4 w-4" />
                       </button>

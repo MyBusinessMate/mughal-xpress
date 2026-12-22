@@ -278,7 +278,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
           <button
             type="button"
             onClick={() => handleSubmit(true)}
-            className="rounded-md bg-[#641B2B] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
+            className="rounded-md bg-[#F30805] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
           >
             {mode === "create" ? "Publish Dish" : "Save Changes"}
           </button>
@@ -296,7 +296,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
               value={name}
               onChange={(e) => handleNameChange(e.target.value)}
               placeholder="e.g. Chicken 65 Biryani"
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             />
           </div>
           <div>
@@ -312,7 +312,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setDirty(true);
               }}
               placeholder="chicken-65-biryani"
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 font-mono text-xs focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 font-mono text-xs focus:border-[#F30805] focus:outline-none"
             />
           </div>
           <div>
@@ -323,7 +323,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setCategoryId(e.target.value as CategorySlug);
                 setDirty(true);
               }}
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             >
               {CATEGORIES.map((c) => (
                 <option key={c.slug} value={c.slug}>
@@ -341,7 +341,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                   setAvailabilityStatus(e.target.value as "Available" | "Unavailable");
                   setDirty(true);
                 }}
-                className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
               >
                 <option value="Available">Available</option>
                 <option value="Unavailable">Unavailable</option>
@@ -355,7 +355,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                   setIsVeg(e.target.value === "veg");
                   setDirty(true);
                 }}
-                className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+                className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
               >
                 <option value="nonveg">Non-Vegetarian</option>
                 <option value="veg">Vegetarian</option>
@@ -372,7 +372,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
               setShortDescription(e.target.value);
               setDirty(true);
             }}
-            className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
           />
         </div>
         <div>
@@ -384,7 +384,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
               setDescription(e.target.value);
               setDirty(true);
             }}
-            className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
           />
         </div>
       </section>
@@ -404,7 +404,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setOriginalPrice(Math.max(0, Number(e.target.value) || 0));
                 setDirty(true);
               }}
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             />
           </div>
           <div>
@@ -418,7 +418,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setSellingPrice(Math.max(0, Number(e.target.value) || 0));
                 setDirty(true);
               }}
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             />
           </div>
           <div className="rounded-md border border-[#EAEAEA] bg-[#F7F6F3] p-3">
@@ -448,7 +448,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setSpiceLevel(e.target.value as SpiceLevel);
                 setDirty(true);
               }}
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             >
               <option value="Mild">Mild</option>
               <option value="Medium">Medium</option>
@@ -466,7 +466,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setDirty(true);
               }}
               placeholder="e.g. Spicy, Aromatic, Smoky"
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             />
           </div>
           <div>
@@ -478,7 +478,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setIngredients(e.target.value);
                 setDirty(true);
               }}
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             />
           </div>
           <div>
@@ -491,7 +491,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                 setDirty(true);
               }}
               placeholder="e.g. Slow-cooked in sealed handi"
-              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#641B2B] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm focus:border-[#F30805] focus:outline-none"
             />
           </div>
         </div>
@@ -533,7 +533,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                     setDirty(true);
                   }}
                   placeholder={`https://${partner.partnerId}.com/...`}
-                  className="w-full rounded-md border border-[#EAEAEA] px-2.5 py-1.5 text-xs focus:border-[#641B2B] focus:outline-none"
+                  className="w-full rounded-md border border-[#EAEAEA] px-2.5 py-1.5 text-xs focus:border-[#F30805] focus:outline-none"
                 />
                 {partner.url && (
                   <a
@@ -579,7 +579,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                   onClick={() => setPrimaryMedia(m.id)}
                   className={`rounded px-1.5 py-0.5 ${
                     m.isPrimary
-                      ? "bg-[#641B2B] text-white"
+                      ? "bg-[#F30805] text-white"
                       : "border border-[#EAEAEA] bg-white text-[#2F3437]"
                   }`}
                 >
@@ -617,7 +617,7 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
             </div>
           ))}
           {media.length < 5 && (
-            <label className="flex aspect-square cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-[#CCCCCC] bg-[#F7F6F3] p-4 text-center text-xs text-[#787774] hover:border-[#641B2B]">
+            <label className="flex aspect-square cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-[#CCCCCC] bg-[#F7F6F3] p-4 text-center text-xs text-[#787774] hover:border-[#F30805]">
               <span>+ Upload Image / Video</span>
               <span className="mt-1 text-[10px]">Local browser preview</span>
               <input
@@ -662,11 +662,11 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
                   step={1}
                   value={ratings[star]}
                   onChange={(e) => handleRatingChange(star, e.target.value)}
-                  className="w-24 rounded-md border border-[#EAEAEA] px-2.5 py-1.5 text-xs focus:border-[#641B2B] focus:outline-none"
+                  className="w-24 rounded-md border border-[#EAEAEA] px-2.5 py-1.5 text-xs focus:border-[#F30805] focus:outline-none"
                 />
                 <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#F7F6F3]">
                   <div
-                    className="h-full bg-[#641B2B]"
+                    className="h-full bg-[#F30805]"
                     style={{
                       width: `${totalRatings > 0 ? (ratings[star] / totalRatings) * 100 : 0}%`,
                     }}

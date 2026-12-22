@@ -88,9 +88,9 @@ export function CravingDecoder() {
 
   return (
     <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-      <div className="rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 shadow-sm sm:p-10">
+      <div className="rounded-[28px] border border-[#D4AF37] bg-[#F6EFE3] p-6 shadow-sm sm:p-10">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#641B2B] sm:text-4xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#F30805] sm:text-4xl">
             WHAT&apos;S YOUR CRAVING PERSONALITY?
           </h2>
           <p className="mt-2 text-sm text-[#765D5D] sm:text-base">
@@ -107,14 +107,14 @@ export function CravingDecoder() {
               </span>
               <span>{Math.round(((step + 1) / QUESTIONS.length) * 100)}%</span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[#F2E7D5]">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#EDE0CB]">
               <div
-                className="h-full rounded-full bg-[#641B2B] transition-all duration-300"
+                className="h-full rounded-full bg-[#F30805] transition-all duration-300"
                 style={{ width: `${((step + 1) / QUESTIONS.length) * 100}%` }}
               />
             </div>
 
-            <h3 className="mt-8 text-center font-display text-2xl font-extrabold text-[#32151D]">
+            <h3 className="mt-8 text-center font-display text-2xl font-extrabold text-[#000000]">
               {currentQ.question}
             </h3>
 
@@ -128,8 +128,8 @@ export function CravingDecoder() {
                     onClick={() => selectOption(opt)}
                     className={`rounded-[16px] border px-5 py-4 text-left font-display text-sm font-bold transition ${
                       selected
-                        ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                        : "border-[#DCC9B8] bg-[#F2E7D5]/60 text-[#32151D] hover:border-[#641B2B]"
+                        ? "border-[#F30805] bg-[#F30805] text-[#F6EFE3]"
+                        : "border-[#D4AF37] bg-[#EDE0CB]/60 text-[#000000] hover:border-[#F30805]"
                     }`}
                   >
                     {opt}
@@ -142,7 +142,7 @@ export function CravingDecoder() {
               <button
                 type="button"
                 onClick={() => setStep((s) => s - 1)}
-                className="mt-5 text-xs font-bold text-[#765D5D] hover:text-[#641B2B]"
+                className="mt-5 text-xs font-bold text-[#765D5D] hover:text-[#F30805]"
               >
                 ← Back
               </button>
@@ -150,8 +150,8 @@ export function CravingDecoder() {
           </div>
         ) : (
           result && (
-            <div className="mx-auto mt-8 grid max-w-3xl items-center gap-6 rounded-[22px] bg-[#3D101C] p-6 text-[#FFF9F0] sm:p-8 md:grid-cols-12">
-              <div className="aspect-square overflow-hidden rounded-[18px] bg-[#FFF9F0] p-3 md:col-span-5">
+            <div className="mx-auto mt-8 grid max-w-3xl items-center gap-6 rounded-[22px] bg-[#000000] p-6 text-[#F6EFE3] sm:p-8 md:grid-cols-12">
+              <div className="aspect-square overflow-hidden rounded-[18px] bg-[#F6EFE3] p-3 md:col-span-5">
                 <img
                   src={result.dish.image}
                   alt={result.dish.name}
@@ -159,28 +159,28 @@ export function CravingDecoder() {
                 />
               </div>
               <div className="space-y-3 md:col-span-7">
-                <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#F2E7D5] uppercase">
+                <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#EDE0CB] uppercase">
                   Your Craving Match
                 </span>
                 <h3 className="font-display text-2xl font-black sm:text-3xl">
                   {result.title}
                 </h3>
-                <p className="text-sm text-[#F2E7D5]/90">{result.desc}</p>
-                <p className="font-display text-base font-bold text-[#FFF9F0]">
+                <p className="text-sm text-[#EDE0CB]/90">{result.desc}</p>
+                <p className="font-display text-base font-bold text-[#F6EFE3]">
                   Recommended: {result.dish.name}
                 </p>
 
                 <div className="flex flex-wrap gap-3 pt-2">
                   <Link
                     href={`/menu/${result.dish.category}/${result.dish.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#FFF9F0] px-5 py-2.5 font-display text-xs font-extrabold text-[#641B2B] uppercase"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#F6EFE3] px-5 py-2.5 font-display text-xs font-extrabold text-[#F30805] uppercase"
                   >
                     DISCOVER YOUR DISH <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <button
                     type="button"
                     onClick={shareResult}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#FFF9F0]/40 px-4 py-2.5 font-display text-xs font-bold text-[#FFF9F0] uppercase"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#F6EFE3]/40 px-4 py-2.5 font-display text-xs font-bold text-[#F6EFE3] uppercase"
                   >
                     {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
                     {copied ? "Copied" : "Share"}
@@ -188,7 +188,7 @@ export function CravingDecoder() {
                   <button
                     type="button"
                     onClick={reset}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#FFF9F0]/40 px-4 py-2.5 font-display text-xs font-bold text-[#FFF9F0] uppercase"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#F6EFE3]/40 px-4 py-2.5 font-display text-xs font-bold text-[#F6EFE3] uppercase"
                   >
                     <RotateCcw className="h-3.5 w-3.5" /> Retake
                   </button>

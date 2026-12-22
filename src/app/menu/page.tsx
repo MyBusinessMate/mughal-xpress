@@ -34,13 +34,13 @@ export default function MenuPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <Navbar />
 
       <main className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 lg:px-8">
         {/* Harvest-style Layered Menu Header Card */}
-        <div className="overflow-hidden rounded-[24px] bg-[#3D101C] p-4 sm:p-6">
-          <div className="rounded-[18px] bg-[#FFF9F0] p-5 text-[#32151D] shadow-lg sm:p-6">
+        <div className="overflow-hidden rounded-[24px] bg-[#000000] p-4 sm:p-6">
+          <div className="rounded-[18px] bg-[#F6EFE3] p-5 text-[#000000] shadow-lg sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h1 className="font-display text-2xl font-extrabold tracking-tight sm:text-4xl">
@@ -52,9 +52,9 @@ export default function MenuPage() {
               </div>
               <Link
                 href="/offers"
-                className="inline-flex items-center gap-2 rounded-[12px] border border-[#DCC9B8] bg-[#F2E7D5]/60 px-3.5 py-2 text-xs font-bold text-[#641B2B]"
+                className="inline-flex items-center gap-2 rounded-[12px] border border-[#D4AF37] bg-[#EDE0CB]/60 px-3.5 py-2 text-xs font-bold text-[#F30805]"
               >
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#641B2B] text-[10px] font-black text-[#FFF9F0]">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F30805] text-[10px] font-black text-[#F6EFE3]">
                   %
                 </span>
                 <span>Use XPRESSGRID</span>
@@ -69,30 +69,30 @@ export default function MenuPage() {
             <Link
               key={cat.slug}
               href={`/menu/${cat.slug}`}
-              className="group relative overflow-hidden rounded-[18px] border border-[#DCC9B8] bg-[#FFF9F0] p-3 transition hover:-translate-y-0.5 hover:border-[#641B2B]"
+              className="group relative overflow-hidden rounded-[18px] border border-[#D4AF37] bg-[#F6EFE3] p-3 transition hover:-translate-y-0.5 hover:border-[#F30805]"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-[12px] bg-[#F2E7D5]">
+              <div className="aspect-[4/3] overflow-hidden rounded-[12px] bg-[#EDE0CB]">
                 <img
                   src={cat.image}
                   alt={cat.name}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <p className="mt-2.5 font-display text-xs font-extrabold text-[#32151D] sm:text-sm">
+              <p className="mt-2.5 font-display text-xs font-extrabold text-[#000000] sm:text-sm">
                 {cat.name}
               </p>
-              <span className="text-[11px] font-bold text-[#641B2B]">Explore →</span>
+              <span className="text-[11px] font-bold text-[#F30805]">Explore →</span>
             </Link>
           ))}
         </div>
 
         {/* Sticky Category & Filter Bar */}
-        <div className="sticky top-16 z-30 -mx-4 mt-6 border-y border-[#DCC9B8] bg-[#F2E7D5]/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-20 lg:-mx-8 lg:px-8">
+        <div className="sticky top-16 z-30 -mx-4 mt-6 border-y border-[#D4AF37] bg-[#EDE0CB]/95 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:top-20 lg:-mx-8 lg:px-8">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
               <Link
                 href="/menu"
-                className="shrink-0 rounded-full bg-[#641B2B] px-4 py-1.5 font-display text-xs font-bold text-[#FFF9F0] uppercase"
+                className="shrink-0 rounded-full bg-[#F30805] px-4 py-1.5 font-display text-xs font-bold text-[#F6EFE3] uppercase"
               >
                 All ({MENU_ITEMS.length})
               </Link>
@@ -100,7 +100,7 @@ export default function MenuPage() {
                 <Link
                   key={cat.slug}
                   href={`/menu/${cat.slug}`}
-                  className="shrink-0 rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-4 py-1.5 font-display text-xs font-bold text-[#32151D] uppercase transition hover:border-[#641B2B]"
+                  className="shrink-0 rounded-full border border-[#D4AF37] bg-[#F6EFE3] px-4 py-1.5 font-display text-xs font-bold text-[#000000] uppercase transition hover:border-[#F30805]"
                 >
                   {cat.shortName}
                 </Link>
@@ -115,7 +115,7 @@ export default function MenuPage() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter dishes..."
-                  className="w-full rounded-full border border-[#DCC9B8] bg-[#FFF9F0] py-1.5 pr-3 pl-8 text-xs text-[#32151D] focus:border-[#641B2B] focus:outline-none"
+                  className="w-full rounded-full border border-[#D4AF37] bg-[#F6EFE3] py-1.5 pr-3 pl-8 text-xs text-[#000000] focus:border-[#F30805] focus:outline-none"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -126,8 +126,8 @@ export default function MenuPage() {
                     onClick={() => setDietFilter(mode)}
                     className={`rounded-full border px-3 py-1.5 text-xs font-bold uppercase transition ${
                       dietFilter === mode
-                        ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                        : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
+                        ? "border-[#F30805] bg-[#F30805] text-[#F6EFE3]"
+                        : "border-[#D4AF37] bg-[#F6EFE3] text-[#000000]"
                     }`}
                   >
                     {mode === "all" ? "All" : mode === "veg" ? "Veg" : "Non-Veg"}
@@ -147,8 +147,8 @@ export default function MenuPage() {
                     onClick={() => setPriceFilter(pf.id)}
                     className={`rounded-full border px-3 py-1.5 text-xs font-bold uppercase transition ${
                       priceFilter === pf.id
-                        ? "border-[#3D101C] bg-[#3D101C] text-[#FFF9F0]"
-                        : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
+                        ? "border-[#000000] bg-[#000000] text-[#F6EFE3]"
+                        : "border-[#D4AF37] bg-[#F6EFE3] text-[#000000]"
                     }`}
                   >
                     {pf.label}
@@ -167,7 +167,7 @@ export default function MenuPage() {
             ))}
           </div>
         ) : (
-          <div className="mt-12 rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] p-10 text-center">
+          <div className="mt-12 rounded-[22px] border border-[#D4AF37] bg-[#F6EFE3] p-10 text-center">
             <p className="font-display text-lg font-bold">No dishes match your current filter.</p>
             <button
               type="button"
@@ -175,7 +175,7 @@ export default function MenuPage() {
                 setQuery("");
                 setDietFilter("all");
               }}
-              className="mt-4 rounded-full bg-[#641B2B] px-5 py-2 font-display text-xs font-bold text-[#FFF9F0] uppercase"
+              className="mt-4 rounded-full bg-[#F30805] px-5 py-2 font-display text-xs font-bold text-[#F6EFE3] uppercase"
             >
               Reset Filters
             </button>

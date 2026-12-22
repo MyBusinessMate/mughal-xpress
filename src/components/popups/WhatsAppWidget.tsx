@@ -19,7 +19,7 @@ export function WhatsAppWidget() {
       onMouseLeave={() => setShowTip(false)}
     >
       {showTip && (
-        <span className="rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-3.5 py-1.5 font-display text-xs font-bold text-[#32151D] shadow-md">
+        <span className="rounded-full border border-[#D4AF37] bg-[#F6EFE3] px-3.5 py-1.5 font-display text-xs font-bold text-[#000000] shadow-md">
           Need help? Let&apos;s talk.
         </span>
       )}

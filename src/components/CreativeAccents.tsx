@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 export function AnimatedStar4({
-  color = "#641B2B",
+  color = "#F30805",
   size = 36,
   className = "",
 }: {
@@ -31,7 +31,7 @@ export function AnimatedStar4({
 }
 
 export function AnimatedBurst({
-  color = "#8E3347",
+  color = "#C90603",
   size = 44,
   className = "",
 }: {
@@ -113,14 +113,14 @@ export function PeelSticker({
 }) {
   return (
     <div
-      className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#641B2B] bg-[#FFF9F0] shadow-md select-none ${className}`}
+      className={`relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#F30805] bg-[#F6EFE3] shadow-md select-none ${className}`}
     >
       {/* Peeled Corner Fold */}
       <span
         aria-hidden="true"
-        className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-bl-[6px] bg-[#641B2B]"
+        className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-bl-[6px] bg-[#F30805]"
       />
-      <span className="font-display text-[11px] font-black tracking-wider text-[#641B2B] uppercase">
+      <span className="font-display text-[11px] font-black tracking-wider text-[#F30805] uppercase">
         {label}
       </span>
     </div>
@@ -134,7 +134,7 @@ export function CheckeredDivider({ className = "" }: { className?: string }) {
       className={`h-4 w-full ${className}`}
       style={{
         backgroundImage:
-          "repeating-conic-gradient(#641B2B 0% 25%, #FFF9F0 0% 50%)",
+          "repeating-conic-gradient(#F30805 0% 25%, #F6EFE3 0% 50%)",
         backgroundSize: "16px 16px",
       }}
     />
@@ -150,7 +150,7 @@ export function StampBadge({
 }) {
   return (
     <span
-      className={`inline-block -rotate-3 rounded-[6px] border-2 border-[#641B2B] bg-[#FFF9F0] px-3 py-1 font-display text-[10px] font-black tracking-[0.18em] text-[#641B2B] uppercase shadow-sm select-none ${className}`}
+      className={`inline-block -rotate-3 rounded-[6px] border-2 border-[#F30805] bg-[#F6EFE3] px-3 py-1 font-display text-[10px] font-black tracking-[0.18em] text-[#F30805] uppercase shadow-sm select-none ${className}`}
     >
       {text}
     </span>
@@ -158,8 +158,8 @@ export function StampBadge({
 }
 
 export function ScallopedDivider({
-  topColor = "#F2E7D5",
-  bottomColor = "#641B2B",
+  topColor = "#EDE0CB",
+  bottomColor = "#F30805",
   className = "",
 }: {
   topColor?: string;
@@ -195,9 +195,9 @@ export function ScallopedBadge({
 }) {
   return (
     <div
-      className={`inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-[#641B2B] bg-[#FFF9F0] p-2 text-center shadow-md ${className}`}
+      className={`inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-[#F30805] bg-[#F6EFE3] p-2 text-center shadow-md ${className}`}
     >
-      <span className="font-display text-[9px] leading-tight font-black tracking-wider text-[#641B2B] uppercase">
+      <span className="font-display text-[9px] leading-tight font-black tracking-wider text-[#F30805] uppercase">
         {label}
       </span>
     </div>
@@ -213,22 +213,67 @@ export function SegmentedStrip({
   tilted?: boolean;
   className?: string;
 }) {
+  const repeated = [...items, ...items, ...items, ...items];
   return (
     <div
-      className={`w-full overflow-hidden border-y border-[#641B2B] bg-[#FFF9F0] ${
-        tilted ? "-rotate-1 scale-[1.01]" : ""
+      className={`relative w-full overflow-hidden py-8 sm:py-10 ${
+        tilted ? "" : ""
       } ${className}`}
     >
-      <div className="no-scrollbar mx-auto flex max-w-[1360px] items-center divide-x divide-[#DCC9B8] overflow-x-auto">
-        {items.map((item, idx) => (
-          <span
-            key={`${item}-${idx}`}
-            className="shrink-0 px-6 py-3 font-display text-xs font-extrabold tracking-[0.18em] text-[#641B2B] uppercase sm:px-8 sm:text-sm"
-          >
-            {item}
-          </span>
-        ))}
+      {/* Back dark strip angled up-right, travelling left */}
+      <div className="relative -mx-4 flex -rotate-2 overflow-hidden bg-[#F30805] py-2.5 text-[#F6EFE3] shadow-md">
+        <div
+          className="flex shrink-0 items-center gap-8 whitespace-nowrap"
+          style={{ animation: "mx-marquee-left 38s linear infinite" }}
+        >
+          {repeated.map((item, idx) => (
+            <span
+              key={`top-${item}-${idx}`}
+              className="inline-flex items-center gap-8 font-display text-xs font-extrabold tracking-[0.18em] uppercase sm:text-sm"
+            >
+              <span>{item}</span>
+              <span aria-hidden="true" className="text-[#F2C94C]">✦</span>
+            </span>
+          ))}
+        </div>
       </div>
+
+      {/* Front light strip angled down-right, travelling right */}
+      <div className="relative z-10 -mx-4 -mt-5 flex rotate-2 overflow-hidden border-y border-[#F30805] bg-[#F6EFE3] py-2.5 text-[#F30805] shadow-md">
+        <div
+          className="flex shrink-0 items-center gap-8 whitespace-nowrap"
+          style={{ animation: "mx-marquee-right 42s linear infinite" }}
+        >
+          {repeated.map((item, idx) => (
+            <span
+              key={`bot-${item}-${idx}`}
+              className="inline-flex items-center gap-8 font-display text-xs font-extrabold tracking-[0.18em] uppercase sm:text-sm"
+            >
+              <span>{item}</span>
+              <span aria-hidden="true" className="text-[#F30805]">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes mx-marquee-left {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        @keyframes mx-marquee-right {
+          0% {
+            transform: translateX(-50%);
+          }
+          100% {
+            transform: translateX(0%);
+          }
+        }
+      `}</style>
     </div>
   );
 }
@@ -236,35 +281,68 @@ export function SegmentedStrip({
 export function StarburstBadge({
   image,
   label,
-  bgColor = "#641B2B",
+  bgColor = "#F30805",
   className = "",
+  variant = "starburst",
 }: {
   image: string;
   label: string;
   bgColor?: string;
   className?: string;
+  variant?: "starburst" | "scratch";
 }) {
   return (
     <div className={`group flex flex-col items-center text-center ${className}`}>
-      <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-[#FFF9F0] p-3 shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-48 sm:w-48">
-        <svg
-          viewBox="0 0 100 100"
-          aria-hidden="true"
-          className="absolute inset-2 h-[calc(100%-16px)] w-[calc(100%-16px)] transition-transform duration-500 group-hover:rotate-12"
-        >
-          <polygon
-            points="50,2 58,15 73,8 73,23 89,23 82,37 96,45 84,56 94,69 78,73 82,88 66,85 62,98 50,88 38,98 34,85 18,88 22,73 6,69 16,56 4,45 18,37 11,23 27,23 27,8 42,15"
-            fill={bgColor}
+      {variant === "scratch" ? (
+        <div className="relative flex h-44 w-44 items-center justify-center p-2 transition-transform duration-300 group-hover:scale-105 sm:h-48 sm:w-48">
+          {/* Diagonal Claw / Scratch Mark Behind Circle (Wolfi's Den only) */}
+          <svg
+            viewBox="0 0 120 120"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-2 h-[calc(100%+16px)] w-[calc(100%+16px)] transition-transform duration-300 group-hover:-rotate-6"
+          >
+            <path
+              d="M18 98 C34 66, 56 42, 86 14 C64 46, 44 74, 24 104 Z"
+              fill={bgColor}
+            />
+            <path
+              d="M34 106 C50 74, 72 48, 102 22 C80 54, 60 80, 40 110 Z"
+              fill={bgColor}
+            />
+            <path
+              d="M52 108 C68 80, 86 58, 110 36 C92 64, 74 88, 58 112 Z"
+              fill={bgColor}
+            />
+          </svg>
+          <img
+            src={image}
+            alt={label}
+            loading="lazy"
+            className="relative z-10 h-32 w-32 rounded-full border-4 border-white object-cover shadow-xl sm:h-36 sm:w-36"
           />
-        </svg>
-        <img
-          src={image}
-          alt={label}
-          loading="lazy"
-          className="relative z-10 h-24 w-24 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg sm:h-28 sm:w-28"
-        />
-      </div>
-      <span className="mt-3 font-display text-xs font-extrabold tracking-[0.14em] text-[#32151D] uppercase">
+        </div>
+      ) : (
+        <div className="relative flex h-44 w-44 items-center justify-center rounded-full bg-[#F6EFE3] p-3 shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-48 sm:w-48">
+          <svg
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+            className="absolute inset-2 h-[calc(100%-16px)] w-[calc(100%-16px)] transition-transform duration-500 group-hover:rotate-12"
+          >
+            <polygon
+              points="50,2 58,15 73,8 73,23 89,23 82,37 96,45 84,56 94,69 78,73 82,88 66,85 62,98 50,88 38,98 34,85 18,88 22,73 6,69 16,56 4,45 18,37 11,23 27,23 27,8 42,15"
+              fill={bgColor}
+            />
+          </svg>
+          <img
+            src={image}
+            alt={label}
+            loading="lazy"
+            className="relative z-10 h-24 w-24 rounded-full border-2 border-[#F6EFE3] object-cover shadow-lg sm:h-28 sm:w-28"
+          />
+        </div>
+      )}
+      <span className="mt-3 font-display text-xs font-extrabold tracking-[0.14em] text-[#000000] uppercase">
         | {label} |
       </span>
     </div>

@@ -8,9 +8,9 @@ import type { TemporaryThemeColors } from "@/lib/storehouse/types";
 import { ConfirmModal } from "@/components/storehouse/ConfirmModal";
 
 const DEFAULT_COLORS: TemporaryThemeColors = {
-  text: "#32151D",
-  background: "#F2E7D5",
-  accent: "#641B2B",
+  text: "#000000",
+  background: "#EDE0CB",
+  accent: "#F30805",
 };
 
 // Exact 12 palettes from colors.md
@@ -59,7 +59,7 @@ export default function ColorEditorOverlayPage() {
       !HEX_RE.test(colors.background) ||
       !HEX_RE.test(colors.accent)
     ) {
-      showToast("Please enter valid 6-digit hex colours (e.g. #641B2B).", "error");
+      showToast("Please enter valid 6-digit hex colours (e.g. #F30805).", "error");
       return;
     }
     applyTemporaryTheme(colors, true);
@@ -174,7 +174,7 @@ export default function ColorEditorOverlayPage() {
           <button
             type="button"
             onClick={handleSave}
-            className="flex-1 rounded-md bg-[#641B2B] px-3 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
+            className="flex-1 rounded-md bg-[#F30805] px-3 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
           >
             Save Theme
           </button>

@@ -17,13 +17,13 @@ import {
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const walnutBackStyle: React.CSSProperties = {
-  backgroundColor: "#3D101C",
+  backgroundColor: "#000000",
   backgroundImage:
     "radial-gradient(ellipse at 50% 45%, rgba(142, 51, 71, 0.35) 0%, rgba(30, 6, 12, 0.9) 100%)",
 };
 
 const coffeePaperSheetStyle: React.CSSProperties = {
-  backgroundColor: "#D8C0A2",
+  backgroundColor: "#EDE0CB",
   backgroundImage: [
     "radial-gradient(ellipse at 50% 42%, rgba(238, 220, 196, 0.48) 0%, rgba(216, 192, 162, 0.14) 60%, rgba(178, 146, 110, 0.34) 100%)",
     "linear-gradient(to bottom, rgba(160, 128, 92, 0.16) 0%, rgba(216, 192, 162, 0) 14%, rgba(176, 144, 108, 0.22) 100%)",
@@ -266,7 +266,7 @@ export default function MobileMenuBook({
     <section
       ref={menuSectionRef}
       id="menu-book-section"
-      className="relative w-full bg-[#060606] text-[#F8F5EE] overflow-x-clip select-none"
+      className="relative w-full bg-[#060606] text-[#EDE0CB] overflow-x-clip select-none"
     >
       <div
         ref={containerRef}
@@ -275,21 +275,21 @@ export default function MobileMenuBook({
         {/* Compact Header Strip */}
         <div className="w-[min(86vw,calc((100dvh-175px)*0.789))] max-w-[360px] flex items-end justify-between px-0.5 shrink-0 pb-3">
           <div>
-            <h2 className="font-bodoni italic font-normal text-xl min-[375px]:text-2xl text-[#F8F5EE] tracking-[-0.015em] leading-none">
+            <h2 className="font-bodoni italic font-normal text-xl min-[375px]:text-2xl text-[#EDE0CB] tracking-[-0.015em] leading-none">
               The Master Menu
             </h2>
           </div>
 
           <Link
             href="/menu"
-            className="text-[10px] uppercase tracking-[0.24em] text-[#E5BE64] border-b border-[#E5BE64]/70 pb-0.5 hover:text-[#F8F5EE] hover:border-[#F8F5EE] transition-colors font-sans shrink-0"
+            className="text-[10px] uppercase tracking-[0.24em] text-[#D4AF37] border-b border-[#D4AF37]/70 pb-0.5 hover:text-[#EDE0CB] hover:border-[#EDE0CB] transition-colors font-sans shrink-0"
           >
             Full Menu &rarr;
           </Link>
         </div>
 
         {/* Proportional Walnut Restaurant Menu Folder with overflow-visible so torn pages fall freely below */}
-        <div className="relative w-[min(86vw,calc((100dvh-175px)*0.789))] max-w-[360px] aspect-[764/968] shrink-0 flex flex-col rounded-[8px] overflow-visible shadow-[0_24px_60px_rgba(0,0,0,0.88)] border border-[#4A2B18]/60 bg-[#2C160B]">
+        <div className="relative w-[min(86vw,calc((100dvh-175px)*0.789))] max-w-[360px] aspect-[764/968] shrink-0 flex flex-col rounded-[8px] overflow-visible shadow-[0_24px_60px_rgba(0,0,0,0.88)] border border-[#4A2B18]/60 bg-[#000000]">
           {/* Attached Top Stub (walnut wood + left leather spine + semicircular ticket notches along bottom seam) */}
           <div
             className="relative z-40 w-full h-[22px] shrink-0 overflow-hidden rounded-t-[8px]"
@@ -305,7 +305,7 @@ export default function MobileMenuBook({
               className="absolute left-0 top-0 bottom-0 w-[20px] border-r border-black/50"
               style={{
                 background:
-                  "linear-gradient(to right, #1D120C 0%, #3A2519 48%, #22140D 100%)",
+                  "linear-gradient(to right, #000000 0%, #3A2519 48%, #22140D 100%)",
               }}
             />
           </div>
@@ -334,7 +334,7 @@ export default function MobileMenuBook({
               }}
               data-sheet-index={0}
               data-sheet-type="front-cover"
-              className="tear-menu-sheet mobile-book-cover absolute inset-0 rounded-b-[8px] overflow-hidden will-change-transform bg-[#2C160B]"
+              className="tear-menu-sheet mobile-book-cover absolute inset-0 rounded-b-[8px] overflow-hidden will-change-transform bg-[#000000]"
               style={{
                 ...ticketPerforationMask,
                 boxShadow: "0 14px 32px rgba(0,0,0,0.75)",
@@ -345,22 +345,22 @@ export default function MobileMenuBook({
                   perfGlowRefs.current[0] = el;
                 }}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[8px] z-30 bg-gradient-to-b from-[#E5BE64]/45 to-transparent opacity-0"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[8px] z-30 bg-gradient-to-b from-[#D4AF37]/45 to-transparent opacity-0"
               />
-              <div className="relative z-10 flex h-full w-full flex-col items-center justify-between bg-[#3D101C] p-6 text-center text-[#FFF9F0]">
+              <div className="relative z-10 flex h-full w-full flex-col items-center justify-between bg-[#000000] p-6 text-center text-[#F6EFE3]">
                 <div className="pointer-events-none absolute inset-3 border border-[#c59b57]/55 rounded-[2px]">
                   <div className="absolute inset-1.5 border border-[#c59b57]/35 rounded-[1px]" />
                 </div>
                 <div className="h-3" />
                 <div className="relative z-10 flex flex-col items-center">
-                  <h3 className="font-display text-3xl font-black italic tracking-tight text-[#FFF9F0]">
+                  <h3 className="font-display text-3xl font-black italic tracking-tight text-[#F6EFE3]">
                     Mughal
                   </h3>
                   <p className="mt-1 font-display text-xl font-bold italic text-[#D4AF37]">
                     Xpress
                   </p>
                   <div className="my-4 h-px w-10 bg-[#D4AF37]/70" />
-                  <p className="font-display text-xs italic text-[#F2E7D5]">The Master Menu</p>
+                  <p className="font-display text-xs italic text-[#EDE0CB]">The Master Menu</p>
                   <p className="mt-1 text-[11px] italic text-[#D4AF37]/90">
                     Good Food · Great Mood
                   </p>
@@ -395,7 +395,7 @@ export default function MobileMenuBook({
                     className="pointer-events-none absolute left-0 top-0 bottom-0 w-[18px] z-20 border-r border-black/45"
                     style={{
                       background:
-                        "linear-gradient(to right, #1D120C 0%, #3A2519 50%, #22140D 100%)",
+                        "linear-gradient(to right, #000000 0%, #3A2519 50%, #22140D 100%)",
                     }}
                   />
 
@@ -487,23 +487,23 @@ export default function MobileMenuBook({
                 className="pointer-events-none absolute left-0 top-0 bottom-0 w-[20px] z-10 border-r border-black/50"
                 style={{
                   background:
-                    "linear-gradient(to right, #1D120C 0%, #3A2519 50%, #22140D 100%)",
+                    "linear-gradient(to right, #000000 0%, #3A2519 50%, #22140D 100%)",
                 }}
               />
 
               {/* Double antique-gold border */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-3.5 left-6 border border-[#C5A059]/45 rounded-sm z-10"
+                className="pointer-events-none absolute inset-3.5 left-6 border border-[#D4AF37]/45 rounded-sm z-10"
               >
-                <div className="absolute inset-1.5 border border-[#C5A059]/25 rounded-sm" />
+                <div className="absolute inset-1.5 border border-[#D4AF37]/25 rounded-sm" />
               </div>
 
               <div className="relative z-20 h-2" />
 
               <div className="relative z-20 text-center my-auto px-2.5 space-y-3">
                 <div>
-                  <h3 className="font-display italic font-bold text-xl min-[375px]:text-2xl text-[#FFF9F0] tracking-tight">
+                  <h3 className="font-display italic font-bold text-xl min-[375px]:text-2xl text-[#F6EFE3] tracking-tight">
                     Mughal Xpress
                   </h3>
                   <p className="font-hand text-lg text-[#D4AF37] mt-0.5">
@@ -511,16 +511,16 @@ export default function MobileMenuBook({
                   </p>
                 </div>
 
-                <div className="w-10 h-[1px] bg-[#C5A059]/40 mx-auto" />
+                <div className="w-10 h-[1px] bg-[#D4AF37]/40 mx-auto" />
 
-                <p className="text-xs text-[#F2E7D5]/80 max-w-[230px] mx-auto">
+                <p className="text-xs text-[#EDE0CB]/80 max-w-[230px] mx-auto">
                   Legendary Hyderabadi biryanis, char-grilled starters, and bold flavours.
                 </p>
 
                 <div className="pt-1">
                   <Link
                     href="/menu"
-                    className="inline-block rounded-full border border-[#C5A059]/60 px-5 py-2 text-[10px] uppercase tracking-[0.22em] text-[#E5BE64] hover:bg-[#C5A059] hover:text-[#3D101C] transition-colors font-sans"
+                    className="inline-block rounded-full border border-[#D4AF37]/60 px-5 py-2 text-[10px] uppercase tracking-[0.22em] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#000000] transition-colors font-sans"
                   >
                     Explore Full Catalogue &rarr;
                   </Link>
@@ -528,7 +528,7 @@ export default function MobileMenuBook({
               </div>
 
               <div className="relative z-20 text-center pb-1">
-                <p className="font-display text-[10px] tracking-[0.25em] uppercase text-[#C5A059]">
+                <p className="font-display text-[10px] tracking-[0.25em] uppercase text-[#D4AF37]">
                   MUGHAL XPRESS
                 </p>
               </div>
@@ -546,7 +546,7 @@ export default function MobileMenuBook({
               const prevTime = Math.max(0, Math.floor(tl.time() - 0.01));
               tl.tweenTo(prevTime, { duration: 0.45, ease: "power2.out" });
             }}
-            className="flex-1 rounded-full border border-[#C5A059]/50 bg-[#3D101C] px-4 py-2.5 font-display text-xs font-bold tracking-wider text-[#FFF9F0] uppercase"
+            className="flex-1 rounded-full border border-[#D4AF37]/50 bg-[#000000] px-4 py-2.5 font-display text-xs font-bold tracking-wider text-[#F6EFE3] uppercase"
           >
             ← Previous
           </button>
@@ -558,7 +558,7 @@ export default function MobileMenuBook({
               const nextTime = Math.min(totalSheets - 1, Math.floor(tl.time()) + 1);
               tl.tweenTo(nextTime, { duration: 0.45, ease: "power2.out" });
             }}
-            className="flex-1 rounded-full bg-[#641B2B] px-4 py-2.5 font-display text-xs font-bold tracking-wider text-[#FFF9F0] uppercase"
+            className="flex-1 rounded-full bg-[#F30805] px-4 py-2.5 font-display text-xs font-bold tracking-wider text-[#F6EFE3] uppercase"
           >
             Next →
           </button>

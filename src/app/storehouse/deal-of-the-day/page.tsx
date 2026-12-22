@@ -39,7 +39,7 @@ export default function StorehouseDealOfDayPage() {
         <button
           type="button"
           onClick={startNew}
-          className="rounded-md bg-[#641B2B] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
+          className="rounded-md bg-[#F30805] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
         >
           + Add Banner
         </button>
@@ -113,7 +113,7 @@ export default function StorehouseDealOfDayPage() {
                 saveDealBanner(editing);
                 setEditing(null);
               }}
-              className="rounded-md bg-[#641B2B] px-4 py-2 text-xs font-medium text-white"
+              className="rounded-md bg-[#F30805] px-4 py-2 text-xs font-medium text-white"
             >
               Save Banner
             </button>

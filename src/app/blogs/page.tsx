@@ -12,7 +12,7 @@ export default function BlogsPage() {
   const published = blogs.filter((b) => b.status === "published");
 
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <Navbar />
       <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-extrabold sm:text-4xl">
@@ -23,7 +23,7 @@ export default function BlogsPage() {
         </p>
 
         {published.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-[#DCC9B8] bg-[#FFF9F0] p-10 text-center text-sm text-[#765D5D]">
+          <div className="mt-10 rounded-2xl border border-[#D4AF37] bg-[#F6EFE3] p-10 text-center text-sm text-[#765D5D]">
             No published articles yet.
           </div>
         ) : (
@@ -32,7 +32,7 @@ export default function BlogsPage() {
               <Link
                 key={post.id}
                 href={`/blogs/${post.slug}`}
-                className="group overflow-hidden rounded-2xl border border-[#DCC9B8] bg-[#FFF9F0] transition-transform hover:-translate-y-0.5"
+                className="group overflow-hidden rounded-2xl border border-[#D4AF37] bg-[#F6EFE3] transition-transform hover:-translate-y-0.5"
               >
                 <div className="aspect-[3/2] overflow-hidden">
                   <img
@@ -42,10 +42,10 @@ export default function BlogsPage() {
                   />
                 </div>
                 <div className="p-5">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#641B2B]">
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#F30805]">
                     {post.category}
                   </div>
-                  <h2 className="mt-1 font-display text-lg font-bold text-[#32151D]">
+                  <h2 className="mt-1 font-display text-lg font-bold text-[#000000]">
                     {post.title}
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-[#765D5D]">

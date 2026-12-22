@@ -34,7 +34,9 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
   const [activePopup, setActivePopup] = useState<ActivePopupType>(null);
 
   const isSuppressedRoute =
+    pathname === "/" ||
     pathname?.startsWith("/devils-den") ||
+    pathname?.startsWith("/wolfies-den") ||
     pathname?.startsWith("/storehouse") ||
     pathname?.startsWith("/color");
   const lastClosedRef = React.useRef<number>(0);
@@ -87,9 +89,9 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [activePopup, closePopup]);
 
-  // 1. Welcome Popup (Homepage, 18s delay, once per session, skipped if delivery interacted)
+  // 1. Welcome Popup (Mughal Xpress homepage, 18s delay, once per session)
   useEffect(() => {
-    if (pathname !== "/" || isSuppressedRoute) return;
+    if (pathname !== "/mughal-xpress" || isSuppressedRoute) return;
     try {
       if (sessionStorage.getItem(WELCOME_KEY) || sessionStorage.getItem(DELIVERY_INTERACTED_KEY)) {
         return;
@@ -138,9 +140,9 @@ export function PopupProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [isSuppressedRoute]);
 
-  // 3. Arrange the Grid Promotion (Homepage only, 45s engagement, 20s cooldown)
+  // 3. Arrange the Grid Promotion (Mughal Xpress homepage only, 45s engagement, 20s cooldown)
   useEffect(() => {
-    if (pathname !== "/" || isSuppressedRoute) return;
+    if (pathname !== "/mughal-xpress" || isSuppressedRoute) return;
     try {
       if (sessionStorage.getItem(GRID_KEY)) return;
     } catch {

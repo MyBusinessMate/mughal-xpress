@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -36,7 +36,7 @@ export default function ContactPage() {
       <Navbar />
 
       <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
-        <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#641B2B] uppercase">
+        <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#F30805] uppercase">
           Contact
         </span>
         <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -44,9 +44,9 @@ export default function ContactPage() {
         </h1>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
-          <div className="space-y-6 rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 sm:p-8">
+          <div className="space-y-6 rounded-[22px] border border-[#D4AF37] bg-[#F6EFE3] p-6 sm:p-8">
             <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#641B2B]" />
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#F30805]" />
               <div>
                 <h2 className="font-display text-sm font-extrabold uppercase">Location</h2>
                 <p className="mt-1 text-sm text-[#765D5D]">
@@ -57,7 +57,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#641B2B]" />
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#F30805]" />
               <div>
                 <h2 className="font-display text-sm font-extrabold uppercase">Opening Hours</h2>
                 <p className="mt-1 text-sm text-[#765D5D]">
@@ -67,7 +67,7 @@ export default function ContactPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#641B2B]" />
+              <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#F30805]" />
               <div>
                 <h2 className="font-display text-sm font-extrabold uppercase">Phone</h2>
                 <p className="mt-1 text-sm text-[#765D5D]">
@@ -77,7 +77,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[22px] border border-[#DCC9B8]">
+          <div className="overflow-hidden rounded-[22px] border border-[#D4AF37]">
             <img
               src={SECTION_IMAGES.restaurantAtmosphere}
               alt="Mughal Xpress Restaurant"

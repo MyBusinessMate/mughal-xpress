@@ -24,7 +24,7 @@ export default function StorehouseThemePage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/color"
-            className="rounded-md bg-[#641B2B] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
+            className="rounded-md bg-[#F30805] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
           >
             Open Live Colour Editor (/color)
           </Link>

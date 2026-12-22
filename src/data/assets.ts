@@ -143,7 +143,7 @@ export const ASSET_CATALOG: AssetRecord[] = [
     type: "image" as const,
     mimeType: "image/webp",
     category: "devils-den" as const,
-    alt: `Devil's Den ${key}`,
+    alt: `WOLFI'S DEN ${key}`,
     tags: ["devils-den", "drinks"],
     folder: "public/images/dd-hero-section",
   })),

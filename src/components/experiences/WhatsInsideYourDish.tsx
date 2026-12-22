@@ -31,7 +31,7 @@ export function WhatsInsideYourDish() {
   return (
     <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
       <div className="mb-8 max-w-2xl">
-        <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#32151D] sm:text-4xl">
+        <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#000000] sm:text-4xl">
           WHAT&apos;S INSIDE YOUR DISH?
         </h2>
         <p className="mt-2 text-sm text-[#765D5D] sm:text-base">
@@ -48,8 +48,8 @@ export function WhatsInsideYourDish() {
             onClick={() => handleCatChange(tab.slug)}
             className={`shrink-0 rounded-full border px-4 py-2 font-display text-xs font-bold uppercase transition ${
               activeCat === tab.slug
-                ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] hover:border-[#641B2B]"
+                ? "border-[#F30805] bg-[#F30805] text-[#F6EFE3]"
+                : "border-[#D4AF37] bg-[#F6EFE3] text-[#000000] hover:border-[#F30805]"
             }`}
           >
             {tab.label}
@@ -66,8 +66,8 @@ export function WhatsInsideYourDish() {
             onClick={() => setSelectedId(dish.id)}
             className={`shrink-0 rounded-[12px] border px-3.5 py-2 text-xs font-bold transition ${
               currentDish.id === dish.id
-                ? "border-[#3D101C] bg-[#3D101C] text-[#FFF9F0]"
-                : "border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D] hover:border-[#641B2B]"
+                ? "border-[#000000] bg-[#000000] text-[#F6EFE3]"
+                : "border-[#D4AF37] bg-[#F6EFE3] text-[#000000] hover:border-[#F30805]"
             }`}
           >
             {dish.name}
@@ -76,8 +76,8 @@ export function WhatsInsideYourDish() {
       </div>
 
       {/* Split Dish Breakdown */}
-      <div className="grid items-center gap-8 rounded-[24px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 sm:p-8 lg:grid-cols-12">
-        <div className="overflow-hidden rounded-[18px] bg-[#F2E7D5]/60 p-3 lg:col-span-5">
+      <div className="grid items-center gap-8 rounded-[24px] border border-[#D4AF37] bg-[#F6EFE3] p-6 sm:p-8 lg:grid-cols-12">
+        <div className="overflow-hidden rounded-[18px] bg-[#EDE0CB]/60 p-3 lg:col-span-5">
           <img
             src={currentDish.image}
             alt={currentDish.name}
@@ -88,12 +88,12 @@ export function WhatsInsideYourDish() {
         <div className="space-y-4 lg:col-span-7">
           <div className="flex items-center gap-2">
             <VegIndicator isVeg={currentDish.isVeg} />
-            <span className="font-display text-xs font-extrabold tracking-widest text-[#641B2B] uppercase">
+            <span className="font-display text-xs font-extrabold tracking-widest text-[#F30805] uppercase">
               {currentDish.categoryLabel}
             </span>
           </div>
 
-          <h3 className="font-display text-2xl font-extrabold text-[#32151D] sm:text-3xl">
+          <h3 className="font-display text-2xl font-extrabold text-[#000000] sm:text-3xl">
             {currentDish.name}
           </h3>
 
@@ -102,19 +102,19 @@ export function WhatsInsideYourDish() {
           )}
 
           <div className="grid gap-3 pt-2 sm:grid-cols-2">
-            <div className="rounded-[14px] border border-[#DCC9B8] bg-[#F2E7D5]/50 p-3.5">
-              <span className="font-display text-[10px] font-extrabold tracking-widest text-[#641B2B] uppercase">
+            <div className="rounded-[14px] border border-[#D4AF37] bg-[#EDE0CB]/50 p-3.5">
+              <span className="font-display text-[10px] font-extrabold tracking-widest text-[#F30805] uppercase">
                 DIETARY
               </span>
-              <p className="mt-1 text-sm font-bold text-[#32151D]">
+              <p className="mt-1 text-sm font-bold text-[#000000]">
                 {currentDish.isVeg ? "Vegetarian" : "Non-Vegetarian"}
               </p>
             </div>
-            <div className="rounded-[14px] border border-[#DCC9B8] bg-[#F2E7D5]/50 p-3.5">
-              <span className="font-display text-[10px] font-extrabold tracking-widest text-[#641B2B] uppercase">
+            <div className="rounded-[14px] border border-[#D4AF37] bg-[#EDE0CB]/50 p-3.5">
+              <span className="font-display text-[10px] font-extrabold tracking-widest text-[#F30805] uppercase">
                 MENU PRICE
               </span>
-              <p className="mt-1 text-sm font-bold text-[#32151D]">
+              <p className="mt-1 text-sm font-bold text-[#000000]">
                 {currentDish.portions
                   ? `Half ₹${currentDish.portions[0].price} / Full ₹${currentDish.portions[1].price}`
                   : `₹${currentDish.price}`}
@@ -125,7 +125,7 @@ export function WhatsInsideYourDish() {
           <div className="pt-2">
             <Link
               href={`/menu/${currentDish.category}/${currentDish.slug}`}
-              className="inline-flex items-center gap-2 rounded-full bg-[#641B2B] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F30805] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#F6EFE3] uppercase transition hover:bg-[#C90603]"
             >
               DISCOVER THIS DISH <ArrowRight className="h-4 w-4" />
             </Link>

@@ -37,7 +37,7 @@ export function ReceiptBill({
       <div className="bg-white px-6 py-6 font-mono text-[#1E1E1E]">
         {/* Receipt Header */}
         <div className="text-center">
-          <p className="font-display text-2xl font-black tracking-tight text-[#32151D] uppercase">
+          <p className="font-display text-2xl font-black tracking-tight text-[#000000] uppercase">
             {title}
           </p>
           <p className="mt-0.5 text-[11px] tracking-widest text-[#765D5D] uppercase">
@@ -45,7 +45,7 @@ export function ReceiptBill({
           </p>
         </div>
 
-        <div className="my-4 border-t border-dashed border-[#32151D]/40" />
+        <div className="my-4 border-t border-dashed border-[#000000]/40" />
 
         {/* Line Items */}
         {items.length > 0 ? (
@@ -63,11 +63,11 @@ export function ReceiptBill({
           </p>
         )}
 
-        <div className="my-4 border-t border-dashed border-[#32151D]/40" />
+        <div className="my-4 border-t border-dashed border-[#000000]/40" />
 
         {/* Totals */}
         <div className="space-y-1 text-xs">
-          <div className="flex justify-between text-sm font-black text-[#32151D]">
+          <div className="flex justify-between text-sm font-black text-[#000000]">
             <span>Total</span>
             <span>₹{total.toFixed(2)}</span>
           </div>
@@ -77,7 +77,7 @@ export function ReceiptBill({
           </div>
         </div>
 
-        <div className="my-5 border-t border-dashed border-[#32151D]/40" />
+        <div className="my-5 border-t border-dashed border-[#000000]/40" />
 
         {/* Thank You + Barcode */}
         <div className="text-center">
@@ -103,7 +103,7 @@ export function ReceiptBill({
         {ctaLabel && ctaHref && (
           <Link
             href={ctaHref}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#641B2B] px-5 py-3 font-sans text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F30805] px-5 py-3 font-sans text-xs font-extrabold tracking-wider text-[#F6EFE3] uppercase transition hover:bg-[#C90603]"
           >
             {ctaLabel} <ArrowRight className="h-4 w-4" />
           </Link>

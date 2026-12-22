@@ -13,7 +13,7 @@ const WHEEL_CATS = [
   { id: "vegetarian", label: "Vegetarian" },
 ];
 
-const SLICE_COLORS = ["#641B2B", "#3D101C", "#8E3347", "#521422", "#7A283B", "#32151D"];
+const SLICE_COLORS = ["#F30805", "#000000", "#C90603", "#521422", "#7A283B", "#000000"];
 
 export function LetFateDecide() {
   const [cat, setCat] = useState("all");
@@ -44,9 +44,9 @@ export function LetFateDecide() {
 
   return (
     <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 lg:px-8">
-      <div className="rounded-[28px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 sm:p-10">
+      <div className="rounded-[28px] border border-[#D4AF37] bg-[#F6EFE3] p-6 sm:p-10">
         <div className="text-center">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#641B2B] sm:text-4xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#F30805] sm:text-4xl">
             CAN&apos;T DECIDE? LET FATE DECIDE.
           </h2>
           <p className="mt-2 text-sm text-[#765D5D]">Leave the tough decisions to us.</p>
@@ -63,8 +63,8 @@ export function LetFateDecide() {
                 }}
                 className={`shrink-0 rounded-full border px-4 py-1.5 font-display text-xs font-bold uppercase transition ${
                   cat === c.id
-                    ? "border-[#641B2B] bg-[#641B2B] text-[#FFF9F0]"
-                    : "border-[#DCC9B8] bg-[#F2E7D5]/60 text-[#32151D]"
+                    ? "border-[#F30805] bg-[#F30805] text-[#F6EFE3]"
+                    : "border-[#D4AF37] bg-[#EDE0CB]/60 text-[#000000]"
                 }`}
               >
                 {c.label}
@@ -79,7 +79,7 @@ export function LetFateDecide() {
             {/* Pointer */}
             <div
               aria-hidden="true"
-              className="z-20 -mb-3 h-0 w-0 border-x-[12px] border-t-[20px] border-x-transparent border-t-[#32151D]"
+              className="z-20 -mb-3 h-0 w-0 border-x-[12px] border-t-[20px] border-x-transparent border-t-[#000000]"
             />
 
             <div className="relative h-72 w-72 sm:h-80 sm:w-80">
@@ -102,19 +102,19 @@ export function LetFateDecide() {
                       key={dish.id}
                       d={`M100,100 L${x1},${y1} A96,96 0 ${largeArc},1 ${x2},${y2} Z`}
                       fill={SLICE_COLORS[i % SLICE_COLORS.length]}
-                      stroke="#FFF9F0"
+                      stroke="#F6EFE3"
                       strokeWidth="2"
                     />
                   );
                 })}
-                <circle cx="100" cy="100" r="22" fill="#FFF9F0" stroke="#641B2B" strokeWidth="3" />
+                <circle cx="100" cy="100" r="22" fill="#F6EFE3" stroke="#F30805" strokeWidth="3" />
               </svg>
 
               <button
                 type="button"
                 onClick={spin}
                 disabled={spinning}
-                className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#641B2B] px-3 py-3 font-display text-[10px] font-black text-[#FFF9F0] uppercase shadow-lg transition hover:bg-[#8E3347] disabled:opacity-60"
+                className="absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F30805] px-3 py-3 font-display text-[10px] font-black text-[#F6EFE3] uppercase shadow-lg transition hover:bg-[#C90603] disabled:opacity-60"
               >
                 {spinning ? "..." : "SPIN"}
               </button>
@@ -124,18 +124,18 @@ export function LetFateDecide() {
           {/* Result Display */}
           <div className="lg:col-span-6">
             {winner ? (
-              <div className="rounded-[22px] border border-[#DCC9B8] bg-[#F2E7D5]/60 p-6 text-center sm:text-left">
-                <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#641B2B] uppercase">
+              <div className="rounded-[22px] border border-[#D4AF37] bg-[#EDE0CB]/60 p-6 text-center sm:text-left">
+                <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#F30805] uppercase">
                   FATE HAS SPOKEN!
                 </span>
                 <div className="mt-4 flex flex-col items-center gap-5 sm:flex-row">
                   <img
                     src={winner.image}
                     alt={winner.name}
-                    className="h-32 w-32 shrink-0 rounded-[16px] bg-[#FFF9F0] object-contain p-2 shadow"
+                    className="h-32 w-32 shrink-0 rounded-[16px] bg-[#F6EFE3] object-contain p-2 shadow"
                   />
                   <div>
-                    <h3 className="font-display text-2xl font-extrabold text-[#32151D]">
+                    <h3 className="font-display text-2xl font-extrabold text-[#000000]">
                       {winner.name}
                     </h3>
                     {winner.tagline && (
@@ -144,14 +144,14 @@ export function LetFateDecide() {
                     <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
                       <Link
                         href={`/menu/${winner.category}/${winner.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#641B2B] px-5 py-2.5 font-display text-xs font-extrabold text-[#FFF9F0] uppercase"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F30805] px-5 py-2.5 font-display text-xs font-extrabold text-[#F6EFE3] uppercase"
                       >
                         DISCOVER DISH <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                       <button
                         type="button"
                         onClick={spin}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#641B2B] px-4 py-2.5 font-display text-xs font-bold text-[#641B2B] uppercase"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#F30805] px-4 py-2.5 font-display text-xs font-bold text-[#F30805] uppercase"
                       >
                         <RotateCw className="h-3.5 w-3.5" /> Spin Again
                       </button>
@@ -160,8 +160,8 @@ export function LetFateDecide() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-[22px] border border-dashed border-[#DCC9B8] bg-[#F2E7D5]/40 p-8 text-center">
-                <p className="font-display text-lg font-bold text-[#32151D]">
+              <div className="rounded-[22px] border border-dashed border-[#D4AF37] bg-[#EDE0CB]/40 p-8 text-center">
+                <p className="font-display text-lg font-bold text-[#000000]">
                   Tap SPIN to let fate pick your next dish.
                 </p>
               </div>

@@ -1,5 +1,1 @@
-import { MughalLoader } from "@/components/Loaders";
-
-export default function Loading() {
-  return <MughalLoader />;
-}
+export { default } from "@/app/wolfies-den/loading";

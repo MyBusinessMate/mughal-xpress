@@ -8,7 +8,7 @@ export function DealOfTheDay() {
   if (!active || (!desktopBanner && !mobileBanner)) return null;
 
   const content = (
-    <div className="overflow-hidden rounded-[24px] border border-[#DCC9B8] bg-[#FFF9F0] shadow-md">
+    <div className="overflow-hidden rounded-[24px] border border-[#D4AF37] bg-[#F6EFE3] shadow-md">
       {desktopBanner && (
         <img
           src={desktopBanner}
@@ -29,7 +29,7 @@ export function DealOfTheDay() {
   return (
     <section className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-4">
-        <h2 className="font-display text-2xl font-extrabold text-[#32151D] sm:text-3xl">
+        <h2 className="font-display text-2xl font-extrabold text-[#000000] sm:text-3xl">
           THE DISH OF THE DAY
         </h2>
         <p className="text-sm text-[#765D5D]">Today&apos;s craving deserves the spotlight.</p>

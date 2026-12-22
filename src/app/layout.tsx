@@ -1,5 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Autour_One, Plus_Jakarta_Sans, Caveat } from "next/font/google";
+import {
+  Autour_One,
+  Plus_Jakarta_Sans,
+  Caveat,
+  UnifrakturMaguntia,
+  Pirata_One,
+  Montserrat,
+  Cinzel_Decorative,
+  Bodoni_Moda,
+} from "next/font/google";
 import "./globals.css";
 import { SavedProvider } from "@/context/SavedContext";
 import { StorehouseProvider } from "@/context/StorehouseContext";
@@ -11,6 +20,7 @@ import { DeliveryPartnerPopup } from "@/components/popups/DeliveryPartnerPopup";
 import { WhatsAppWidget } from "@/components/popups/WhatsAppWidget";
 import { ArrangeGridPopup } from "@/components/popups/ArrangeGridPopup";
 import { GoogleReviewPopup } from "@/components/experiences/GoogleReviewPopup";
+import { MughalThemeToggle } from "@/components/MughalThemeToggle";
 import {
   SITE_URL,
   DEFAULT_OG_IMAGE,
@@ -26,10 +36,46 @@ const autourOne = Autour_One({
   display: "swap",
 });
 
+const unifraktur = UnifrakturMaguntia({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-wolf-display",
+  display: "swap",
+});
+
+const pirataOne = Pirata_One({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-wolf-accent",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-wolf-body",
+  display: "swap",
+});
+
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const cinzelDecorative = Cinzel_Decorative({
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
+  variable: "--font-mx-display",
+  display: "swap",
+});
+
+const bodoniModa = Bodoni_Moda({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["italic", "normal"],
+  variable: "--font-mx-accent",
   display: "swap",
 });
 
@@ -49,11 +95,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mughal Xpress | Explore Biryani & Indian Food",
-    template: "%s | Mughal Xpress",
+    default: "WOLFI'S Den | Bold Brews, Shakes & Drinks",
+    template: "%s | WOLFI'S Den",
   },
   description:
-    "Explore the Mughal Xpress menu featuring biryani, chicken starters, mutton specials, seafood, vegetarian favourites and more.",
+    "Step into WOLFI'S Den for bold cold brews, thick shakes, and late-night pours. Also explore Mughal Xpress for authentic biryanis and Indian favourites.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -62,20 +108,20 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Mughal Xpress | Explore Biryani & Indian Food",
+    title: "WOLFI'S Den | Bold Brews, Shakes & Drinks",
     description:
-      "Explore the Mughal Xpress menu featuring biryani, chicken starters, mutton specials, seafood, vegetarian favourites and more.",
+      "Bold brews, thick dark shakes, and late-night pours at WOLFI'S Den. Explore Mughal Xpress for authentic biryanis and starters.",
     url: SITE_URL,
-    siteName: "Mughal Xpress",
+    siteName: "WOLFI'S Den",
     type: "website",
-    images: [{ url: DEFAULT_OG_IMAGE, alt: "Mughal Xpress Biryani" }],
+    images: [{ url: "/images/dd-hero-section/devils-cold-brew.webp", alt: "WOLFI'S Den Cold Brew" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mughal Xpress | Explore Biryani & Indian Food",
+    title: "WOLFI'S Den | Bold Brews, Shakes & Drinks",
     description:
-      "Explore the Mughal Xpress menu featuring biryani, chicken starters, mutton specials, seafood, vegetarian favourites and more.",
-    images: [DEFAULT_OG_IMAGE],
+      "Bold brews, thick dark shakes, and late-night pours at WOLFI'S Den.",
+    images: ["/images/dd-hero-section/devils-cold-brew.webp"],
   },
 };
 
@@ -85,8 +131,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${autourOne.variable} ${plusJakarta.variable} ${caveat.variable}`}>
-      <body className="min-h-screen antialiased selection:bg-[#641B2B] selection:text-[#FFF9F0]">
+    <html
+      lang="en"
+      className={`${autourOne.variable} ${plusJakarta.variable} ${caveat.variable} ${unifraktur.variable} ${pirataOne.variable} ${montserrat.variable} ${cinzelDecorative.variable} ${bodoniModa.variable}`}
+    >
+      <body className="min-h-screen antialiased selection:bg-[#F30805] selection:text-[#F6EFE3]">
+        <MughalThemeToggle />
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebSiteSchema()} />
         <LenisProvider>

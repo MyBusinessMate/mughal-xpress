@@ -58,7 +58,7 @@ export function ProductBottomSheet({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-[#32151D]/65 backdrop-blur-xs"
+          className="fixed inset-0 bg-[#000000]/65 backdrop-blur-xs"
         />
 
         {/* Floating Close Button Above Sheet */}
@@ -69,7 +69,7 @@ export function ProductBottomSheet({
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.8 }}
-          className="relative z-20 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#32151D] text-[#FFF9F0] shadow-xl transition hover:bg-[#641B2B]"
+          className="relative z-20 mb-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#000000] text-[#F6EFE3] shadow-xl transition hover:bg-[#F30805]"
         >
           <X className="h-5 w-5" />
         </motion.button>
@@ -82,12 +82,12 @@ export function ProductBottomSheet({
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
           transition={{ duration: 0.24, ease: "easeOut" }}
-          className="relative z-10 flex max-h-[82vh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] bg-[#F2E7D5] text-[#32151D] shadow-2xl sm:rounded-[28px]"
+          className="relative z-10 flex max-h-[82vh] w-full max-w-lg flex-col overflow-hidden rounded-t-[28px] bg-[#EDE0CB] text-[#000000] shadow-2xl sm:rounded-[28px]"
         >
           <div className="flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
             {/* Layered Dish Hero Card */}
-            <div className="overflow-hidden rounded-[20px] border border-[#DCC9B8] bg-[#FFF9F0] p-3 shadow-sm">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#F2E7D5]">
+            <div className="overflow-hidden rounded-[20px] border border-[#D4AF37] bg-[#F6EFE3] p-3 shadow-sm">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#EDE0CB]">
                 <img src={dish.image} alt={dish.name} className="h-full w-full object-cover" />
               </div>
 
@@ -99,7 +99,7 @@ export function ProductBottomSheet({
                       {dish.categoryLabel}
                     </span>
                   </div>
-                  <h3 className="mt-1 font-display text-xl font-extrabold text-[#32151D]">
+                  <h3 className="mt-1 font-display text-xl font-extrabold text-[#000000]">
                     {dish.name}
                   </h3>
                 </div>
@@ -109,15 +109,15 @@ export function ProductBottomSheet({
                     type="button"
                     onClick={() => toggleSave(dish.id)}
                     aria-label={saved ? "Remove from saved" : "Save dish"}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#641B2B]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37] bg-[#F6EFE3] text-[#F30805]"
                   >
-                    <Heart className={`h-4 w-4 ${saved ? "fill-[#641B2B]" : ""}`} />
+                    <Heart className={`h-4 w-4 ${saved ? "fill-[#F30805]" : ""}`} />
                   </button>
                   <button
                     type="button"
                     onClick={handleShare}
                     aria-label="Share dish"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37] bg-[#F6EFE3] text-[#000000]"
                   >
                     <Share2 className="h-4 w-4" />
                   </button>
@@ -131,13 +131,13 @@ export function ProductBottomSheet({
 
             {/* Layered Portion Selection Card (Radio Rows) */}
             {dish.portions && (
-              <div className="rounded-[20px] border border-[#DCC9B8] bg-[#FFF9F0] p-4 shadow-sm">
-                <p className="font-display text-sm font-extrabold text-[#32151D]">
+              <div className="rounded-[20px] border border-[#D4AF37] bg-[#F6EFE3] p-4 shadow-sm">
+                <p className="font-display text-sm font-extrabold text-[#000000]">
                   Portion Size
                 </p>
                 <p className="text-[11px] text-[#765D5D]">Required • Select any 1 option</p>
 
-                <div className="mt-3 divide-y divide-[#DCC9B8]/60">
+                <div className="mt-3 divide-y divide-[#D4AF37]/60">
                   {dish.portions.map((p, idx) => {
                     const selected = portionIdx === idx;
                     return (
@@ -147,20 +147,20 @@ export function ProductBottomSheet({
                         onClick={() => setPortionIdx(idx)}
                         className="flex w-full items-center justify-between py-3 text-left"
                       >
-                        <span className="font-display text-sm font-bold text-[#32151D]">
+                        <span className="font-display text-sm font-bold text-[#000000]">
                           {p.label}
                         </span>
                         <div className="flex items-center gap-3">
-                          <span className="font-display text-sm font-extrabold text-[#641B2B]">
+                          <span className="font-display text-sm font-extrabold text-[#F30805]">
                             ₹{p.price}
                           </span>
                           <span
                             className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
-                              selected ? "border-[#641B2B]" : "border-[#DCC9B8]"
+                              selected ? "border-[#F30805]" : "border-[#D4AF37]"
                             }`}
                           >
                             {selected && (
-                              <span className="h-2.5 w-2.5 rounded-full bg-[#641B2B]" />
+                              <span className="h-2.5 w-2.5 rounded-full bg-[#F30805]" />
                             )}
                           </span>
                         </div>
@@ -173,26 +173,26 @@ export function ProductBottomSheet({
           </div>
 
           {/* Sticky Bottom Action Bar */}
-          <div className="border-t border-[#DCC9B8] bg-[#FFF9F0] px-4 pt-3 pb-safe sm:px-5 sm:pb-4">
+          <div className="border-t border-[#D4AF37] bg-[#F6EFE3] px-4 pt-3 pb-safe sm:px-5 sm:pb-4">
             <div className="flex items-center gap-3">
               {/* Quantity Stepper */}
-              <div className="flex items-center gap-2 rounded-[14px] border border-[#641B2B]/30 bg-[#FFF9F0] px-2.5 py-2">
+              <div className="flex items-center gap-2 rounded-[14px] border border-[#F30805]/30 bg-[#F6EFE3] px-2.5 py-2">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#641B2B] hover:bg-[#F2E7D5]"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#F30805] hover:bg-[#EDE0CB]"
                 >
                   <Minus className="h-4 w-4" />
                 </button>
-                <span className="w-5 text-center font-display text-sm font-extrabold text-[#32151D]">
+                <span className="w-5 text-center font-display text-sm font-extrabold text-[#000000]">
                   {qty}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQty((q) => q + 1)}
                   aria-label="Increase quantity"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#641B2B] hover:bg-[#F2E7D5]"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#F30805] hover:bg-[#EDE0CB]"
                 >
                   <Plus className="h-4 w-4" />
                 </button>
@@ -202,7 +202,7 @@ export function ProductBottomSheet({
               <Link
                 href={`/menu/${dish.category}/${dish.slug}`}
                 onClick={onClose}
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#641B2B] px-5 py-3.5 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase shadow-md transition hover:bg-[#8E3347]"
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-[14px] bg-[#F30805] px-5 py-3.5 font-display text-xs font-extrabold tracking-wider text-[#F6EFE3] uppercase shadow-md transition hover:bg-[#C90603]"
               >
                 View Dish Details • ₹{totalPrice}
               </Link>

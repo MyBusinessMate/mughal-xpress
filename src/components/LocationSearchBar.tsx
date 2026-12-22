@@ -47,20 +47,20 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
     : [];
 
   return (
-    <section className="border-b border-[#DCC9B8] bg-[#FFF9F0]/70 py-3">
+    <section className="border-b border-[#D4AF37] bg-[#F6EFE3]/70 py-3">
       <div
         ref={containerRef}
         className="relative mx-auto flex max-w-[1320px] items-center gap-2.5 px-4 sm:gap-3 sm:px-6 lg:px-8"
       >
         {/* Location (Desktop/Tablet) */}
-        <div className="hidden shrink-0 items-center gap-2 rounded-full border border-[#DCC9B8] bg-[#FFF9F0] px-4 py-2.5 text-xs font-semibold text-[#32151D] sm:flex">
-          <MapPin className="h-4 w-4 text-[#641B2B]" />
+        <div className="hidden shrink-0 items-center gap-2 rounded-full border border-[#D4AF37] bg-[#F6EFE3] px-4 py-2.5 text-xs font-semibold text-[#000000] sm:flex">
+          <MapPin className="h-4 w-4 text-[#F30805]" />
           <span>{SITE_CONFIG.location.address || "Mughal Xpress Kitchen"}</span>
         </div>
 
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#641B2B]" />
+          <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#F30805]" />
           <input
             ref={inputRef}
             type="search"
@@ -72,14 +72,14 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
             }}
             placeholder={PROMPTS[promptIdx]}
             aria-label="Search dishes"
-            className="w-full rounded-full border border-[#DCC9B8] bg-[#FFF9F0] py-2.5 pr-9 pl-10 text-sm text-[#32151D] shadow-xs placeholder:text-[#765D5D] focus:border-[#641B2B] focus:outline-none"
+            className="w-full rounded-full border border-[#D4AF37] bg-[#F6EFE3] py-2.5 pr-9 pl-10 text-sm text-[#000000] shadow-xs placeholder:text-[#765D5D] focus:border-[#F30805] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-[#765D5D] hover:text-[#32151D]"
+              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-[#765D5D] hover:text-[#000000]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -92,12 +92,12 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
           role="switch"
           aria-checked={vegOnly}
           onClick={() => setVegOnly((v) => !v)}
-          className="inline-flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl border border-[#DCC9B8] bg-[#FFF9F0] px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-[#32151D] uppercase shadow-xs transition hover:border-[#641B2B] sm:flex-row sm:gap-2.5 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs sm:tracking-normal sm:normal-case"
+          className="inline-flex shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl border border-[#D4AF37] bg-[#F6EFE3] px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-[#000000] uppercase shadow-xs transition hover:border-[#F30805] sm:flex-row sm:gap-2.5 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-xs sm:tracking-normal sm:normal-case"
         >
           <span>Veg</span>
           <span
             className={`relative inline-flex h-4 w-8 shrink-0 items-center rounded-full transition-colors duration-200 sm:h-5 sm:w-9 ${
-              vegOnly ? "bg-emerald-700" : "bg-[#DCC9B8]"
+              vegOnly ? "bg-emerald-700" : "bg-[#D4AF37]"
             }`}
           >
             <span
@@ -110,15 +110,15 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
 
         {/* Live Search Dropdown */}
         {focused && trimmed.length > 0 && (
-          <div className="absolute top-full right-4 left-4 z-30 mt-2 overflow-hidden rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] shadow-xl sm:right-6 sm:left-6 lg:right-8 lg:left-8">
+          <div className="absolute top-full right-4 left-4 z-30 mt-2 overflow-hidden rounded-[22px] border border-[#D4AF37] bg-[#F6EFE3] shadow-xl sm:right-6 sm:left-6 lg:right-8 lg:left-8">
             {results.length > 0 ? (
-              <ul className="divide-y divide-[#DCC9B8]/60">
+              <ul className="divide-y divide-[#D4AF37]/60">
                 {results.map((dish) => (
                   <li key={dish.id}>
                     <Link
                       href={`/menu/${dish.category}/${dish.slug}`}
                       onClick={() => setFocused(false)}
-                      className="flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-[#F2E7D5]/60"
+                      className="flex items-center justify-between gap-4 px-4 py-3 transition hover:bg-[#EDE0CB]/60"
                     >
                       <div className="flex items-center gap-3">
                         <img
@@ -129,14 +129,14 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
                         <div>
                           <div className="flex items-center gap-2">
                             <VegIndicator isVeg={dish.isVeg} />
-                            <span className="font-display text-sm font-bold text-[#32151D]">
+                            <span className="font-display text-sm font-bold text-[#000000]">
                               {dish.name}
                             </span>
                           </div>
                           <span className="text-xs text-[#765D5D]">{dish.categoryLabel}</span>
                         </div>
                       </div>
-                      <span className="font-display text-sm font-extrabold text-[#641B2B]">
+                      <span className="font-display text-sm font-extrabold text-[#F30805]">
                         ₹{dish.price}
                       </span>
                     </Link>
@@ -145,7 +145,7 @@ export function LocationSearchBar({ inputRef }: { inputRef?: React.RefObject<HTM
               </ul>
             ) : (
               <div className="p-6 text-center">
-                <p className="font-display text-sm font-bold text-[#32151D]">
+                <p className="font-display text-sm font-bold text-[#000000]">
                   No dishes matched &ldquo;{query}&rdquo;
                 </p>
                 <p className="mt-1 text-xs text-[#765D5D]">

@@ -8,13 +8,13 @@ import { JsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms & Conditions | Mughal Xpress",
   description:
-    "Read the Terms and Conditions for using the Mughal Xpress and Devil's Den website.",
+    "Read the Terms and Conditions for using the Mughal Xpress and WOLFI'S DEN website.",
   path: "/terms-and-conditions",
 });
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -30,20 +30,20 @@ export default function TermsAndConditionsPage() {
           Last updated: {new Date().getFullYear()}
         </p>
 
-        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#32151D]">
+        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#000000]">
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-[#641B2B]">
+            <h2 className="font-display text-xl font-bold text-[#F30805]">
               1. Menu &amp; Pricing Information
             </h2>
             <p>
               Dish descriptions, imagery, and pricing displayed on Mughal Xpress and
-              Devil&apos;s Den are for informational and discovery purposes and may vary by
+              Wolfi&apos;s Den are for informational and discovery purposes and may vary by
               availability or delivery partner.
             </p>
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-[#641B2B]">
+            <h2 className="font-display text-xl font-bold text-[#F30805]">
               2. External Ordering
             </h2>
             <p>
@@ -54,11 +54,11 @@ export default function TermsAndConditionsPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-[#641B2B]">
+            <h2 className="font-display text-xl font-bold text-[#F30805]">
               3. Intellectual Property
             </h2>
             <p>
-              All Mughal Xpress and Devil&apos;s Den brand names, photography, and custom
+              All Mughal Xpress and Wolfi&apos;s Den brand names, photography, and custom
               designs on this website remain the property of Mughal Xpress.
             </p>
           </section>

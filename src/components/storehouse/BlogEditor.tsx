@@ -180,7 +180,7 @@ export function BlogEditor({ mode, postId }: BlogEditorProps) {
               value={title}
               onChange={(e) => handleTitleChange(e.target.value)}
               placeholder="Enter your blog headline..."
-              className="w-full rounded-md border border-[#EAEAEA] px-3.5 py-2.5 text-base font-medium text-[#111111] focus:border-[#641B2B] focus:outline-none"
+              className="w-full rounded-md border border-[#EAEAEA] px-3.5 py-2.5 text-base font-medium text-[#111111] focus:border-[#F30805] focus:outline-none"
             />
 
             {/* Simple Toolbar + Preview Toggle */}
@@ -217,7 +217,7 @@ export function BlogEditor({ mode, postId }: BlogEditorProps) {
                 onClick={() => setPreviewMode((p) => !p)}
                 className={`rounded-md px-3 py-1 text-xs font-medium ${
                   previewMode
-                    ? "bg-[#641B2B] text-white"
+                    ? "bg-[#F30805] text-white"
                     : "border border-[#EAEAEA] text-[#2F3437]"
                 }`}
               >
@@ -236,7 +236,7 @@ export function BlogEditor({ mode, postId }: BlogEditorProps) {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Write your blog post here..."
-                className="w-full rounded-md border border-[#EAEAEA] p-3.5 text-sm leading-relaxed text-[#2F3437] focus:border-[#641B2B] focus:outline-none"
+                className="w-full rounded-md border border-[#EAEAEA] p-3.5 text-sm leading-relaxed text-[#2F3437] focus:border-[#F30805] focus:outline-none"
               />
             )}
           </div>
@@ -281,7 +281,7 @@ export function BlogEditor({ mode, postId }: BlogEditorProps) {
               <button
                 type="button"
                 onClick={() => handleSave("published")}
-                className="w-full rounded-md bg-[#641B2B] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#4e1421]"
+                className="w-full rounded-md bg-[#F30805] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#4e1421]"
               >
                 Publish
               </button>
@@ -298,7 +298,7 @@ export function BlogEditor({ mode, postId }: BlogEditorProps) {
           {/* Card 2: Cover Image */}
           <div className="rounded-lg border border-[#EAEAEA] bg-white p-5 space-y-3">
             <h2 className="text-sm font-semibold text-[#111111]">Cover Image</h2>
-            <label className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-[#CCCCCC] bg-[#F7F6F3] p-4 text-center text-xs text-[#787774] hover:border-[#641B2B]">
+            <label className="flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-[#CCCCCC] bg-[#F7F6F3] p-4 text-center text-xs text-[#787774] hover:border-[#F30805]">
               <span>Drop image or click to upload</span>
               <span className="mt-0.5 text-[10px]">1200 × 630 recommended</span>
               <input
@@ -428,7 +428,7 @@ export function BlogEditor({ mode, postId }: BlogEditorProps) {
               <button
                 type="button"
                 onClick={handleApplyRawMarkdown}
-                className="rounded-md bg-[#641B2B] px-4 py-2 text-xs font-medium text-white"
+                className="rounded-md bg-[#F30805] px-4 py-2 text-xs font-medium text-white"
               >
                 Import Markdown
               </button>

@@ -50,7 +50,7 @@ export default function StorehouseBlogListPage() {
         </div>
         <Link
           href="/storehouse/blogs/new"
-          className="inline-flex items-center justify-center rounded-md bg-[#641B2B] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#4e1421]"
+          className="inline-flex items-center justify-center rounded-md bg-[#F30805] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#4e1421]"
         >
           + New Blog Post
         </Link>
@@ -63,7 +63,7 @@ export default function StorehouseBlogListPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by headline..."
-          className="w-full rounded-md border border-[#EAEAEA] bg-white px-3 py-2 text-xs focus:border-[#641B2B] focus:outline-none sm:w-64"
+          className="w-full rounded-md border border-[#EAEAEA] bg-white px-3 py-2 text-xs focus:border-[#F30805] focus:outline-none sm:w-64"
         />
         <div className="flex rounded-md border border-[#EAEAEA] bg-white p-0.5 text-xs">
           {(["all", "draft", "published"] as const).map((tab) => (
@@ -73,7 +73,7 @@ export default function StorehouseBlogListPage() {
               onClick={() => setStatusFilter(tab)}
               className={`rounded px-3 py-1.5 font-medium capitalize ${
                 statusFilter === tab
-                  ? "bg-[#641B2B] text-white"
+                  ? "bg-[#F30805] text-white"
                   : "text-[#787774] hover:text-[#111111]"
               }`}
             >

@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { Home, UtensilsCrossed, Tag, Flame, Heart } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Home", href: "/", icon: Home },
+  { label: "Mughal", href: "/mughal-xpress", icon: Home },
   { label: "Menu", href: "/menu", icon: UtensilsCrossed },
   { label: "Offers", href: "/offers", icon: Tag },
-  { label: "Devil's Den", href: "/devils-den", icon: Flame },
+  { label: "WOLFI'S", href: "/", icon: Flame },
   { label: "Saved", href: "/saved", icon: Heart },
 ];
 
@@ -23,7 +23,7 @@ export function MobileBottomNav() {
     >
       <nav
         aria-label="Mobile bottom navigation"
-        className="pointer-events-auto mx-auto grid h-[62px] max-w-md grid-cols-5 items-center rounded-full border border-[#DCC9B8] bg-[#FFF8EE]/95 px-2 shadow-[0_8px_24px_rgba(50,21,29,0.12)] backdrop-blur-md"
+        className="pointer-events-auto mx-auto grid h-[62px] max-w-md grid-cols-5 items-center rounded-full border border-[#D4AF37] bg-[#FFF8EE]/95 px-2 shadow-[0_8px_24px_rgba(50,21,29,0.12)] backdrop-blur-md"
       >
         {NAV_ITEMS.map(({ label, href, icon: Icon }) => {
           const isActive =
@@ -39,7 +39,7 @@ export function MobileBottomNav() {
               className={`relative flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-full px-1 transition-colors focus-visible:outline-2 focus-visible:outline-[#681B30] ${
                 isActive
                   ? "text-[#681B30]"
-                  : "text-[#765D5D] hover:text-[#32151D] active:text-[#681B30]"
+                  : "text-[#765D5D] hover:text-[#000000] active:text-[#681B30]"
               }`}
             >
               {isActive && (

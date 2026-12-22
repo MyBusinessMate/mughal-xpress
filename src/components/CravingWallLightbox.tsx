@@ -50,10 +50,10 @@ export function CravingWallLightbox() {
     <section className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#641B2B] uppercase">
+          <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#F30805] uppercase">
             The Craving Wall
           </span>
-          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#32151D] sm:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#000000] sm:text-4xl">
             Made To Be Craved.
           </h2>
         </div>
@@ -68,7 +68,7 @@ export function CravingWallLightbox() {
               key={idx}
               type="button"
               onClick={() => setSelected(item)}
-              className={`group relative block w-full overflow-hidden rounded-[8px] border-[6px] border-[#32151D] bg-[#32151D] p-1 text-left shadow-xl transition-transform duration-300 ${tilt}`}
+              className={`group relative block w-full overflow-hidden rounded-[8px] border-[6px] border-[#000000] bg-[#000000] p-1 text-left shadow-xl transition-transform duration-300 ${tilt}`}
             >
               <img
                 src={item.src}
@@ -77,7 +77,7 @@ export function CravingWallLightbox() {
                 className="aspect-[4/3] w-full rounded-[4px] object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="px-2 pt-2.5 pb-1.5">
-                <span className="font-hand text-lg font-bold text-[#FFF9F0]">
+                <span className="font-hand text-lg font-bold text-[#F6EFE3]">
                   {item.caption}
                 </span>
               </div>
@@ -92,17 +92,17 @@ export function CravingWallLightbox() {
           role="dialog"
           aria-modal="true"
           onClick={() => setSelected(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#32151D]/90 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/90 p-4 backdrop-blur-sm"
         >
           <div
-            className="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-[22px] bg-[#FFF9F0]"
+            className="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-[22px] bg-[#F6EFE3]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelected(null)}
               aria-label="Close lightbox"
-              className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#32151D] text-[#FFF9F0]"
+              className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#000000] text-[#F6EFE3]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -111,8 +111,8 @@ export function CravingWallLightbox() {
               alt={selected.alt}
               className="max-h-[80vh] w-full object-contain"
             />
-            <div className="bg-[#FFF9F0] px-5 py-3">
-              <p className="font-display text-xs font-extrabold tracking-[0.18em] text-[#641B2B] uppercase">
+            <div className="bg-[#F6EFE3] px-5 py-3">
+              <p className="font-display text-xs font-extrabold tracking-[0.18em] text-[#F30805] uppercase">
                 {selected.caption}
               </p>
             </div>

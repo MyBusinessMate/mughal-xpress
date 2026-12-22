@@ -8,13 +8,13 @@ import { JsonLd } from "@/components/JsonLd";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy | Mughal Xpress",
   description:
-    "Read the Privacy Policy for Mughal Xpress and Devil's Den, including how browser storage and external ordering links are handled.",
+    "Read the Privacy Policy for Mughal Xpress and WOLFI'S DEN, including how browser storage and external ordering links are handled.",
   path: "/privacy-policy",
 });
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -30,9 +30,9 @@ export default function PrivacyPolicyPage() {
           Last updated: {new Date().getFullYear()}
         </p>
 
-        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#32151D]">
+        <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#000000]">
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-[#641B2B]">
+            <h2 className="font-display text-xl font-bold text-[#F30805]">
               1. Information We Collect
             </h2>
             <p>
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-[#641B2B]">
+            <h2 className="font-display text-xl font-bold text-[#F30805]">
               2. Browser Storage
             </h2>
             <p>
@@ -53,7 +53,7 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-2">
-            <h2 className="font-display text-xl font-bold text-[#641B2B]">
+            <h2 className="font-display text-xl font-bold text-[#F30805]">
               3. Third-Party Delivery Partners
             </h2>
             <p>

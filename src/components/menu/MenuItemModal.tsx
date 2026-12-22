@@ -34,7 +34,7 @@ export default function MenuItemModal({
     { name: "Zomato", color: "bg-[#E23744] text-white", url: SITE_CONFIG.ordering.zomatoUrl },
     { name: "Swiggy", color: "bg-[#FC8019] text-white", url: SITE_CONFIG.ordering.swiggyUrl },
     { name: "Magicpin", color: "bg-[#6C2BD9] text-white", url: SITE_CONFIG.ordering.otherDeliveryUrl },
-    { name: "Toing", color: "bg-[#3D101C] text-[#FFF9F0]", url: SITE_CONFIG.ordering.otherDeliveryUrl },
+    { name: "Toing", color: "bg-[#000000] text-[#F6EFE3]", url: SITE_CONFIG.ordering.otherDeliveryUrl },
   ];
 
   return (
@@ -49,18 +49,18 @@ export default function MenuItemModal({
         className="fixed inset-0 bg-black/75 backdrop-blur-xs"
       />
 
-      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-t-[24px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 text-[#32151D] shadow-2xl pb-safe sm:rounded-[24px]">
+      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-t-[24px] border border-[#D4AF37] bg-[#F6EFE3] p-6 text-[#000000] shadow-2xl pb-safe sm:rounded-[24px]">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close dish modal"
-          className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#32151D] text-[#FFF9F0] transition hover:bg-[#641B2B]"
+          className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#000000] text-[#F6EFE3] transition hover:bg-[#F30805]"
         >
           <X className="h-4 w-4" />
         </button>
 
         {item.image && (
-          <div className="mb-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-[#DCC9B8] bg-[#F2E7D5]">
+          <div className="mb-4 aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-[#D4AF37] bg-[#EDE0CB]">
             <img
               src={item.image}
               alt={item.name}
@@ -70,20 +70,20 @@ export default function MenuItemModal({
         )}
 
         <div className="pr-10">
-          <span className="font-display text-[11px] font-extrabold tracking-widest text-[#641B2B] uppercase">
+          <span className="font-display text-[11px] font-extrabold tracking-widest text-[#F30805] uppercase">
             {categoryName} {bookPage ? `• Page ${bookPage}` : ""}
           </span>
-          <h3 className="mt-1 font-display text-2xl font-extrabold text-[#32151D]">
+          <h3 className="mt-1 font-display text-2xl font-extrabold text-[#000000]">
             {item.name}
           </h3>
           {price && (
-            <p className="mt-1 font-display text-lg font-extrabold text-[#641B2B]">
+            <p className="mt-1 font-display text-lg font-extrabold text-[#F30805]">
               {price}
             </p>
           )}
         </div>
 
-        <div className="mt-5 border-t border-[#DCC9B8] pt-4">
+        <div className="mt-5 border-t border-[#D4AF37] pt-4">
           <p className="font-display text-xs font-extrabold tracking-wider text-[#765D5D] uppercase">
             Order Now On
           </p>

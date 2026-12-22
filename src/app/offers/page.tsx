@@ -19,7 +19,7 @@ export default function OffersPage() {
   const activeOffers = SITE_CONFIG.offers.filter((o) => o.active);
 
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -30,7 +30,7 @@ export default function OffersPage() {
 
       <main className="mx-auto max-w-[1320px] space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         <div>
-          <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#641B2B] uppercase">
+          <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#F30805] uppercase">
             Promotions
           </span>
           <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -42,9 +42,9 @@ export default function OffersPage() {
           {activeOffers.map((offer) => (
             <div
               key={offer.id}
-              className="rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] p-6"
+              className="rounded-[22px] border border-[#D4AF37] bg-[#F6EFE3] p-6"
             >
-              <div className="flex items-center gap-2 text-[#641B2B]">
+              <div className="flex items-center gap-2 text-[#F30805]">
                 <Tag className="h-4 w-4" />
                 <span className="font-display text-xs font-extrabold tracking-widest uppercase">
                   {offer.code}

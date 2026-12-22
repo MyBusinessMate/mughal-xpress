@@ -66,7 +66,7 @@ export default function StorehouseMenuBookPage() {
             onClick={() => setSelectedPage(p)}
             className={`rounded-md px-3 py-1.5 text-xs font-medium ${
               safePage === p
-                ? "bg-[#641B2B] text-white"
+                ? "bg-[#F30805] text-white"
                 : "border border-[#EAEAEA] bg-white text-[#2F3437] hover:bg-[#F7F6F3]"
             }`}
           >

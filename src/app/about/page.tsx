@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -37,7 +37,7 @@ export default function AboutPage() {
 
       <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
-          <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#641B2B] uppercase">
+          <span className="font-display text-xs font-extrabold tracking-[0.2em] text-[#F30805] uppercase">
             Our Story
           </span>
           <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -58,8 +58,8 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-12 grid gap-8 md:grid-cols-2">
-          <div className="rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-extrabold text-[#32151D]">
+          <div className="rounded-[22px] border border-[#D4AF37] bg-[#F6EFE3] p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-extrabold text-[#000000]">
               Food Philosophy
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#765D5D] sm:text-base">
@@ -68,8 +68,8 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-[22px] border border-[#DCC9B8] bg-[#FFF9F0] p-6 sm:p-8">
-            <h2 className="font-display text-2xl font-extrabold text-[#32151D]">
+          <div className="rounded-[22px] border border-[#D4AF37] bg-[#F6EFE3] p-6 sm:p-8">
+            <h2 className="font-display text-2xl font-extrabold text-[#000000]">
               Behind The Kitchen
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#765D5D] sm:text-base">
@@ -82,13 +82,13 @@ export default function AboutPage() {
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href="/menu"
-            className="inline-flex items-center gap-2 rounded-full bg-[#641B2B] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase hover:bg-[#8E3347]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#F30805] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#F6EFE3] uppercase hover:bg-[#C90603]"
           >
             Explore The Menu <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full border border-[#641B2B] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase hover:bg-[#FFF9F0]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#F30805] px-6 py-3 font-display text-xs font-extrabold tracking-wider text-[#F30805] uppercase hover:bg-[#F6EFE3]"
           >
             Find Us
           </Link>

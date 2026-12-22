@@ -11,11 +11,11 @@ export function VegIndicator({ isVeg }: { isVeg: boolean }) {
       title={isVeg ? "Vegetarian" : "Non-Vegetarian"}
       aria-label={isVeg ? "Vegetarian" : "Non-Vegetarian"}
       className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border ${
-        isVeg ? "border-emerald-700" : "border-[#8E3347]"
+        isVeg ? "border-emerald-700" : "border-[#C90603]"
       }`}
     >
       <span
-        className={`h-2 w-2 rounded-full ${isVeg ? "bg-emerald-700" : "bg-[#8E3347]"}`}
+        className={`h-2 w-2 rounded-full ${isVeg ? "bg-emerald-700" : "bg-[#C90603]"}`}
       />
     </span>
   );
@@ -40,15 +40,15 @@ export function ProductCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-[16px] border border-[#DCC9B8] bg-[#FFF9F0] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-[16px] border border-[#D4AF37] bg-[#F6EFE3] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${
         !dish.available ? "opacity-75" : ""
       }`}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#FFF9F0] p-3">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6EFE3] p-3">
         {/* Signature Burgundy Top-Left Corner Accent */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-6 -left-6 z-10 h-20 w-20 rounded-full bg-[#641B2B]"
+          className="pointer-events-none absolute -top-6 -left-6 z-10 h-20 w-20 rounded-full bg-[#F30805]"
         />
 
         <Link href={href} className="relative z-0 block h-full w-full">
@@ -66,13 +66,13 @@ export function ProductCard({
           type="button"
           onClick={() => toggleSave(dish.id)}
           aria-label={saved ? `Remove ${dish.name} from saved` : `Save ${dish.name}`}
-          className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF9F0]/90 text-[#641B2B] shadow-sm backdrop-blur-sm transition hover:scale-105"
+          className="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F6EFE3]/90 text-[#F30805] shadow-sm backdrop-blur-sm transition hover:scale-105"
         >
-          <Heart className={`h-4 w-4 ${saved ? "fill-[#641B2B]" : ""}`} />
+          <Heart className={`h-4 w-4 ${saved ? "fill-[#F30805]" : ""}`} />
         </button>
 
         {!dish.available && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-[#32151D] px-3 py-1 text-[11px] font-bold text-[#FFF9F0] uppercase">
+          <span className="absolute bottom-3 left-3 rounded-full bg-[#000000] px-3 py-1 text-[11px] font-bold text-[#F6EFE3] uppercase">
             Currently Unavailable
           </span>
         )}
@@ -88,7 +88,7 @@ export function ProductCard({
               </span>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-display text-sm font-extrabold text-[#641B2B]">
+              <span className="font-display text-sm font-extrabold text-[#F30805]">
                 {priceDisplay}
               </span>
               {dish.originalPrice && dish.originalPrice > dish.price && (
@@ -100,7 +100,7 @@ export function ProductCard({
           </div>
 
           <Link href={href} className="mt-2 block">
-            <h3 className="line-clamp-1 font-display text-base font-bold text-[#32151D] transition-colors group-hover:text-[#641B2B] sm:text-lg">
+            <h3 className="line-clamp-1 font-display text-base font-bold text-[#000000] transition-colors group-hover:text-[#F30805] sm:text-lg">
               {dish.name}
             </h3>
           </Link>
@@ -118,14 +118,14 @@ export function ProductCard({
               type="button"
               disabled={!dish.available}
               onClick={() => onQuickView(dish)}
-              className="inline-flex flex-1 items-center justify-center rounded-full bg-[#641B2B] px-4 py-2 font-display text-xs font-bold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347] disabled:cursor-not-allowed disabled:bg-[#DCC9B8] disabled:text-[#765D5D]"
+              className="inline-flex flex-1 items-center justify-center rounded-full bg-[#F30805] px-4 py-2 font-display text-xs font-bold tracking-wider text-[#F6EFE3] uppercase transition hover:bg-[#C90603] disabled:cursor-not-allowed disabled:bg-[#D4AF37] disabled:text-[#765D5D]"
             >
               {dish.available ? "View Options" : "Unavailable"}
             </button>
           ) : (
             <Link
               href={href}
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#641B2B] px-4 py-2 font-display text-xs font-bold tracking-wider text-[#FFF9F0] uppercase transition hover:bg-[#8E3347]"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#F30805] px-4 py-2 font-display text-xs font-bold tracking-wider text-[#F6EFE3] uppercase transition hover:bg-[#C90603]"
             >
               View Dish
               <ArrowUpRight className="h-3.5 w-3.5" />

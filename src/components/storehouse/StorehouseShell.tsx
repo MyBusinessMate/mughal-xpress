@@ -181,7 +181,7 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
       <div className="space-y-6">
         <div className="flex items-center justify-between px-4">
           <Link href="/storehouse" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#641B2B] text-xs font-bold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#F30805] text-xs font-bold text-white">
               SH
             </span>
             {!collapsed && (
@@ -223,7 +223,7 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-3 rounded-md px-2.5 py-2 text-sm transition-colors ${
                   active
-                    ? "bg-[#641B2B] font-medium text-white"
+                    ? "bg-[#F30805] font-medium text-white"
                     : "text-[#2F3437] hover:bg-[#EAEAEA]/60"
                 }`}
                 title={collapsed ? item.label : undefined}
@@ -250,7 +250,7 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-3 rounded-md px-2.5 py-2 text-sm transition-colors ${
                   active
-                    ? "bg-[#641B2B] font-medium text-white"
+                    ? "bg-[#F30805] font-medium text-white"
                     : "text-[#2F3437] hover:bg-[#EAEAEA]/60"
                 }`}
                 title={collapsed ? item.label : undefined}
@@ -329,7 +329,7 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search dishes, blogs, categories..."
-                className="w-60 rounded-md border border-[#EAEAEA] bg-[#F7F6F3] px-3 py-1.5 text-xs text-[#2F3437] placeholder:text-[#787774] focus:border-[#641B2B] focus:bg-white focus:outline-none"
+                className="w-60 rounded-md border border-[#EAEAEA] bg-[#F7F6F3] px-3 py-1.5 text-xs text-[#2F3437] placeholder:text-[#787774] focus:border-[#F30805] focus:bg-white focus:outline-none"
               />
               {searchResults.length > 0 && (
                 <div className="absolute right-0 mt-1 w-72 rounded-lg border border-[#EAEAEA] bg-white p-1.5 shadow-sm">

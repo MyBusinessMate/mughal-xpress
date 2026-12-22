@@ -14,12 +14,12 @@ export function MughalFooter() {
     setOpenSection((prev) => (prev === key ? null : key));
 
   return (
-    <footer className="relative mt-16 overflow-hidden border-t border-[#DCC9B8] bg-[#FFF9F0] text-[#32151D]">
+    <footer className="relative mt-16 overflow-hidden border-t border-[#D4AF37] bg-[#F6EFE3] text-[#000000]">
       <div className="mx-auto max-w-[1360px] px-4 pt-12 pb-24 sm:px-6 lg:px-8 lg:pt-14 lg:pb-10">
         {/* MOBILE FOOTER (Centered Brand + 3 Plates + Accordions) */}
         <div className="md:hidden">
           <div className="text-center">
-            <p className="font-display text-3xl font-extrabold tracking-tight text-[#641B2B]">
+            <p className="font-display text-3xl font-extrabold tracking-tight text-[#F30805]">
               Mughal Xpress
             </p>
             <p className="mt-1 text-[10px] font-bold tracking-[0.24em] text-[#765D5D] uppercase">
@@ -29,11 +29,11 @@ export function MughalFooter() {
               Legendary biryanis, char-grilled starters, and bold flavours crafted to be craved.
             </p>
             <Link
-              href="/devils-den"
-              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#641B2B] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#FFF9F0] uppercase"
+              href="/wolfies-den"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#F30805] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#F6EFE3] uppercase"
             >
               <Flame className="h-3.5 w-3.5" />
-              Devil&apos;s Den
+              Wolfi&apos;s Den
             </Link>
           </div>
 
@@ -42,22 +42,22 @@ export function MughalFooter() {
             <img
               src={DISH_IMAGES.chickenTikka}
               alt="Chicken Tikka"
-              className="h-16 w-16 rounded-full border-2 border-[#DCC9B8] object-cover shadow"
+              className="h-16 w-16 rounded-full border-2 border-[#D4AF37] object-cover shadow"
             />
             <img
               src={DISH_IMAGES.chicken65Biryani}
               alt="Chicken 65 Biryani"
-              className="h-24 w-24 rounded-full border-2 border-[#DCC9B8] object-cover shadow-lg"
+              className="h-24 w-24 rounded-full border-2 border-[#D4AF37] object-cover shadow-lg"
             />
             <img
               src={DISH_IMAGES.butterGarlicNaan}
               alt="Butter Garlic Naan"
-              className="h-16 w-16 rounded-full border-2 border-[#DCC9B8] object-cover shadow"
+              className="h-16 w-16 rounded-full border-2 border-[#D4AF37] object-cover shadow"
             />
           </div>
 
           {/* Accordion Rows */}
-          <div className="divide-y divide-[#DCC9B8] border-y border-[#DCC9B8]">
+          <div className="divide-y divide-[#D4AF37] border-y border-[#D4AF37]">
             {[
               {
                 key: "about",
@@ -97,7 +97,7 @@ export function MughalFooter() {
                     type="button"
                     onClick={() => toggle(sec.key)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between py-3.5 text-left font-display text-xs font-extrabold tracking-widest text-[#641B2B] uppercase"
+                    className="flex w-full items-center justify-between py-3.5 text-left font-display text-xs font-extrabold tracking-widest text-[#F30805] uppercase"
                   >
                     <span>{sec.title}</span>
                     <ChevronDown
@@ -108,7 +108,7 @@ export function MughalFooter() {
                     <ul className="space-y-2 pb-3 text-xs text-[#765D5D]">
                       {sec.links.map((l) => (
                         <li key={l.href}>
-                          <Link href={l.href} className="hover:text-[#641B2B]">
+                          <Link href={l.href} className="hover:text-[#F30805]">
                             {l.label}
                           </Link>
                         </li>
@@ -125,7 +125,7 @@ export function MughalFooter() {
         <div className="hidden md:block">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
             <div className="space-y-3 lg:col-span-1">
-              <p className="font-display text-base font-extrabold text-[#32151D]">
+              <p className="font-display text-base font-extrabold text-[#000000]">
                 Mughal Xpress
               </p>
               <p className="text-xs leading-relaxed text-[#765D5D]">
@@ -133,31 +133,31 @@ export function MughalFooter() {
                 flavours crafted to be craved.
               </p>
               <Link
-                href="/devils-den"
+                href="/wolfies-den"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#0D0B0D] px-3.5 py-1.5 text-[11px] font-bold tracking-wider text-[#FF4545] uppercase transition hover:bg-[#300B15]"
               >
                 <Flame className="h-3.5 w-3.5" />
-                Devil&apos;s Den
+                Wolfi&apos;s Den
               </Link>
             </div>
 
             <div>
-              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#000000] uppercase">
                 About
               </h3>
               <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
                 <li>
-                  <Link href="/about" className="hover:text-[#641B2B]">
+                  <Link href="/about" className="hover:text-[#F30805]">
                     Our Story
                   </Link>
                 </li>
                 <li>
-                  <Link href="/offers" className="hover:text-[#641B2B]">
+                  <Link href="/offers" className="hover:text-[#F30805]">
                     Offers &amp; Coupons
                   </Link>
                 </li>
                 <li>
-                  <Link href="/saved" className="hover:text-[#641B2B]">
+                  <Link href="/saved" className="hover:text-[#F30805]">
                     Saved Dishes
                   </Link>
                 </li>
@@ -165,13 +165,13 @@ export function MughalFooter() {
             </div>
 
             <div>
-              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#000000] uppercase">
                 Menu
               </h3>
               <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
                 {CATEGORIES.slice(0, 5).map((cat) => (
                   <li key={cat.slug}>
-                    <Link href={`/menu/${cat.slug}`} className="hover:text-[#641B2B]">
+                    <Link href={`/menu/${cat.slug}`} className="hover:text-[#F30805]">
                       {cat.shortName}
                     </Link>
                   </li>
@@ -180,13 +180,13 @@ export function MughalFooter() {
             </div>
 
             <div>
-              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#000000] uppercase">
                 More
               </h3>
               <ul className="mt-3 space-y-2 text-xs text-[#765D5D]">
                 {CATEGORIES.slice(5).map((cat) => (
                   <li key={cat.slug}>
-                    <Link href={`/menu/${cat.slug}`} className="hover:text-[#641B2B]">
+                    <Link href={`/menu/${cat.slug}`} className="hover:text-[#F30805]">
                       {cat.shortName}
                     </Link>
                   </li>
@@ -195,7 +195,7 @@ export function MughalFooter() {
             </div>
 
             <div>
-              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#32151D] uppercase">
+              <h3 className="font-display text-xs font-extrabold tracking-wider text-[#000000] uppercase">
                 Connect
               </h3>
               <div className="mt-3 space-y-2 text-xs text-[#765D5D]">
@@ -205,7 +205,7 @@ export function MughalFooter() {
                 </p>
                 {SITE_CONFIG.location.hours && <p>{SITE_CONFIG.location.hours}</p>}
                 {SITE_CONFIG.location.phone && <p>{SITE_CONFIG.location.phone}</p>}
-                <Link href="/contact" className="inline-block font-bold text-[#641B2B] hover:underline">
+                <Link href="/contact" className="inline-block font-bold text-[#F30805] hover:underline">
                   Contact Us →
                 </Link>
               </div>
@@ -217,22 +217,22 @@ export function MughalFooter() {
               src={DISH_IMAGES.chicken65Biryani}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -top-6 left-12 z-10 h-20 w-20 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg"
+              className="pointer-events-none absolute -top-6 left-12 z-10 h-20 w-20 rounded-full border-2 border-[#F6EFE3] object-cover shadow-lg"
             />
             <img
               src={DISH_IMAGES.chickenTikka}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-4 -left-4 z-10 h-20 w-20 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg"
+              className="pointer-events-none absolute -bottom-4 -left-4 z-10 h-20 w-20 rounded-full border-2 border-[#F6EFE3] object-cover shadow-lg"
             />
             <img
               src={DISH_IMAGES.butterGarlicNaan}
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute -top-8 right-14 z-10 h-20 w-20 rounded-full border-2 border-[#FFF9F0] object-cover shadow-lg"
+              className="pointer-events-none absolute -top-8 right-14 z-10 h-20 w-20 rounded-full border-2 border-[#F6EFE3] object-cover shadow-lg"
             />
 
-            <p className="font-display text-[clamp(2.8rem,10.5vw,8.8rem)] leading-[0.88] font-black tracking-[-0.04em] text-[#641B2B] select-none">
+            <p className="font-display text-[clamp(2.8rem,10.5vw,8.8rem)] leading-[0.88] font-black tracking-[-0.04em] text-[#F30805] select-none">
               Mughal Xpress
             </p>
             <p className="font-hand mt-2 text-2xl font-bold text-[#765D5D]">
@@ -242,7 +242,7 @@ export function MughalFooter() {
         </div>
 
         {/* Bottom Bar with Social SVGs */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#DCC9B8] pt-6 text-xs text-[#765D5D] sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-[#D4AF37] pt-6 text-xs text-[#765D5D] sm:flex-row">
           <span>© {new Date().getFullYear()} Mughal Xpress. All rights reserved.</span>
           <div className="flex items-center gap-3">
             {[
@@ -252,7 +252,7 @@ export function MughalFooter() {
             ].map((soc) => (
               <span
                 key={soc.alt}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#DCC9B8] bg-[#FFF9F0] p-2 text-[#32151D] transition hover:border-[#641B2B]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4AF37] bg-[#F6EFE3] p-2 text-[#000000] transition hover:border-[#F30805]"
               >
                 {soc.alt === "X" ? (
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-label="X">
@@ -265,10 +265,10 @@ export function MughalFooter() {
             ))}
           </div>
           <div className="flex items-center gap-5">
-            <Link href="/terms-and-conditions" className="hover:text-[#641B2B]">
+            <Link href="/terms-and-conditions" className="hover:text-[#F30805]">
               Terms &amp; Conditions
             </Link>
-            <Link href="/privacy-policy" className="hover:text-[#641B2B]">
+            <Link href="/privacy-policy" className="hover:text-[#F30805]">
               Privacy Policy
             </Link>
           </div>

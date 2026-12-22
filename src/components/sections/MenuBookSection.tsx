@@ -52,7 +52,7 @@ export default function MenuBookSection({
         <section
           id="menu-book-section"
           suppressHydrationWarning
-          className="relative w-full h-screen bg-[#2A0B12] text-[#F8F5EE] select-none"
+          className="relative w-full h-screen bg-[#000000] text-[#F8F5EE] select-none"
         />
       ) : isMobile ? (
         <MobileMenuBook

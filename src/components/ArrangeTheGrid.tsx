@@ -92,26 +92,26 @@ export function ArrangeTheGrid() {
   };
 
   return (
-    <div className="grid items-center gap-8 rounded-[28px] bg-[#641B2B] p-6 text-[#FFF9F0] shadow-lg sm:p-10 lg:grid-cols-12">
+    <div className="grid items-center gap-8 rounded-[28px] bg-[#F30805] p-6 text-[#F6EFE3] shadow-lg sm:p-10 lg:grid-cols-12">
       <div className="space-y-4 lg:col-span-6">
         <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
           Got 10 Seconds? Earn Your Discount.
         </h2>
-        <p className="max-w-md text-sm text-[#F2E7D5]/90 sm:text-base">
+        <p className="max-w-md text-sm text-[#EDE0CB]/90 sm:text-base">
           Arrange the dishes. Complete the grid. Unlock your reward. Tap any tile next to the empty
           space to slide it into place.
         </p>
 
         {/* Stats & Controls */}
         <div className="flex flex-wrap items-center gap-4 pt-2">
-          <div className="rounded-[12px] bg-[#3D101C] px-4 py-2">
-            <span className="block text-[10px] font-bold tracking-wider text-[#DCC9B8] uppercase">
+          <div className="rounded-[12px] bg-[#000000] px-4 py-2">
+            <span className="block text-[10px] font-bold tracking-wider text-[#D4AF37] uppercase">
               Timer
             </span>
             <span className="font-display text-lg font-extrabold">{seconds}s</span>
           </div>
-          <div className="rounded-[12px] bg-[#3D101C] px-4 py-2">
-            <span className="block text-[10px] font-bold tracking-wider text-[#DCC9B8] uppercase">
+          <div className="rounded-[12px] bg-[#000000] px-4 py-2">
+            <span className="block text-[10px] font-bold tracking-wider text-[#D4AF37] uppercase">
               Progress
             </span>
             <span className="font-display text-lg font-extrabold">{progressPct}%</span>
@@ -119,7 +119,7 @@ export function ArrangeTheGrid() {
           <button
             type="button"
             onClick={handleStart}
-            className="inline-flex items-center gap-2 rounded-full bg-[#FFF9F0] px-5 py-2.5 font-display text-xs font-extrabold tracking-wider text-[#641B2B] uppercase transition hover:bg-[#F2E7D5]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#F6EFE3] px-5 py-2.5 font-display text-xs font-extrabold tracking-wider text-[#F30805] uppercase transition hover:bg-[#EDE0CB]"
           >
             {running ? <RotateCcw className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {running ? "Reset" : "Start"}
@@ -130,20 +130,20 @@ export function ArrangeTheGrid() {
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 rounded-[16px] border border-[#DCC9B8]/40 bg-[#3D101C] p-4"
+            className="mt-4 rounded-[16px] border border-[#D4AF37]/40 bg-[#000000] p-4"
           >
-            <p className="font-display text-sm font-extrabold text-[#FFF9F0]">
+            <p className="font-display text-sm font-extrabold text-[#F6EFE3]">
               Grid Completed in {seconds}s!
             </p>
-            <p className="mt-1 text-xs text-[#F2E7D5]/80">{offer.conditions}</p>
+            <p className="mt-1 text-xs text-[#EDE0CB]/80">{offer.conditions}</p>
             <div className="mt-3 flex items-center gap-3">
-              <code className="rounded-[8px] bg-[#641B2B] px-3 py-1.5 font-display text-sm font-extrabold tracking-widest text-[#FFF9F0]">
+              <code className="rounded-[8px] bg-[#F30805] px-3 py-1.5 font-display text-sm font-extrabold tracking-widest text-[#F6EFE3]">
                 {offer.code}
               </code>
               <button
                 type="button"
                 onClick={copyCode}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF9F0] px-3.5 py-1.5 text-xs font-bold text-[#641B2B]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F6EFE3] px-3.5 py-1.5 text-xs font-bold text-[#F30805]"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? "Copied" : "Copy"}
@@ -155,13 +155,13 @@ export function ArrangeTheGrid() {
 
       {/* 3x3 Sliding Grid */}
       <div className="flex justify-center lg:col-span-6">
-        <div className="grid w-full max-w-[320px] grid-cols-3 gap-2 rounded-[22px] bg-[#3D101C] p-3 shadow-inner">
+        <div className="grid w-full max-w-[320px] grid-cols-3 gap-2 rounded-[22px] bg-[#000000] p-3 shadow-inner">
           {board.map((tile, idx) => {
             if (tile === 8) {
               return (
                 <div
                   key="empty"
-                  className="aspect-square rounded-[10px] border border-dashed border-[#8E3347]/60 bg-[#641B2B]/30"
+                  className="aspect-square rounded-[10px] border border-dashed border-[#C90603]/60 bg-[#F30805]/30"
                 />
               );
             }
@@ -173,7 +173,7 @@ export function ArrangeTheGrid() {
                 type="button"
                 onClick={() => handleTileClick(idx)}
                 aria-label={`Puzzle tile ${tile + 1}`}
-                className="relative aspect-square overflow-hidden rounded-[10px] border border-[#FFF9F0]/20 transition-transform active:scale-95"
+                className="relative aspect-square overflow-hidden rounded-[10px] border border-[#F6EFE3]/20 transition-transform active:scale-95"
                 style={{
                   backgroundImage: `url(${DISH_IMAGES.chicken65Biryani})`,
                   backgroundSize: "300% 300%",

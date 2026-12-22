@@ -214,7 +214,7 @@ function applyGrabfoldStep(
 }
 
 const walnutWoodBackCoverStyle: React.CSSProperties = {
-  backgroundColor: "#2C160B",
+  backgroundColor: "#000000",
   backgroundImage: [
     "radial-gradient(ellipse at 50% 45%, rgba(88, 44, 20, 0.25) 0%, rgba(28, 12, 6, 0.65) 100%)",
     'url("/images/menu/walnut-wood-grain.webp")',
@@ -227,7 +227,7 @@ const walnutWoodBackCoverStyle: React.CSSProperties = {
 };
 
 const coffeePaperPageStyle: React.CSSProperties = {
-  backgroundColor: "#D8C0A2",
+  backgroundColor: "#EDE0CB",
   backgroundImage: [
     "radial-gradient(ellipse at 50% 45%, rgba(235, 217, 193, 0.44) 0%, rgba(216, 192, 162, 0.14) 58%, rgba(186, 156, 120, 0.34) 100%)",
     "linear-gradient(to bottom, rgba(234, 214, 189, 0.24) 0%, rgba(216, 192, 162, 0) 50%, rgba(180, 150, 114, 0.22) 100%)",
@@ -242,8 +242,8 @@ function HardcoverEdgeTreatment({ side }: { side: "front" | "back" }) {
       className={`pointer-events-none absolute top-0 bottom-0 z-10 w-[5px] ${isFront ? "right-0" : "left-0"}`}
       style={{
         background: isFront
-          ? "linear-gradient(to left, #0C0A09 0%, #3A3229 45%, #231F1B 100%)"
-          : "linear-gradient(to right, #0C0A09 0%, #3A3229 45%, #231F1B 100%)",
+          ? "linear-gradient(to left, #000000 0%, #1A1A1A 45%, #000000 100%)"
+          : "linear-gradient(to right, #000000 0%, #1A1A1A 45%, #000000 100%)",
       }}
     />
   );
@@ -256,8 +256,8 @@ function CoverHingeCrease({ side }: { side: "front" | "back" }) {
       className={`pointer-events-none absolute top-0 bottom-0 z-10 ${isFront ? "left-0" : "right-0"} w-7 sm:w-8 flex ${isFront ? "flex-row" : "flex-row-reverse"}`}
       style={{
         background: isFront
-          ? "linear-gradient(to right, #1D120C 0%, #342117 45%, #24150D 100%)"
-          : "linear-gradient(to left, #1D120C 0%, #342117 45%, #24150D 100%)",
+          ? "linear-gradient(to right, #000000 0%, #1A0202 45%, #000000 100%)"
+          : "linear-gradient(to left, #000000 0%, #1A0202 45%, #000000 100%)",
       }}
     >
       <div className="w-[1px] h-full bg-black/70" style={{ marginInline: "10px" }} />
@@ -270,9 +270,9 @@ function LeatherCoverBorder({ side }: { side: "front" | "back" }) {
   const isFront = side === "front";
   return (
     <div
-      className={`pointer-events-none absolute inset-4 sm:inset-6 ${isFront ? "left-8 sm:left-10" : "right-8 sm:right-10"} border border-[#C5A059]/45 rounded-sm z-10`}
+      className={`pointer-events-none absolute inset-4 sm:inset-6 ${isFront ? "left-8 sm:left-10" : "right-8 sm:right-10"} border border-[#D4AF37]/45 rounded-sm z-10`}
     >
-      <div className="absolute inset-1.5 border border-[#C5A059]/25 rounded-sm" />
+      <div className="absolute inset-1.5 border border-[#D4AF37]/25 rounded-sm" />
     </div>
   );
 }
@@ -319,7 +319,7 @@ function PaperPageWrapper({
 }
 
 function attachGrabfoldEnforcer(bookEl: HTMLElement): () => void {
-  const PAPER_BG = "#D8C0A2";
+  const PAPER_BG = "#EDE0CB";
   const SHEET_Z = "20";
   const PAGES_Z = "1";
 
@@ -372,20 +372,20 @@ function attachGrabfoldEnforcer(bookEl: HTMLElement): () => void {
 
 function FrontCover() {
   return (
-    <div className="w-full h-full bg-[#3D101C] text-[#FFF9F0] overflow-hidden relative select-none rounded-r-[6px] rounded-l-none flex flex-col items-center justify-between p-8 text-center">
+    <div className="w-full h-full bg-[#000000] text-[#F6EFE3] overflow-hidden relative select-none rounded-r-[6px] rounded-l-none flex flex-col items-center justify-between p-8 text-center">
       <HardcoverEdgeTreatment side="front" />
       <CoverHingeCrease side="front" />
       <LeatherCoverBorder side="front" />
       <div className="h-4" />
       <div className="relative z-10 flex flex-col items-center">
-        <h3 className="font-display text-4xl font-black italic tracking-tight text-[#FFF9F0]">
+        <h3 className="font-display text-4xl font-black italic tracking-tight text-[#F6EFE3]">
           Mughal
         </h3>
         <p className="mt-1 font-display text-2xl font-bold italic text-[#D4AF37]">
           Xpress
         </p>
         <div className="my-5 h-px w-12 bg-[#D4AF37]/70" />
-        <p className="font-display text-sm italic text-[#F2E7D5]">The Master Menu</p>
+        <p className="font-display text-sm italic text-[#EDE0CB]">The Master Menu</p>
         <p className="mt-1.5 text-xs italic text-[#D4AF37]/90">Good Food · Great Mood</p>
       </div>
       <p className="relative z-10 text-[10px] tracking-[0.28em] uppercase text-[#D4AF37]/80">
@@ -409,24 +409,24 @@ function BackCover() {
 
       <div className="relative z-20 text-center my-auto px-4 max-w-sm mx-auto space-y-4 sm:space-y-5">
         <div>
-          <h2 className="font-bodoni italic font-bold text-2xl sm:text-3xl text-[#F4EFE5] tracking-tight">
+          <h2 className="font-bodoni italic font-bold text-2xl sm:text-3xl text-[#EDE0CB] tracking-tight">
             The Menu
           </h2>
-          <p className="font-serif italic text-xs sm:text-sm text-[#C5A059] mt-1">
+          <p className="font-serif italic text-xs sm:text-sm text-[#D4AF37] mt-1">
             Signature Collection
           </p>
         </div>
 
-        <div className="w-12 h-[1px] bg-[#C5A059]/30 mx-auto" />
+        <div className="w-12 h-[1px] bg-[#D4AF37]/30 mx-auto" />
 
-        <div className="space-y-2 text-xs sm:text-[13px] text-[#E3DACD]/90">
-          <p className="font-sans font-medium tracking-wide text-[#F4EFE5]">
+        <div className="space-y-2 text-xs sm:text-[13px] text-[#EDE0CB]/90">
+          <p className="font-sans font-medium tracking-wide text-[#EDE0CB]">
             +91 98492 86169
           </p>
           <p className="font-serif text-[#A69986] text-xs leading-relaxed max-w-xs mx-auto">
             Crafted Fresh Daily
           </p>
-          <p className="font-sans text-[11px] sm:text-xs text-[#C5A059] tracking-wider uppercase pt-0.5">
+          <p className="font-sans text-[11px] sm:text-xs text-[#D4AF37] tracking-wider uppercase pt-0.5">
             Open Daily: 1:00 PM — 11:30 PM
           </p>
         </div>
@@ -434,7 +434,7 @@ function BackCover() {
 
       <div className="relative z-20 text-center pb-2 sm:pb-3">
         <p className="font-serif italic text-xs text-[#A69986]">
-          Bade Miyan Kababs
+          Mughal Xpress
         </p>
       </div>
     </div>
@@ -607,7 +607,7 @@ function ColophonInsideBackPage({ pageNumber }: { pageNumber: number }) {
           }}
           className="font-semibold text-2xl sm:text-3xl text-[#24160E]"
         >
-          Bade Miyan Kababs
+          Mughal Xpress
         </p>
         <p className="font-sans text-[11px] uppercase tracking-[0.22em] text-[#6B4C1B]">
           Select any dish to view details
@@ -618,7 +618,7 @@ function ColophonInsideBackPage({ pageNumber }: { pageNumber: number }) {
         <span className="font-semibold tracking-widest">
           {String(pageNumber).padStart(2, "0")}
         </span>
-        <span>Bade Miyan Kababs</span>
+        <span>Mughal Xpress</span>
       </div>
     </div>
   );
@@ -763,7 +763,7 @@ export default function DesktopMenuBook({
       ref={sectionRef}
       id="menu-book-section"
       suppressHydrationWarning
-      className="relative w-full bg-[#2A0B12] text-[#F8F5EE] select-none overflow-x-clip py-16"
+      className="relative w-full bg-[#F30805] text-[#EDE0CB] select-none overflow-x-clip py-16"
     >
       <div
         ref={pinnedContainerRef}
@@ -775,12 +775,12 @@ export default function DesktopMenuBook({
           ref={headerRef}
           className="relative z-10 text-left w-full max-w-5xl px-6 sm:px-8 mb-3 sm:mb-6 flex items-baseline justify-between gap-4 will-change-transform"
         >
-          <h2 className="font-bodoni italic font-normal text-3xl sm:text-4xl md:text-5xl text-[#F8F5EE] tracking-[-0.015em]">
+          <h2 className="font-bodoni italic font-normal text-3xl sm:text-4xl md:text-5xl text-[#EDE0CB] tracking-[-0.015em]">
             The Master Menu
           </h2>
           <Link
             href="/menu"
-            className="min-h-[44px] inline-flex items-center font-sans text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#E5BE64] hover:text-[#F8F5EE] border-b border-[#E5BE64]/45 pb-0.5 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#E5BE64] shrink-0"
+            className="min-h-[44px] inline-flex items-center font-sans text-[11px] sm:text-xs uppercase tracking-[0.2em] text-white hover:text-[#EDE0CB] border-b border-white/70 pb-0.5 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white shrink-0"
           >
             Full Menu &rarr;
           </Link>
@@ -829,11 +829,11 @@ export default function DesktopMenuBook({
             type="button"
             disabled={currentStep <= 0}
             onClick={() => setCurrentStep((s) => Math.max(0, s - 1))}
-            className="px-4 py-2 rounded border border-[#E5BE64]/45 bg-[#1A1008]/90 text-[#E5BE64] hover:bg-[#2E1A0C] hover:text-[#F8F5EE] disabled:opacity-35 disabled:cursor-not-allowed font-sans text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer"
+            className="px-4 py-2 rounded border border-white/30 bg-black text-white hover:bg-[#EDE0CB] hover:text-black disabled:opacity-45 disabled:cursor-not-allowed font-sans text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer"
           >
             ← Previous
           </button>
-          <span className="font-sans text-[11px] tracking-[0.18em] text-[#E5BE64]/80 uppercase">
+          <span className="font-sans text-[11px] font-bold tracking-[0.18em] text-white uppercase">
             {currentStep === 0
               ? "Cover"
               : currentStep > totalSheets
@@ -844,7 +844,7 @@ export default function DesktopMenuBook({
             type="button"
             disabled={currentStep >= totalSheets + 1}
             onClick={() => setCurrentStep((s) => Math.min(totalSheets + 1, s + 1))}
-            className="px-4 py-2 rounded border border-[#E5BE64]/45 bg-[#1A1008]/90 text-[#E5BE64] hover:bg-[#2E1A0C] hover:text-[#F8F5EE] disabled:opacity-35 disabled:cursor-not-allowed font-sans text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer"
+            className="px-4 py-2 rounded border border-white/30 bg-black text-white hover:bg-[#EDE0CB] hover:text-black disabled:opacity-45 disabled:cursor-not-allowed font-sans text-xs font-bold uppercase tracking-[0.18em] transition-colors cursor-pointer"
           >
             Next →
           </button>

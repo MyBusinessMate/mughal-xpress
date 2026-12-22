@@ -78,12 +78,13 @@ export function buildPageMetadata({
 export function getOrganizationSchema() {
   const org: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": "CafeOrCoffeeShop",
     "@id": `${SITE_URL}/#organization`,
-    name: SITE_CONFIG.brandName,
+    name: "WOLFI'S Den",
+    alternateName: SITE_CONFIG.brandName,
     url: SITE_URL,
-    logo: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
-    servesCuisine: ["Indian", "Biryani", "Mughlai", "Chinese"],
+    logo: `${SITE_URL}/images/dd-hero-section/devils-cold-brew.webp`,
+    servesCuisine: ["Coffee", "Shakes", "Beverages", "Indian", "Biryani"],
   };
 
   if (SITE_CONFIG.location.address) {

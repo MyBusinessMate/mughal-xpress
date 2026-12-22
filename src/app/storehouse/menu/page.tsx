@@ -68,7 +68,7 @@ export default function StorehouseMenuPage() {
         </div>
         <Link
           href="/storehouse/menu/new"
-          className="inline-flex items-center justify-center rounded-md bg-[#641B2B] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
+          className="inline-flex items-center justify-center rounded-md bg-[#F30805] px-4 py-2 text-xs font-medium text-white hover:bg-[#4e1421]"
         >
           + Add New Dish
         </Link>
@@ -81,12 +81,12 @@ export default function StorehouseMenuPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search dish name..."
-          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#641B2B] focus:outline-none"
+          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#F30805] focus:outline-none"
         />
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#641B2B] focus:outline-none"
+          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#F30805] focus:outline-none"
         >
           <option value="all">All Categories</option>
           {CATEGORIES.map((c) => (
@@ -98,7 +98,7 @@ export default function StorehouseMenuPage() {
         <select
           value={visibilityFilter}
           onChange={(e) => setVisibilityFilter(e.target.value as "all" | "published" | "hidden")}
-          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#641B2B] focus:outline-none"
+          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#F30805] focus:outline-none"
         >
           <option value="all">All Visibility</option>
           <option value="published">Published</option>
@@ -107,7 +107,7 @@ export default function StorehouseMenuPage() {
         <select
           value={menuBookFilter}
           onChange={(e) => setMenuBookFilter(e.target.value as "all" | "included" | "excluded")}
-          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#641B2B] focus:outline-none"
+          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#F30805] focus:outline-none"
         >
           <option value="all">Menu Book: All</option>
           <option value="included">In Menu Book</option>
@@ -116,7 +116,7 @@ export default function StorehouseMenuPage() {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as "name" | "price" | "rating")}
-          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#641B2B] focus:outline-none"
+          className="rounded-md border border-[#EAEAEA] px-3 py-1.5 text-xs focus:border-[#F30805] focus:outline-none"
         >
           <option value="name">Sort by Name</option>
           <option value="price">Sort by Price</option>

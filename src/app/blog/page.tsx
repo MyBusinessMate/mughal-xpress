@@ -15,7 +15,7 @@ export default function PublicBlogIndexPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F2E7D5] text-[#32151D]">
+    <div className="min-h-screen bg-[#EDE0CB] text-[#000000]">
       <Navbar />
       <main className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-8">
         <h1 className="font-display text-3xl font-extrabold sm:text-4xl">
@@ -26,7 +26,7 @@ export default function PublicBlogIndexPage() {
         </p>
 
         {posts.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-[#DCC9B8] bg-[#FFF9F0] p-10 text-center text-sm text-[#765D5D]">
+          <div className="mt-10 rounded-2xl border border-[#D4AF37] bg-[#F6EFE3] p-10 text-center text-sm text-[#765D5D]">
             No published posts yet.
           </div>
         ) : (
@@ -35,7 +35,7 @@ export default function PublicBlogIndexPage() {
               <Link
                 key={post.id}
                 href={`/blog/${post.slug}`}
-                className="group overflow-hidden rounded-2xl border border-[#DCC9B8] bg-[#FFF9F0] transition-transform hover:-translate-y-0.5"
+                className="group overflow-hidden rounded-2xl border border-[#D4AF37] bg-[#F6EFE3] transition-transform hover:-translate-y-0.5"
               >
                 {post.featured_image_url && (
                   <div className="aspect-[1200/630] overflow-hidden">
@@ -48,11 +48,11 @@ export default function PublicBlogIndexPage() {
                 )}
                 <div className="p-5">
                   {post.category && (
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#641B2B]">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#F30805]">
                       {post.category}
                     </div>
                   )}
-                  <h2 className="mt-1 font-display text-lg font-bold text-[#32151D]">
+                  <h2 className="mt-1 font-display text-lg font-bold text-[#000000]">
                     {post.title}
                   </h2>
                   {post.meta_description && (

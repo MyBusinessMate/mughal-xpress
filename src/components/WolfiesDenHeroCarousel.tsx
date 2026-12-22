@@ -117,7 +117,7 @@ export function DevilsDenHeroCarousel() {
   return (
     <section
       aria-label="WOLFI'S Den Featured Drinks"
-      className="relative overflow-hidden border-b border-[#262626] bg-[#000000] pt-10 pb-14 sm:pt-14 sm:pb-20"
+      className="relative overflow-x-clip border-b border-[#262626] bg-[#000000] pt-8 pb-12 sm:pt-14 sm:pb-20"
     >
       <div
         aria-hidden="true"

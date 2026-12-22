@@ -14,7 +14,7 @@ export function WolfiesDenVideoHero() {
   return (
     <section
       aria-label="WOLFI'S Den Rooftop Hero"
-      className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden bg-black text-white sm:min-h-[88vh]"
+      className="relative flex min-h-[85svh] w-full items-center justify-center overflow-hidden bg-black text-white sm:min-h-[88svh]"
     >
       {/* Background Video or Atmospheric Image Fallback */}
       {showVideo ? (

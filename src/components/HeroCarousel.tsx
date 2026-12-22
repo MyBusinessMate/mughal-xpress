@@ -40,24 +40,24 @@ export function HeroCarousel() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#EDE0CB] pt-6 pb-12 sm:pt-10 sm:pb-16"
+      className="relative overflow-x-clip bg-[#EDE0CB] pt-5 pb-10 sm:pt-10 sm:pb-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       {/* Giant Plately-style Wordmark */}
       <div className="mx-auto max-w-[1360px] px-4 text-center sm:px-6 lg:px-8">
-        <div className="relative inline-block">
-          <h1 className="font-display text-[clamp(3.1rem,11vw,9.2rem)] leading-[0.88] font-extrabold tracking-[-0.04em] text-[#F30805] select-none">
+        <div className="relative inline-block max-w-full">
+          <h1 className="font-display text-[clamp(2.35rem,10.5vw,9.2rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-[#F30805] select-none">
             Mughal Xpress.
           </h1>
-          <span className="absolute -top-1 -right-5 font-display text-[10px] font-extrabold tracking-widest text-[#F30805] sm:top-1 sm:-right-7 sm:text-xs">
+          <span className="absolute -top-1 -right-4 font-display text-[9px] font-extrabold tracking-widest text-[#F30805] sm:top-1 sm:-right-7 sm:text-xs">
             TM
           </span>
         </div>
       </div>
 
       {/* 3-Plate Circular Stage: Left half-cropped, Centre dominant, Right half-cropped (Visible on Mobile & Desktop) */}
-      <div className="relative -mt-2 flex h-[250px] items-center justify-center sm:-mt-5 sm:h-[380px] lg:-mt-8 lg:h-[450px]">
+      <div className="relative -mt-1 flex h-[230px] items-center justify-center sm:-mt-5 sm:h-[380px] lg:-mt-8 lg:h-[450px]">
         {/* Left Plate (Half-cropped at left edge) */}
         <motion.button
           key={`left-${leftDish.id}`}

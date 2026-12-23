@@ -5,6 +5,33 @@ service firebase.storage {
       return request.auth != null;
     }
 
+    function userDoc() {
+      return firestore.get(/databases/(default)/documents/storehouseUsers/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/storehouseUsers/$(request.auth.uid))
+        && userDoc().data.isActive == true;
+    }
+
+    function hasBrandAccess(brandId) {
+      return isActiveUser() && (
+        userDoc().data.role == 'superAdmin'
+        || (brandId in userDoc().data.brandAccess)
+      );
+    }
+
+    function canEditBrand(brandId) {
+      return hasBrandAccess(brandId)
+        && userDoc().data.role in ['superAdmin', 'admin', 'editor'];
+    }
+
+    function canDeleteBrand(brandId) {
+      return hasBrandAccess(brandId)
+        && userDoc().data.role in ['superAdmin', 'admin'];
+    }
+
     function isAllowedImage() {
       return request.resource.contentType.matches('image/(jpeg|png|webp|avif)')
         && request.resource.size < 10 * 1024 * 1024;
@@ -18,12 +45,12 @@ service firebase.storage {
     match /brands/{brandId}/media/{allPaths=**} {
       // Public website media reads
       allow read: if brandId in ['mughal-xpress', 'wolfies-den'];
-      // Authenticated uploads validated for type & size
-      allow write: if isSignedIn()
-        && brandId in ['mughal-xpress', 'wolfies-den']
+      // Authorized brand uploads validated for role, brand access, MIME type & size
+      allow write: if brandId in ['mughal-xpress', 'wolfies-den']
+        && canEditBrand(brandId)
         && (isAllowedImage() || isAllowedVideo());
-      allow delete: if isSignedIn()
-        && brandId in ['mughal-xpress', 'wolfies-den'];
+      allow delete: if brandId in ['mughal-xpress', 'wolfies-den']
+        && canDeleteBrand(brandId);
     }
 
     match /{allPaths=**} {

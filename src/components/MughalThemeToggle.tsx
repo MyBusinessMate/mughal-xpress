@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 
 type MxTheme = "dark" | "light";
 
 export function MughalThemeToggle() {
+  const pathname = usePathname();
   const [theme, setTheme] = useState<MxTheme>("dark");
   const [mounted, setMounted] = useState(false);
 
@@ -25,6 +27,7 @@ export function MughalThemeToggle() {
   };
 
   if (!mounted) return null;
+  if (pathname?.startsWith("/storehouse") || pathname === "/color") return null;
 
   return (
     <button

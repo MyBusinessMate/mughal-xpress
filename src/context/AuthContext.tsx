@@ -52,7 +52,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    let requestSeq = 0;
+    let unmounted = false;
+
     const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
+      const seq = ++requestSeq;
+      if (unmounted) return;
+
       setUser(nextUser);
       setError(null);
 
@@ -64,34 +70,60 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       const db = getFirebaseDb();
       if (!db) {
+        setProfile(null);
         setLoading(false);
         return;
       }
 
+      setLoading(true);
       try {
         const snap = await getDoc(doc(db, "storehouseUsers", nextUser.uid));
+        if (unmounted || seq !== requestSeq) return;
+
         if (snap.exists()) {
           const data = snap.data();
-          setProfile({
-            uid: nextUser.uid,
-            email: nextUser.email ?? "",
-            displayName: typeof data.displayName === "string" ? data.displayName : undefined,
-            role: data.role as StorehouseRole,
-            brandAccess: Array.isArray(data.brandAccess) ? (data.brandAccess as BrandId[]) : [],
-            isActive: Boolean(data.isActive),
-          });
+          const role = data.role;
+          const validRole =
+            role === "superAdmin" ||
+            role === "admin" ||
+            role === "editor" ||
+            role === "viewer";
+
+          if (!validRole) {
+            setProfile(null);
+            setError("Your account has an invalid role configuration.");
+          } else {
+            const rawAccess = Array.isArray(data.brandAccess) ? data.brandAccess : [];
+            const brandAccess = rawAccess.filter(
+              (b): b is BrandId => b === "mughal-xpress" || b === "wolfies-den"
+            );
+            setProfile({
+              uid: nextUser.uid,
+              email: nextUser.email ?? "",
+              displayName: typeof data.displayName === "string" ? data.displayName : undefined,
+              role,
+              brandAccess,
+              isActive: Boolean(data.isActive),
+            });
+          }
         } else {
           setProfile(null);
         }
       } catch (err) {
+        if (unmounted || seq !== requestSeq) return;
         setError(getFirebaseErrorMessage(err));
         setProfile(null);
       } finally {
-        setLoading(false);
+        if (!unmounted && seq === requestSeq) {
+          setLoading(false);
+        }
       }
     });
 
-    return () => unsubscribe();
+    return () => {
+      unmounted = true;
+      unsubscribe();
+    };
   }, []);
 
   const signIn = async (email: string, password: string) => {

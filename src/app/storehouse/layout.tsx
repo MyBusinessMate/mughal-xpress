@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { StorehouseShell } from "@/components/storehouse/StorehouseShell";
+import { StorehouseLayoutClient } from "@/components/storehouse/StorehouseLayoutClient";
 
 export const metadata: Metadata = {
   title: {
-    default: "Storehouse | Mughal Xpress Control Centre",
-    template: "%s | Storehouse — Mughal Xpress",
+    default: "Storehouse | Mughal Xpress & Wolfi's Den Control Centre",
+    template: "%s | Storehouse",
   },
   robots: { index: false, follow: false },
 };
@@ -14,5 +14,5 @@ export default function StorehouseLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <StorehouseShell>{children}</StorehouseShell>;
+  return <StorehouseLayoutClient>{children}</StorehouseLayoutClient>;
 }

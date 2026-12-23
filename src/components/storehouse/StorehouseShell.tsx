@@ -387,8 +387,9 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
             <div className="relative hidden sm:block">
               <input
                 type="search"
+                maxLength={120}
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={(e) => setSearch(e.target.value.slice(0, 120))}
                 placeholder="Search dishes, blogs, categories..."
                 className="w-60 rounded-md border border-[#EAEAEA] bg-[#F7F6F3] px-3 py-1.5 text-xs text-[#2F3437] placeholder:text-[#787774] focus:border-[#F30805] focus:bg-white focus:outline-none"
               />

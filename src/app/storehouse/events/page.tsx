@@ -22,17 +22,28 @@ export default function StorehouseEventsPage() {
   const [location, setLocation] = useState("Wolfi's Den Rooftop");
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<WolfiesEventStatus>("upcoming");
+  const [formError, setFormError] = useState<string | null>(null);
 
   const handleAdd = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !date) return;
-    const slug = name
+    setFormError(null);
+    const trimmedName = name.trim();
+    if (!trimmedName || !date) {
+      setFormError("Event name and date are required.");
+      return;
+    }
+    if (startTime && endTime && endTime <= startTime) {
+      setFormError("End time must be after start time.");
+      return;
+    }
+    const rawSlug = trimmedName
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
+    const safeSlug = rawSlug || "event";
     const next: WolfiesEvent = {
-      slug: `${slug}-${Date.now()}`,
-      name: name.trim(),
+      slug: `${safeSlug}-${Date.now()}`,
+      name: trimmedName,
       category,
       coverImage: "/images/sections/section-restaurant-atmosphere.webp",
       description: description.trim(),
@@ -46,6 +57,7 @@ export default function StorehouseEventsPage() {
     setName("");
     setDescription("");
     setDate("");
+    setFormError(null);
     setShowForm(false);
   };
 
@@ -166,6 +178,11 @@ export default function StorehouseEventsPage() {
               className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm"
             />
           </div>
+          {formError && (
+            <p className="rounded-md bg-[#FDEBEC] px-3 py-2 text-xs text-[#9F2F2D] sm:col-span-2">
+              {formError}
+            </p>
+          )}
           <div className="flex items-center gap-2 sm:col-span-2">
             <button
               type="submit"

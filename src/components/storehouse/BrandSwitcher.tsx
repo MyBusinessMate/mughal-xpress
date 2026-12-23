@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Check, ChevronDown } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -16,11 +16,15 @@ export function useActiveStorehouseBrand() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { hasBrandAccess } = useAuth();
   const [brand, setBrandState] = useState<BrandId>("mughal-xpress");
+
+  const firstAllowedBrand: BrandId =
+    VALID_BRAND_IDS.find((id) => hasBrandAccess(id)) ?? "mughal-xpress";
 
   useEffect(() => {
     const param = searchParams.get("brand");
-    if (isValidBrandId(param)) {
+    if (isValidBrandId(param) && hasBrandAccess(param)) {
       setBrandState(param);
       try {
         window.localStorage.setItem(STOREHOUSE_ACTIVE_BRAND_KEY, param);
@@ -32,23 +36,29 @@ export function useActiveStorehouseBrand() {
 
     try {
       const saved = window.localStorage.getItem(STOREHOUSE_ACTIVE_BRAND_KEY);
-      if (isValidBrandId(saved)) {
+      if (isValidBrandId(saved) && hasBrandAccess(saved)) {
         setBrandState(saved);
+        if (param) {
+          const params = new URLSearchParams(searchParams.toString());
+          params.set("brand", saved);
+          router.replace(`${pathname}?${params.toString()}`);
+        }
         return;
       }
     } catch {
       // Ignore storage errors
     }
 
-    // Invalid query param fallback without crashing
+    setBrandState(firstAllowedBrand);
     if (param) {
       const params = new URLSearchParams(searchParams.toString());
-      params.set("brand", "mughal-xpress");
+      params.set("brand", firstAllowedBrand);
       router.replace(`${pathname}?${params.toString()}`);
     }
-  }, [pathname, router, searchParams]);
+  }, [pathname, router, searchParams, hasBrandAccess, firstAllowedBrand]);
 
   const setActiveBrand = (next: BrandId) => {
+    if (!hasBrandAccess(next)) return;
     setBrandState(next);
     try {
       window.localStorage.setItem(STOREHOUSE_ACTIVE_BRAND_KEY, next);
@@ -73,12 +83,31 @@ export function BrandSwitcher({
   collapsed?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
   const { hasBrandAccess } = useAuth();
   const allowedBrands = VALID_BRAND_IDS.filter((id) => hasBrandAccess(id));
   const current = BRAND_CONFIGS[activeBrand];
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("mousedown", onClickOutside);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("mousedown", onClickOutside);
+    };
+  }, [open]);
+
   return (
-    <div className="relative">
+    <div ref={containerRef} className="relative">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

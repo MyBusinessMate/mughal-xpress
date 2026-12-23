@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import { useStorehouse } from "@/context/StorehouseContext";
+import { useActiveStorehouseBrand } from "@/components/storehouse/BrandSwitcher";
 
 export default function StorehouseBusinessInfoPage() {
   const { businessInfo, updateBusinessInfo } = useStorehouse();
+  const { brandConfig } = useActiveStorehouseBrand();
   const [form, setForm] = useState(businessInfo);
 
   const handleSave = (e: React.FormEvent) => {
@@ -16,9 +18,11 @@ export default function StorehouseBusinessInfoPage() {
     <form onSubmit={handleSave} className="space-y-6">
       <div className="flex flex-col justify-between gap-4 border-b border-[#EAEAEA] pb-5 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-semibold text-[#111111]">Business Information</h1>
+          <h1 className="text-xl font-semibold text-[#111111]">
+            {brandConfig.displayName} — Business Information
+          </h1>
           <p className="mt-1 text-xs text-[#787774]">
-            Centralized contact, location, hours, and social profiles for Mughal Xpress.
+            Centralized contact, location, hours, and social profiles for {brandConfig.displayName}.
           </p>
         </div>
         <button

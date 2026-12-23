@@ -145,21 +145,40 @@ export interface TemporaryThemeColors {
 
 // Derived helpers — never store derived values independently
 export function getDiscountMetrics(originalPrice: number, sellingPrice: number) {
-  if (originalPrice <= 0 || sellingPrice < 0 || sellingPrice >= originalPrice) {
+  if (
+    !Number.isFinite(originalPrice) ||
+    !Number.isFinite(sellingPrice) ||
+    originalPrice <= 0 ||
+    sellingPrice < 0 ||
+    sellingPrice >= originalPrice
+  ) {
     return { discountAmount: 0, discountPercentage: 0 };
   }
   const discountAmount = Number((originalPrice - sellingPrice).toFixed(2));
-  const discountPercentage = Number(((discountAmount / originalPrice) * 100).toFixed(2));
+  const discountPercentage = Math.min(
+    100,
+    Number(((discountAmount / originalPrice) * 100).toFixed(2))
+  );
   return { discountAmount, discountPercentage };
 }
 
 export function getRatingMetrics(dist: RatingDistribution) {
-  const totalRatings = dist[1] + dist[2] + dist[3] + dist[4] + dist[5];
+  const safeCount = (v: number) =>
+    Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
+  const c1 = safeCount(dist[1]);
+  const c2 = safeCount(dist[2]);
+  const c3 = safeCount(dist[3]);
+  const c4 = safeCount(dist[4]);
+  const c5 = safeCount(dist[5]);
+  const totalRatings = c1 + c2 + c3 + c4 + c5;
   if (totalRatings === 0) {
     return { totalRatings: 0, averageRating: 0 };
   }
-  const weighted = dist[1] * 1 + dist[2] * 2 + dist[3] * 3 + dist[4] * 4 + dist[5] * 5;
-  const averageRating = Number((weighted / totalRatings).toFixed(2));
+  const weighted = c1 * 1 + c2 * 2 + c3 * 3 + c4 * 4 + c5 * 5;
+  const averageRating = Math.min(
+    5,
+    Math.max(1, Number((weighted / totalRatings).toFixed(2)))
+  );
   return { totalRatings, averageRating };
 }
 
@@ -169,5 +188,6 @@ export function slugifyText(input: string): string {
     .trim()
     .replace(/[^a-z0-9\s-]/g, "")
     .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+    .replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }

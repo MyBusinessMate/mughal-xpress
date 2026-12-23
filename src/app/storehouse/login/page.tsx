@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -16,6 +16,7 @@ function LoginFormInner() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
+  const submittingRef = useRef(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,6 +30,7 @@ function LoginFormInner() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current || busy) return;
     setError(null);
     setMessage(null);
 
@@ -37,17 +39,21 @@ function LoginFormInner() {
       return;
     }
 
+    submittingRef.current = true;
     setBusy(true);
     try {
-      await signIn(email, password);
+      await signIn(email.trim(), password);
       // AuthContext listener loads storehouseUsers/{uid} and triggers redirect via useEffect
     } catch (err) {
       setError(getFirebaseErrorMessage(err));
       setBusy(false);
+    } finally {
+      submittingRef.current = false;
     }
   };
 
   const handleReset = async () => {
+    if (submittingRef.current || busy) return;
     setError(null);
     setMessage(null);
     if (!email.trim()) {
@@ -58,13 +64,15 @@ function LoginFormInner() {
       setError("Firebase is not configured. Populate .env.local and restart the server.");
       return;
     }
+    submittingRef.current = true;
     setBusy(true);
     try {
-      await resetPassword(email);
+      await resetPassword(email.trim());
       setMessage("Password reset email sent. Check your inbox.");
     } catch (err) {
       setError(getFirebaseErrorMessage(err));
     } finally {
+      submittingRef.current = false;
       setBusy(false);
     }
   };

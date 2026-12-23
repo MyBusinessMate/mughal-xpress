@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStorehouse } from "@/context/StorehouseContext";
+import { useAuth } from "@/context/AuthContext";
 import { CATEGORIES } from "@/data/menu";
 import {
   BrandSwitcher,
@@ -147,6 +148,7 @@ const SETTINGS_NAV: NavItem[] = [
 export function StorehouseShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { dishes, blogs } = useStorehouse();
+  const { signOut } = useAuth();
   const { activeBrand, setActiveBrand, brandConfig } = useActiveStorehouseBrand();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -410,12 +412,19 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <Link
-              href="/"
+              href={brandConfig.publicBasePath}
               target="_blank"
               className="rounded-md border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs font-medium text-[#2F3437] hover:bg-[#F7F6F3]"
             >
-              Public Website ↗
+              {brandConfig.displayName} ↗
             </Link>
+            <button
+              type="button"
+              onClick={() => signOut()}
+              className="rounded-md border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs font-medium text-[#9F2F2D] hover:bg-[#FDEBEC]"
+            >
+              Sign Out
+            </button>
           </div>
         </header>
 

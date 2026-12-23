@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Check, ChevronDown } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 import {
   BRAND_CONFIGS,
   STOREHOUSE_ACTIVE_BRAND_KEY,
@@ -72,6 +73,8 @@ export function BrandSwitcher({
   collapsed?: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const { hasBrandAccess } = useAuth();
+  const allowedBrands = VALID_BRAND_IDS.filter((id) => hasBrandAccess(id));
   const current = BRAND_CONFIGS[activeBrand];
 
   return (
@@ -116,7 +119,7 @@ export function BrandSwitcher({
           aria-label="Select brand"
           className="absolute top-full left-0 z-50 mt-1.5 w-56 rounded-lg border border-[#EAEAEA] bg-white p-1.5 shadow-xl"
         >
-          {VALID_BRAND_IDS.map((id) => {
+          {allowedBrands.map((id) => {
             const cfg = BRAND_CONFIGS[id];
             const isSelected = id === activeBrand;
             return (

@@ -1,0 +1,33 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAllowedImage() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp|avif)')
+        && request.resource.size < 10 * 1024 * 1024;
+    }
+
+    function isAllowedVideo() {
+      return request.resource.contentType.matches('video/(mp4|webm)')
+        && request.resource.size < 100 * 1024 * 1024;
+    }
+
+    match /brands/{brandId}/media/{allPaths=**} {
+      // Public website media reads
+      allow read: if brandId in ['mughal-xpress', 'wolfies-den'];
+      // Authenticated uploads validated for type & size
+      allow write: if isSignedIn()
+        && brandId in ['mughal-xpress', 'wolfies-den']
+        && (isAllowedImage() || isAllowedVideo());
+      allow delete: if isSignedIn()
+        && brandId in ['mughal-xpress', 'wolfies-den'];
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

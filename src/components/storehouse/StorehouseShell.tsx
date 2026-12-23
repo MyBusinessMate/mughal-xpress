@@ -5,6 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStorehouse } from "@/context/StorehouseContext";
 import { CATEGORIES } from "@/data/menu";
+import {
+  BrandSwitcher,
+  useActiveStorehouseBrand,
+} from "@/components/storehouse/BrandSwitcher";
 
 interface NavItem {
   label: string;
@@ -128,14 +132,61 @@ const SETTINGS_NAV: NavItem[] = [
       </svg>
     ),
   },
+  {
+    label: "General Settings",
+    href: "/storehouse/settings",
+    icon: (
+      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    ),
+  },
 ];
 
 export function StorehouseShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { dishes, blogs } = useStorehouse();
+  const { activeBrand, setActiveBrand, brandConfig } = useActiveStorehouseBrand();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [search, setSearch] = useState("");
+
+  const visibleMainNav: NavItem[] = useMemo(() => {
+    const base = MAIN_NAV.filter((item) => {
+      if (item.href === "/storehouse/menu-book") return brandConfig.enabledFeatures.menuBook;
+      return true;
+    });
+    const extras: NavItem[] = [];
+    if (brandConfig.enabledFeatures.events) {
+      extras.push({
+        label: "Events",
+        href: "/storehouse/events",
+        icon: (
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        ),
+      });
+    }
+    if (brandConfig.enabledFeatures.gallery) {
+      extras.push({
+        label: "Gallery",
+        href: "/storehouse/gallery",
+        icon: (
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+        ),
+      });
+    }
+    return [...base, ...extras];
+  }, [brandConfig.enabledFeatures]);
 
   const currentTitle = useMemo(() => {
     const all = [...MAIN_NAV, ...SETTINGS_NAV];
@@ -189,7 +240,7 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
                 <div className="text-sm font-semibold tracking-tight text-[#111111]">
                   Storehouse
                 </div>
-                <div className="text-[11px] text-[#787774]">Mughal Xpress</div>
+                <div className="text-[11px] text-[#787774]">{brandConfig.displayName}</div>
               </div>
             )}
           </Link>
@@ -205,13 +256,21 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
 
+        <div className="px-3">
+          <BrandSwitcher
+            activeBrand={activeBrand}
+            onSelect={setActiveBrand}
+            collapsed={collapsed}
+          />
+        </div>
+
         <nav aria-label="Storehouse main navigation" className="space-y-1 px-2">
           {!collapsed && (
             <div className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-[#787774]">
               Workspace
             </div>
           )}
-          {MAIN_NAV.map((item) => {
+          {visibleMainNav.map((item) => {
             const active =
               item.href === "/storehouse"
                 ? pathname === "/storehouse"

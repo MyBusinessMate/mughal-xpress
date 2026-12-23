@@ -1,0 +1,160 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/storehouseUsers/$(request.auth.uid));
+    }
+
+    function isActiveUser() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/storehouseUsers/$(request.auth.uid))
+        && userDoc().data.isActive == true;
+    }
+
+    function isSuperAdmin() {
+      return isActiveUser() && userDoc().data.role == 'superAdmin';
+    }
+
+    function hasBrandAccess(brandId) {
+      return isSuperAdmin()
+        || (isActiveUser() && (brandId in userDoc().data.brandAccess));
+    }
+
+    function canEditBrand(brandId) {
+      return isSuperAdmin()
+        || (hasBrandAccess(brandId) && userDoc().data.role in ['admin', 'editor']);
+    }
+
+    function canDeleteBrand(brandId) {
+      return isSuperAdmin()
+        || (hasBrandAccess(brandId) && userDoc().data.role == 'admin');
+    }
+
+    function isPublishedDocument() {
+      return resource.data.isPublished == true
+        || resource.data.status == 'published';
+    }
+
+    // Deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Storehouse user profiles — users can read own profile; only superAdmin can manage roles/access
+    match /storehouseUsers/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isSuperAdmin());
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    // Brand root documents
+    match /brands/{brandId} {
+      allow read: if brandId in ['mughal-xpress', 'wolfies-den'];
+      allow write: if isSuperAdmin();
+
+      // Menu items: public read only when published & not deleted
+      match /menuItems/{itemId} {
+        allow read: if (isPublishedDocument() && resource.data.isDeleted != true)
+          || hasBrandAccess(brandId);
+        allow create, update: if canEditBrand(brandId)
+          && request.resource.data.brandId == brandId;
+        allow delete: if canDeleteBrand(brandId);
+      }
+
+      // Categories
+      match /categories/{categoryId} {
+        allow read: if (resource.data.isVisible == true && resource.data.isDeleted != true)
+          || hasBrandAccess(brandId);
+        allow create, update: if canEditBrand(brandId)
+          && request.resource.data.brandId == brandId;
+        allow delete: if canDeleteBrand(brandId);
+      }
+
+      // Public business info & themes
+      match /businessInfo/{docId} {
+        allow read: if true;
+        allow write: if canEditBrand(brandId);
+      }
+
+      match /themes/{docId} {
+        allow read: if true;
+        allow write: if canEditBrand(brandId);
+      }
+
+      match /seo/{docId} {
+        allow read: if true;
+        allow write: if canEditBrand(brandId);
+      }
+
+      // Delivery partners
+      match /deliveryPartners/{partnerId} {
+        allow read: if (resource.data.enabled == true) || hasBrandAccess(brandId);
+        allow write: if canEditBrand(brandId);
+      }
+
+      // Deals & promotions
+      match /deals/{dealId} {
+        allow read: if (isPublishedDocument() && resource.data.isDeleted != true)
+          || hasBrandAccess(brandId);
+        allow create, update: if canEditBrand(brandId)
+          && request.resource.data.brandId == brandId;
+        allow delete: if canDeleteBrand(brandId);
+      }
+
+      // Blogs
+      match /blogs/{blogId} {
+        allow read: if (resource.data.status == 'published' && resource.data.isDeleted != true)
+          || hasBrandAccess(brandId);
+        allow create, update: if canEditBrand(brandId)
+          && request.resource.data.brandId == brandId;
+        allow delete: if canDeleteBrand(brandId);
+      }
+
+      // Events (Wolfi's Den)
+      match /events/{eventId} {
+        allow read: if (resource.data.status == 'published' || resource.data.status == 'cancelled')
+          || hasBrandAccess(brandId);
+        allow create, update: if canEditBrand(brandId)
+          && request.resource.data.brandId == brandId;
+        allow delete: if canDeleteBrand(brandId);
+      }
+
+      // Media metadata
+      match /media/{mediaId} {
+        allow read: if (resource.data.isPublished == true) || hasBrandAccess(brandId);
+        allow create, update: if canEditBrand(brandId)
+          && request.resource.data.brandId == brandId;
+        allow delete: if canDeleteBrand(brandId);
+      }
+
+      // Menu Book configuration
+      match /menuBook/{docId} {
+        allow read: if true;
+        allow write: if canEditBrand(brandId);
+      }
+
+      // Private settings & trash
+      match /settings/{docId} {
+        allow read: if hasBrandAccess(brandId);
+        allow write: if isSuperAdmin() || (hasBrandAccess(brandId) && userDoc().data.role == 'admin');
+      }
+
+      match /trash/{docId} {
+        allow read: if hasBrandAccess(brandId);
+        allow create, update, delete: if canDeleteBrand(brandId);
+      }
+
+      // Activity logs are append-only for authorized users
+      match /activity/{entryId} {
+        allow read: if hasBrandAccess(brandId);
+        allow create: if canEditBrand(brandId)
+          && request.resource.data.brandId == brandId;
+        allow update, delete: if false;
+      }
+    }
+  }
+}

@@ -31,7 +31,7 @@ export default function StorehouseMenuBookPage() {
           </p>
         </div>
         <Link
-          href="/#menu-book"
+          href="/mughal-xpress#menu-book"
           target="_blank"
           className="rounded-md border border-[#EAEAEA] bg-white px-3.5 py-2 text-xs font-medium text-[#2F3437] hover:bg-[#F7F6F3]"
         >

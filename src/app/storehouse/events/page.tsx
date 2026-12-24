@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Calendar, Plus, Trash2 } from "lucide-react";
 import {
@@ -10,9 +10,18 @@ import {
   type WolfiesEventCategory,
   type WolfiesEventStatus,
 } from "@/data/wolfies-events";
+import { CloudinaryUploader } from "@/components/storehouse/CloudinaryUploader";
+import {
+  listBrandDocs,
+  upsertBrandDoc,
+  deleteBrandDoc,
+} from "@/lib/storehouse/repositories/brand.repository";
+import { isFirebaseConfigured } from "@/lib/firebase/client";
 
 export default function StorehouseEventsPage() {
   const [events, setEvents] = useState<WolfiesEvent[]>(WOLFIES_EVENTS);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
   const [category, setCategory] = useState<WolfiesEventCategory>("Live Music");
@@ -20,12 +29,31 @@ export default function StorehouseEventsPage() {
   const [startTime, setStartTime] = useState("19:00");
   const [endTime, setEndTime] = useState("22:00");
   const [location, setLocation] = useState("Wolfi's Den Rooftop");
+  const [coverImage, setCoverImage] = useState(
+    "/images/sections/section-restaurant-atmosphere.webp"
+  );
   const [description, setDescription] = useState("");
   const [status, setStatus] = useState<WolfiesEventStatus>("upcoming");
   const [formError, setFormError] = useState<string | null>(null);
 
-  const handleAdd = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!isFirebaseConfigured()) {
+      setLoading(false);
+      return;
+    }
+    listBrandDocs<WolfiesEvent>("wolfies-den", "events")
+      .then((docs) => {
+        setEvents(docs.map((d) => ({ ...d, slug: d.slug || d.id })));
+      })
+      .catch(() => {
+        // Keep empty/seed state cleanly on error
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (saving) return;
     setFormError(null);
     const trimmedName = name.trim();
     if (!trimmedName || !date) {
@@ -40,12 +68,12 @@ export default function StorehouseEventsPage() {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
-    const safeSlug = rawSlug || "event";
+    const safeSlug = `${rawSlug || "event"}-${Date.now()}`;
     const next: WolfiesEvent = {
-      slug: `${safeSlug}-${Date.now()}`,
+      slug: safeSlug,
       name: trimmedName,
       category,
-      coverImage: "/images/sections/section-restaurant-atmosphere.webp",
+      coverImage: coverImage || "/images/sections/section-restaurant-atmosphere.webp",
       description: description.trim(),
       date,
       startTime,
@@ -53,12 +81,38 @@ export default function StorehouseEventsPage() {
       location: location.trim() || "Wolfi's Den Rooftop",
       status,
     };
-    setEvents((prev) => [next, ...prev]);
-    setName("");
-    setDescription("");
-    setDate("");
-    setFormError(null);
-    setShowForm(false);
+
+    setSaving(true);
+    try {
+      if (isFirebaseConfigured()) {
+        await upsertBrandDoc("wolfies-den", "events", safeSlug, next);
+      }
+      setEvents((prev) => [next, ...prev]);
+      setName("");
+      setDescription("");
+      setDate("");
+      setCoverImage("/images/sections/section-restaurant-atmosphere.webp");
+      setShowForm(false);
+    } catch (err) {
+      setFormError(
+        err instanceof Error ? err.message : "Failed to save event to Firestore."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleRemove = async (slug: string) => {
+    try {
+      if (isFirebaseConfigured()) {
+        await deleteBrandDoc("wolfies-den", "events", slug);
+      }
+      setEvents((prev) => prev.filter((e) => e.slug !== slug));
+    } catch (err) {
+      setFormError(
+        err instanceof Error ? err.message : "Failed to delete event from Firestore."
+      );
+    }
   };
 
   return (
@@ -67,8 +121,7 @@ export default function StorehouseEventsPage() {
         <div>
           <h1 className="text-xl font-semibold text-[#111111]">Events Manager</h1>
           <p className="mt-1 text-xs text-[#787774]">
-            Manage Wolfi&apos;s Den live music, DJ nights, open mics, themed evenings, and
-            community gatherings. Prototype state (in-memory only).
+            Saved to Firestore (<code>brands/wolfies-den/events</code>). Posters upload to Cloudinary.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -169,6 +222,19 @@ export default function StorehouseEventsPage() {
               className="mt-1 w-full rounded-md border border-[#EAEAEA] px-3 py-2 text-sm"
             />
           </div>
+          <div className="sm:col-span-2 space-y-2">
+            <label className="block text-xs font-medium text-[#2F3437]">
+              Event Poster (Cloudinary)
+            </label>
+            <CloudinaryUploader
+              folder="wolfies-den/events"
+              label="Upload Event Poster"
+              onUploaded={(res) => setCoverImage(res.url)}
+            />
+            {coverImage && (
+              <p className="truncate text-[11px] text-[#787774]">{coverImage}</p>
+            )}
+          </div>
           <div className="sm:col-span-2">
             <label className="block text-xs font-medium text-[#2F3437]">Description</label>
             <textarea
@@ -186,9 +252,10 @@ export default function StorehouseEventsPage() {
           <div className="flex items-center gap-2 sm:col-span-2">
             <button
               type="submit"
-              className="rounded-md bg-[#8B0000] px-4 py-2 text-xs font-medium text-white hover:bg-[#6B0000]"
+              disabled={saving}
+              className="rounded-md bg-[#8B0000] px-4 py-2 text-xs font-medium text-white hover:bg-[#6B0000] disabled:opacity-50"
             >
-              Save Event
+              {saving ? "Saving..." : "Save Event"}
             </button>
             <button
               type="button"
@@ -201,13 +268,16 @@ export default function StorehouseEventsPage() {
         </form>
       )}
 
-      {events.length === 0 ? (
+      {loading ? (
+        <div className="rounded-lg border border-[#EAEAEA] bg-white p-8 text-center text-xs text-[#787774]">
+          Loading events from Firestore...
+        </div>
+      ) : events.length === 0 ? (
         <div className="rounded-lg border border-dashed border-[#EAEAEA] bg-white p-10 text-center">
           <Calendar className="mx-auto h-6 w-6 text-[#787774]" />
           <p className="mt-3 text-sm font-medium text-[#111111]">No events configured yet</p>
           <p className="mt-1 text-xs text-[#787774]">
-            No fake schedules are seeded. Click &quot;Add Event&quot; to create a prototype
-            event entry for Wolfi&apos;s Den.
+            Click &quot;Add Event&quot; to publish a live event to Firestore.
           </p>
         </div>
       ) : (
@@ -217,21 +287,28 @@ export default function StorehouseEventsPage() {
               key={event.slug}
               className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
             >
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-[#111111]">{event.name}</span>
-                  <span className="rounded bg-[#F7F6F3] px-2 py-0.5 text-[10px] font-semibold text-[#8B0000] uppercase">
-                    {event.status}
-                  </span>
+              <div className="flex items-center gap-3">
+                <img
+                  src={event.coverImage}
+                  alt={event.name}
+                  className="h-12 w-16 shrink-0 rounded object-cover"
+                />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-medium text-[#111111]">{event.name}</span>
+                    <span className="rounded bg-[#F7F6F3] px-2 py-0.5 text-[10px] font-semibold text-[#8B0000] uppercase">
+                      {event.status}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-[#787774]">
+                    {event.category} · {event.date} · {event.startTime}–{event.endTime} ·{" "}
+                    {event.location}
+                  </p>
                 </div>
-                <p className="mt-1 text-xs text-[#787774]">
-                  {event.category} · {event.date} · {event.startTime}–{event.endTime} ·{" "}
-                  {event.location}
-                </p>
               </div>
               <button
                 type="button"
-                onClick={() => setEvents((prev) => prev.filter((e) => e.slug !== event.slug))}
+                onClick={() => handleRemove(event.slug)}
                 className="inline-flex items-center gap-1 self-start rounded border border-[#EAEAEA] px-2.5 py-1 text-xs text-[#9F2F2D] hover:bg-[#FDEBEC] sm:self-center"
               >
                 <Trash2 className="h-3 w-3" /> Remove

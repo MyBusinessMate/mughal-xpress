@@ -15,6 +15,7 @@ import {
   type StorehouseDish,
 } from "@/lib/storehouse/types";
 import { DISH_IMAGES } from "@/data/assets";
+import { CloudinaryUploader } from "@/components/storehouse/CloudinaryUploader";
 
 interface DishEditorFormProps {
   mode: "create" | "edit";
@@ -125,6 +126,22 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
     if (!slugEditedManually) {
       setSlug(slugifyText(val));
     }
+  };
+
+  const handleCloudinaryUploaded = (url: string, resourceType: "image" | "video") => {
+    if (media.length >= 5) {
+      showToast("Maximum 5 media files allowed per dish.", "error");
+      return;
+    }
+    const nextItem: DishMediaItem = {
+      id: `media-${Date.now()}`,
+      url,
+      type: resourceType,
+      name: name.trim() || "Dish Media",
+      isPrimary: media.length === 0,
+    };
+    setMedia((prev) => [...prev, nextItem]);
+    showToast("Media uploaded to Cloudinary and attached to dish.");
   };
 
   const handleMediaUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -630,6 +647,17 @@ export function DishEditorForm({ mode, initialDish }: DishEditorFormProps) {
             </label>
           )}
         </div>
+        {media.length < 5 && (
+          <div className="pt-2">
+            <CloudinaryUploader
+              folder="mughal-xpress/menu"
+              label="Upload Dish Image / Video (Cloudinary)"
+              onUploaded={(res) =>
+                handleCloudinaryUploaded(res.url, res.resourceType)
+              }
+            />
+          </div>
+        )}
       </section>
 
       {/* Section 6: Ratings */}

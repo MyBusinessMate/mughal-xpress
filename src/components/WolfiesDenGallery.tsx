@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SECTION_IMAGES } from "@/data/assets";
+import { isFirebaseConfigured } from "@/lib/firebase/client";
+import { listBrandDocs } from "@/lib/storehouse/repositories/brand.repository";
 
 export interface WolfiesGalleryItem {
   id: string;
@@ -70,6 +73,19 @@ export const WOLFIES_GALLERY_ITEMS: WolfiesGalleryItem[] = [
 ];
 
 export function WolfiesDenGallery() {
+  const [items, setItems] = useState<WolfiesGalleryItem[]>(WOLFIES_GALLERY_ITEMS);
+
+  useEffect(() => {
+    if (!isFirebaseConfigured()) return;
+    listBrandDocs<WolfiesGalleryItem>("wolfies-den", "gallery")
+      .then((docs) => {
+        if (docs.length > 0) setItems(docs);
+      })
+      .catch(() => {
+        // Fallback to seed gallery cleanly
+      });
+  }, []);
+
   return (
     <section
       id="gallery"
@@ -113,7 +129,7 @@ export function WolfiesDenGallery() {
 
         {/* Scattered Polaroid / Zine Collage */}
         <div className="relative mx-auto mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:-mt-20 lg:block lg:h-[430px] lg:max-w-[1160px]">
-          {WOLFIES_GALLERY_ITEMS.map((item) => {
+          {items.map((item) => {
             const isCrimson = item.tone === "crimson";
             return (
               <div

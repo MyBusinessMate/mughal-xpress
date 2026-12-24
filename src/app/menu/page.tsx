@@ -9,13 +9,31 @@ import { MughalFooter } from "@/components/MughalFooter";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductBottomSheet } from "@/components/ProductBottomSheet";
 import { FaqSection } from "@/components/FaqSection";
-import { CATEGORIES, MENU_ITEMS, DishItem } from "@/data/menu";
+import { CATEGORIES, type DishItem } from "@/data/menu";
+import { useStorehouse } from "@/context/StorehouseContext";
 
 export default function MenuPage() {
+  const { dishes } = useStorehouse();
   const [query, setQuery] = useState("");
   const [dietFilter, setDietFilter] = useState<"all" | "veg" | "nonveg">("all");
   const [priceFilter, setPriceFilter] = useState<"all" | "under250" | "250to450" | "above450">("all");
   const [quickViewDish, setQuickViewDish] = useState<DishItem | null>(null);
+
+  const MENU_ITEMS: DishItem[] = dishes
+    .filter((d) => d.isPublished)
+    .map((d) => ({
+      id: d.id,
+      slug: d.slug,
+      name: d.name,
+      category: d.categoryId,
+      categoryLabel: d.categoryLabel,
+      price: d.sellingPrice,
+      isVeg: d.isVeg,
+      image: d.media.find((m) => m.isPrimary)?.url ?? d.media[0]?.url ?? "",
+      tagline: d.shortDescription,
+      featured: d.isFeatured,
+      available: d.availabilityStatus === "Available",
+    }));
 
   const filtered = MENU_ITEMS.filter((dish) => {
     if (dietFilter === "veg" && !dish.isVeg) return false;

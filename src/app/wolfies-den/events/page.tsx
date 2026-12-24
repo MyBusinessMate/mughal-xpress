@@ -1,21 +1,38 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Calendar, Clock, MapPin, ArrowRight, Sparkles } from "lucide-react";
 import { DevilsDenNavbar, DevilsDenFooter } from "@/components/WolfiesDenChrome";
 import {
   WOLFIES_EVENTS,
   WOLFIES_EVENT_CATEGORIES,
+  type WolfiesEvent,
   type WolfiesEventCategory,
 } from "@/data/wolfies-events";
+import { isFirebaseConfigured } from "@/lib/firebase/client";
+import { listBrandDocs } from "@/lib/storehouse/repositories/brand.repository";
 
 export default function WolfiesDenEventsPage() {
+  const [events, setEvents] = useState<WolfiesEvent[]>(WOLFIES_EVENTS);
   const [selectedTab, setSelectedTab] = useState<"upcoming" | "past">("upcoming");
   const [selectedCategory, setSelectedCategory] = useState<WolfiesEventCategory | "All">("All");
 
+  useEffect(() => {
+    if (!isFirebaseConfigured()) return;
+    listBrandDocs<WolfiesEvent>("wolfies-den", "events")
+      .then((docs) => {
+        if (docs.length > 0) {
+          setEvents(docs.map((d) => ({ ...d, slug: d.slug || d.id })));
+        }
+      })
+      .catch(() => {
+        // Fallback to static seed cleanly
+      });
+  }, []);
+
   const filteredEvents = useMemo(() => {
-    return WOLFIES_EVENTS.filter((event) => {
+    return events.filter((event) => {
       const matchesTab =
         selectedTab === "upcoming"
           ? event.status === "upcoming" || event.status === "sold-out"
@@ -24,7 +41,7 @@ export default function WolfiesDenEventsPage() {
         selectedCategory === "All" || event.category === selectedCategory;
       return matchesTab && matchesCategory;
     });
-  }, [selectedTab, selectedCategory]);
+  }, [events, selectedTab, selectedCategory]);
 
   return (
     <div className="wolf-theme min-h-screen bg-black text-white selection:bg-[#8B0000] selection:text-white">

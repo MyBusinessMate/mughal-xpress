@@ -20,6 +20,12 @@ import {
   createInitialDishes,
   createInitialMediaLibrary,
 } from "@/lib/storehouse/services";
+import { isFirebaseConfigured } from "@/lib/firebase/client";
+import {
+  listBrandDocs,
+  upsertBrandDoc,
+  deleteBrandDoc,
+} from "@/lib/storehouse/repositories/brand.repository";
 
 export const TEMP_THEME_STORAGE_KEY = "mughal-xpress-temporary-theme";
 
@@ -138,11 +144,51 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
     []
   );
 
+  useEffect(() => {
+    if (!isFirebaseConfigured()) return;
+    listBrandDocs<StorehouseDish>("mughal-xpress", "menuItems")
+      .then((docs) => {
+        if (docs.length > 0) setDishes(docs);
+      })
+      .catch(() => {});
+    listBrandDocs<BusinessInformation>("mughal-xpress", "businessInfo")
+      .then((docs) => {
+        if (docs[0]) setBusinessInfo(docs[0]);
+      })
+      .catch(() => {});
+    listBrandDocs<DeliveryPartnerConfig>("mughal-xpress", "deliveryPartners")
+      .then((docs) => {
+        if (docs.length > 0) setDeliveryPartners(docs);
+      })
+      .catch(() => {});
+    listBrandDocs<DealOfDayBanner>("mughal-xpress", "deals")
+      .then((docs) => {
+        if (docs.length > 0) setDealBanners(docs);
+      })
+      .catch(() => {});
+    listBrandDocs<BlogPost>("mughal-xpress", "blogs")
+      .then((docs) => {
+        if (docs.length > 0) setBlogs(docs);
+      })
+      .catch(() => {});
+  }, []);
+
   const addDish = useCallback(
     (dish: StorehouseDish) => {
       setDishes((prev) => [dish, ...prev]);
       logActivity("Dish created", dish.name, "dish");
-      showToast(`"${dish.name}" added to prototype menu.`);
+      if (isFirebaseConfigured()) {
+        upsertBrandDoc("mughal-xpress", "menuItems", dish.id, dish)
+          .then(() => showToast(`"${dish.name}" saved to Firestore.`))
+          .catch((err) =>
+            showToast(
+              err instanceof Error ? err.message : "Failed to save dish to Firestore.",
+              "error"
+            )
+          );
+      } else {
+        showToast(`"${dish.name}" added to prototype menu.`);
+      }
     },
     [logActivity, showToast]
   );
@@ -151,7 +197,18 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
     (dish: StorehouseDish) => {
       setDishes((prev) => prev.map((d) => (d.id === dish.id ? dish : d)));
       logActivity("Dish updated", dish.name, "dish");
-      showToast(`"${dish.name}" updated.`);
+      if (isFirebaseConfigured()) {
+        upsertBrandDoc("mughal-xpress", "menuItems", dish.id, dish)
+          .then(() => showToast(`"${dish.name}" updated in Firestore.`))
+          .catch((err) =>
+            showToast(
+              err instanceof Error ? err.message : "Failed to update dish in Firestore.",
+              "error"
+            )
+          );
+      } else {
+        showToast(`"${dish.name}" updated.`);
+      }
     },
     [logActivity, showToast]
   );
@@ -215,7 +272,18 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
         const target = prev.find((d) => d.id === id);
         if (target) {
           logActivity("Dish removed", target.name, "dish");
-          showToast(`"${target.name}" removed from prototype.`, "info");
+          if (isFirebaseConfigured()) {
+            deleteBrandDoc("mughal-xpress", "menuItems", id)
+              .then(() => showToast(`"${target.name}" removed from Firestore.`, "info"))
+              .catch((err) =>
+                showToast(
+                  err instanceof Error ? err.message : "Failed to remove dish from Firestore.",
+                  "error"
+                )
+              );
+          } else {
+            showToast(`"${target.name}" removed from prototype.`, "info");
+          }
         }
         return prev.filter((d) => d.id !== id);
       });
@@ -227,7 +295,15 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
     (info: BusinessInformation) => {
       setBusinessInfo(info);
       logActivity("Business details updated", info.businessName, "business");
-      showToast("Business information updated in prototype.");
+      if (isFirebaseConfigured()) {
+        upsertBrandDoc("mughal-xpress", "businessInfo", "main", info)
+          .then(() => showToast("Business information saved to Firestore."))
+          .catch((err) =>
+            showToast(err instanceof Error ? err.message : "Failed to save business info.", "error")
+          );
+      } else {
+        showToast("Business information updated in prototype.");
+      }
     },
     [logActivity, showToast]
   );
@@ -236,7 +312,15 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
     (partner: DeliveryPartnerConfig) => {
       setDeliveryPartners((prev) => prev.map((p) => (p.id === partner.id ? partner : p)));
       logActivity("Delivery partner updated", partner.displayName, "partner");
-      showToast(`${partner.displayName} settings updated.`);
+      if (isFirebaseConfigured()) {
+        upsertBrandDoc("mughal-xpress", "deliveryPartners", partner.id, partner)
+          .then(() => showToast(`${partner.displayName} saved to Firestore.`))
+          .catch((err) =>
+            showToast(err instanceof Error ? err.message : "Failed to save partner.", "error")
+          );
+      } else {
+        showToast(`${partner.displayName} settings updated.`);
+      }
     },
     [logActivity, showToast]
   );
@@ -250,7 +334,15 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
           : [banner, ...prev];
       });
       logActivity("Deal of the Day updated", banner.title, "banner");
-      showToast(`Banner "${banner.title}" saved.`);
+      if (isFirebaseConfigured()) {
+        upsertBrandDoc("mughal-xpress", "deals", banner.id, banner)
+          .then(() => showToast(`Banner "${banner.title}" saved to Firestore.`))
+          .catch((err) =>
+            showToast(err instanceof Error ? err.message : "Failed to save banner.", "error")
+          );
+      } else {
+        showToast(`Banner "${banner.title}" saved.`);
+      }
     },
     [logActivity, showToast]
   );
@@ -259,7 +351,15 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
     (id: string) => {
       setDealBanners((prev) => prev.filter((b) => b.id !== id));
       logActivity("Deal banner removed", id, "banner");
-      showToast("Banner removed.", "info");
+      if (isFirebaseConfigured()) {
+        deleteBrandDoc("mughal-xpress", "deals", id)
+          .then(() => showToast("Banner removed from Firestore.", "info"))
+          .catch((err) =>
+            showToast(err instanceof Error ? err.message : "Failed to remove banner.", "error")
+          );
+      } else {
+        showToast("Banner removed.", "info");
+      }
     },
     [logActivity, showToast]
   );
@@ -275,7 +375,15 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
         blog.title,
         "blog"
       );
-      showToast(`Blog "${blog.title}" saved.`);
+      if (isFirebaseConfigured()) {
+        upsertBrandDoc("mughal-xpress", "blogs", blog.id, blog)
+          .then(() => showToast(`Blog "${blog.title}" saved to Firestore.`))
+          .catch((err) =>
+            showToast(err instanceof Error ? err.message : "Failed to save blog.", "error")
+          );
+      } else {
+        showToast(`Blog "${blog.title}" saved.`);
+      }
     },
     [logActivity, showToast]
   );
@@ -284,7 +392,15 @@ export function StorehouseProvider({ children }: { children: React.ReactNode }) 
     (id: string) => {
       setBlogs((prev) => prev.filter((b) => b.id !== id));
       logActivity("Blog removed", id, "blog");
-      showToast("Blog post removed.", "info");
+      if (isFirebaseConfigured()) {
+        deleteBrandDoc("mughal-xpress", "blogs", id)
+          .then(() => showToast("Blog removed from Firestore.", "info"))
+          .catch((err) =>
+            showToast(err instanceof Error ? err.message : "Failed to remove blog.", "error")
+          );
+      } else {
+        showToast("Blog post removed.", "info");
+      }
     },
     [logActivity, showToast]
   );

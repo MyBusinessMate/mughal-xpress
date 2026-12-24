@@ -382,16 +382,16 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {/* Global Search */}
-            <div className="relative hidden sm:block">
+            <div className="relative hidden md:block">
               <input
                 type="search"
                 maxLength={120}
                 value={search}
                 onChange={(e) => setSearch(e.target.value.slice(0, 120))}
                 placeholder="Search dishes, blogs, categories..."
-                className="w-60 rounded-md border border-[#EAEAEA] bg-[#F7F6F3] px-3 py-1.5 text-xs text-[#2F3437] placeholder:text-[#787774] focus:border-[#F30805] focus:bg-white focus:outline-none"
+                className="w-56 rounded-md border border-[#EAEAEA] bg-[#F7F6F3] px-3 py-1.5 text-xs text-[#2F3437] placeholder:text-[#787774] focus:border-[#F30805] focus:bg-white focus:outline-none lg:w-60"
               />
               {searchResults.length > 0 && (
                 <div className="absolute right-0 mt-1 w-72 rounded-lg border border-[#EAEAEA] bg-white p-1.5 shadow-sm">
@@ -402,8 +402,8 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
                       onClick={() => setSearch("")}
                       className="flex items-center justify-between rounded px-2.5 py-2 text-xs hover:bg-[#F7F6F3]"
                     >
-                      <span className="font-medium text-[#111111]">{res.label}</span>
-                      <span className="rounded bg-[#F7F6F3] px-1.5 py-0.5 text-[10px] text-[#787774]">
+                      <span className="truncate font-medium text-[#111111]">{res.label}</span>
+                      <span className="ml-2 shrink-0 rounded bg-[#F7F6F3] px-1.5 py-0.5 text-[10px] text-[#787774]">
                         {res.type}
                       </span>
                     </Link>
@@ -415,14 +415,14 @@ export function StorehouseShell({ children }: { children: React.ReactNode }) {
             <Link
               href={brandConfig.publicBasePath}
               target="_blank"
-              className="rounded-md border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs font-medium text-[#2F3437] hover:bg-[#F7F6F3]"
+              className="whitespace-nowrap rounded-md border border-[#EAEAEA] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#2F3437] hover:bg-[#F7F6F3] sm:px-3 sm:text-xs"
             >
-              {brandConfig.displayName} ↗
+              <span className="hidden sm:inline">{brandConfig.displayName} </span>↗
             </Link>
             <button
               type="button"
               onClick={() => signOut()}
-              className="rounded-md border border-[#EAEAEA] bg-white px-3 py-1.5 text-xs font-medium text-[#9F2F2D] hover:bg-[#FDEBEC]"
+              className="whitespace-nowrap rounded-md border border-[#EAEAEA] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#9F2F2D] hover:bg-[#FDEBEC] sm:px-3 sm:text-xs"
             >
               Sign Out
             </button>
